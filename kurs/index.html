@@ -157,6 +157,10 @@ td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
 .tres{white-space:normal;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}.tres:first-child{border-top:0;padding-top:0}
 .tfb,.tex{margin-top:8px;padding:10px 12px;border-radius:12px;font-size:14px}.tfb{background:var(--pink2)}.tex{background:var(--bg2);border:1px dashed var(--line)}
 .lbl{font-size:12px;font-weight:700;text-transform:none;color:var(--muted);margin-bottom:2px}
+details.hist summary{cursor:pointer;font-weight:600;color:var(--muted);display:flex;gap:8px;align-items:center;flex-wrap:wrap;list-style:none}details.hist summary::-webkit-details-marker{display:none}details.hist[open] summary{color:var(--text)}
+.tgcard{margin-bottom:18px;border-color:var(--pink);background:linear-gradient(120deg,var(--pink2),var(--card) 60%)}
+.docs{display:flex;flex-direction:column;gap:6px;margin-top:12px}.chk{display:flex;gap:10px;align-items:center;margin:0;color:var(--text);font-weight:500;font-size:15px;cursor:pointer}.chk input{width:18px;height:18px;flex:none;accent-color:var(--lime)}.chk input:checked+span{color:var(--muted);text-decoration:line-through}
+.docres{margin-top:12px}.score{font-family:Poppins;font-weight:800;font-size:44px;color:var(--lime);line-height:1}.score span{font-size:18px;color:var(--muted)}
 .task textarea{min-height:80px;margin-top:12px}.task input:not([type=file]){margin-top:10px}.task .drop{margin-top:10px}
 </style>
 </head>
@@ -192,7 +196,8 @@ const P = {
   gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
   plus:'<path d="M12 5v14M5 12h14"/>',
   send:'<path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/>',
-  flag:'<path d="M4 22V4M4 4h13l-2 4 2 4H4"/>'
+  flag:'<path d="M4 22V4M4 4h13l-2 4 2 4H4"/>',
+  spark:'<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"/>'
 };
 const ic = (n, s) => `<svg class="i" viewBox="0 0 24 24" ${s?`style="width:${s}px;height:${s}px"`:""}>${P[n]||""}</svg>`;
 
@@ -218,7 +223,14 @@ const ERR = {
   POINTS:"Ball noto'g'ri kiritildi.",
   PASS_SHORT:"Parol kamida 8 belgidan iborat bo'lsin.",
   LESSON_FIELDS:"Dars raqami va nomini kiriting.",
-  RES_FIELDS:"Nom va https:// bilan boshlanadigan havolani kiriting."
+  RES_FIELDS:"Nom va https:// bilan boshlanadigan havolani kiriting.",
+  GRANT_LIMIT:"Ko'pi bilan 30 ta grant qo'shish mumkin.",
+  GRANT:"Grant nomini to'g'ri kiriting.",
+  PEER_OPT:"Avval o'zaro baholashga qo'shiling.",
+  PEER_OWN:"Avval shu darsning o'z vazifangizni topshiring.",
+  PEER_LIMIT:"Bu dars uchun 2 ta baholash bajarildi.",
+  PEER_SHORT:"Izoh kamida 40 belgidan iborat bo'lsin.",
+  PEER:"Bu ishni baholab bo'lmaydi. Keyingisini oling."
 };
 function errText(e){const m=(e&&e.message)||"";for(const k in ERR){if(m.includes(k))return ERR[k]}return "Xatolik yuz berdi. Internetni tekshirib, qayta urinib ko'ring."}
 async function rpc(fn, args){const {data,error}=await sb.rpc(fn,args);if(error)throw error;return data}
@@ -309,7 +321,7 @@ async function boot(){
 async function refresh(){ try{ S.data = await rpc("course_dashboard",{p_token:S.token}); renderApp(); }catch(e){ if((e.message||"").includes("SESSION")){logout();toast(ERR.SESSION)} } }
 function logout(){store.del("uy_token");S.token=null;S.data=null;S.authTab="login";renderAuth()}
 
-const NAV=[["home","Bosh sahifa","home"],["lessons","Darslar","book"],["rank","Reyting","trophy"],["resources","Resurslar","link"]];
+const NAV=[["home","Bosh sahifa","home","Bosh"],["lessons","Darslar","book","Darslar"],["grants","Grantlarim","flag","Grantlar"],["ai","AI tekshiruv","spark","AI"],["rank","Reyting","trophy","Reyting"],["resources","Resurslar","link","Resurs"]];
 function renderApp(){
   const d=S.data;
   root.innerHTML = `
@@ -322,13 +334,13 @@ function renderApp(){
       <button class="nav" id="out">${ic("logout")}Chiqish</button>
     </aside>
     <main class="main" id="view"></main>
-    <nav class="mob-nav">${NAV.map(([k,t,i])=>`<button class="${S.view===k?"on":""}" data-v="${k}">${ic(i)}${t}</button>`).join("")}<button id="out2">${ic("logout")}Chiqish</button></nav>
+    <nav class="mob-nav">${NAV.map(([k,t,i,m])=>`<button class="${S.view===k?"on":""}" data-v="${k}">${ic(i)}${m}</button>`).join("")}<button id="out2">${ic("logout")}Chiqish</button></nav>
   </div>
   <div id="modal"></div>`;
   root.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{S.view=b.dataset.v;renderApp();window.scrollTo(0,0)});
   document.getElementById("out").onclick=logout; document.getElementById("out2").onclick=logout;
   const v=document.getElementById("view");
-  ({home:viewHome,lessons:viewLessons,rank:viewRank,resources:viewResources})[S.view](v,d);
+  ({home:viewHome,lessons:viewLessons,grants:viewGrants,ai:viewAI,rank:viewRank,resources:viewResources})[S.view](v,d);
   if(S.lessonOpen) openLesson(S.lessonOpen);
 }
 
@@ -354,6 +366,7 @@ function viewHome(v,d){
   const pct = lv.next ? Math.min(100,Math.round(sc.total/lv.next*100)) : 100;
   v.innerHTML = `
   <div class="top"><div><p class="kick">Bosh sahifa</p><h2>Salom, <span class="script">${first}</span></h2><p class="muted" style="margin-top:6px">Bugun grantga yana bir qadam yaqinlashamiz.</p></div></div>
+  ${tgCard(d)}
   <div class="grid g4">
     <div class="card stat pink"><p class="l">${ic("star",16)} Jami ball</p><p class="v">${sc.total}</p><p style="font-size:14px;font-weight:600">${lv.name}</p></div>
     <div class="card stat"><p class="l">${ic("trophy",16)} Reytingdagi o'rin</p><p class="v">${sc.rnk}<span class="muted" style="font-size:18px"> / ${d.students}</span></p></div>
@@ -387,16 +400,23 @@ function viewHome(v,d){
     </div>
   </div>
 
+  ${(()=>{const ng=d.grants.filter(g=>g.deadline&&daysLeft(g.deadline)>=0&&["reja","tayyorlanmoqda"].includes(g.status)).sort((a,b)=>a.deadline.localeCompare(b.deadline))[0];const sent=d.grants.filter(g=>g.status==="topshirildi").length;
+    return `<div class="card" style="margin-top:18px;cursor:pointer" id="hg"><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center"><div><h3>${ic("flag",18)} Grantlarim</h3>
+      <p class="muted" style="font-size:14px">${d.grants.length?(ng?`Eng yaqin muddat: <b style="color:var(--text)">${esc(ng.name)}</b> · ${fmtDay(ng.deadline)} (${daysLeft(ng.deadline)} kun)`:"Yaqin muddat yo'q")+(sent?` · ${sent} ta grant natijasini kutyapsiz — natija kelsa belgilang`:""):"Topshirmoqchi bo'lgan grantlaringizni qo'shing: muddatlar va hujjatlar bir joyda, Telegram eslatma bilan."}</p></div>
+      <span class="btn ghost sm">${d.grants.length?"Ochish":"Grant qo'shish"}</span></div></div>`})()}
+
   <div class="card" style="margin-top:18px">
     <h3>Ball qanday hisoblanadi</h3>
     <div class="grid g3" style="margin-top:12px">
       <p class="muted"><b style="color:var(--text)">Har bir vazifa:</b> ustoz bahosi bo'yicha 10 ballgacha</p>
       <p class="muted"><b style="color:var(--text)">O'z vaqtida:</b> muddatgacha topshirsangiz +2 ball</p>
-      <p class="muted"><b style="color:var(--text)">Bonus:</b> oflayn dars, faollik va yutuqlar uchun</p>
+      <p class="muted"><b style="color:var(--text)">Bonus:</b> oflayn dars, faollik, yutuqlar va kursdosh ishini baholash (+1)</p>
     </div>
     <p class="muted" style="font-size:14px;margin-top:10px">Darajalar: Boshlovchi (0) → Izlanuvchi (20) → Grant ovchisi (50) → Unlimited (90)</p>
   </div>`;
   v.querySelectorAll("[data-l]").forEach(n=>{const l=d.lessons.find(x=>x.id==n.dataset.l);if(l&&l.is_open)n.onclick=()=>openLesson(l.id)});
+  const tgc=document.getElementById("tgc"); if(tgc) tgc.onclick=()=>tgConnect(tgc);
+  document.getElementById("hg").onclick=()=>{S.view="grants";renderApp();window.scrollTo(0,0)};
   if(next){const el=document.getElementById("cd");const tick=()=>{if(!document.body.contains(el))return clearInterval(t);const ms=new Date(next.deadline)-new Date();if(ms<=0){el.textContent="Tugadi";return}const dd=Math.floor(ms/864e5),hh=Math.floor(ms%864e5/36e5),mm=Math.floor(ms%36e5/6e4);el.textContent=`${dd} kun ${hh} soat ${mm} daq`};tick();const t=setInterval(tick,30000)}
 }
 
@@ -433,6 +453,7 @@ function openLesson(id){
       <div class="hw">${esc(l.homework)}</div>`:""}
     ${s&&s.feedback||graded?`<div class="fb ${s.status==="qayta"?"re":""}"><p style="font-weight:700">${graded?`Baho: ${s.points}/${l.max_points}`:s.status==="qayta"?"Qayta topshirish so'raldi":`Oldingi baho: ${s.points!=null?s.points+"/"+l.max_points:"—"} · yangi javobingiz qayta tekshirilmoqda`}</p>${s.feedback?`<p style="white-space:pre-wrap;margin-top:6px">${esc(s.feedback)}</p>`:""}</div>`:""}
     ${l.homework?`${graded?`<div class="hw" style="margin-top:14px"><p class="muted" style="font-size:13px">Sizning javoblaringiz va izohlar</p>${subView(s,tasks)}</div>`:""}
+      ${historyView(s,tasks)}
       <h3 style="margin-top:28px">${graded?"Izoh asosida qayta yuklash":s?"Javoblaringizni yangilash":"Javob yuborish"}</h3>
       ${graded?`<p class="muted" style="font-size:14px">Izohlarni hisobga olib, javoblaringizni tuzatib qayta yuborishingiz mumkin. Yangi javob qayta tekshiriladi; shu paytgacha joriy balingiz saqlanib turadi.</p>`:""}
       <p class="muted" style="font-size:14px">${tasks.length} ta vazifa · har biriga alohida matn, havola yoki fayl yuklang. Hammasini birdan qilish shart emas — tayyorini yuborib, qolganini keyin qo'shishingiz mumkin.${s?" Oxirgi yuborilgan: "+fmtDate(s.submitted_at):""}</p>
@@ -449,10 +470,12 @@ function openLesson(id){
         <button class="btn full" style="margin-top:18px" id="sbtn">${ic("send")} ${graded?"Qayta yuborish":s?"Yangilash":"Yuborish"}</button>
         <p class="err" id="serr"></p>
       </form>`:""}
+    ${l.homework?peerBlock(l,S.data):""}
   </div></div>`;
   const close=()=>{S.lessonOpen=null;m.innerHTML=""};
   document.getElementById("mx").onclick=close;
   document.getElementById("mbg").onclick=e=>{if(e.target.id==="mbg")close()};
+  bindPeer(l);
   const f=document.getElementById("fSub"); if(!f) return;
   const files={};
   tasks.forEach(t=>{
@@ -543,7 +566,7 @@ async function adminCall(fn,args,ok){try{await rpc(fn,Object.assign({p_token:A.t
 
 function renderAdmin(){
   const d=A.data; const waiting=d.submissions.filter(s=>s.status==="yuborildi").length;
-  const tabs=[["subs",`Vazifalar${waiting?` (${waiting})`:""}`,"file"],["students","O'quvchilar","users"],["lessons","Darslar","book"],["res","Resurslar","link"],["set","Sozlamalar","gear"]];
+  const tabs=[["subs",`Vazifalar${waiting?` (${waiting})`:""}`,"file"],["stats","Tahlil","spark"],["students","O'quvchilar","users"],["lessons","Darslar","book"],["res","Resurslar","link"],["set","Sozlamalar","gear"]];
   root.innerHTML=`<div class="app"><aside class="side"><div class="brand">unlimited <span class="script">you</span><span class="ver">1.0</span></div>
     <p class="kick" style="margin:0 14px 10px">Ustoz paneli</p>
     ${tabs.map(([k,t,i])=>`<button class="nav ${A.tab===k?"on":""}" data-t="${k}">${ic(i)}${t}</button>`).join("")}
@@ -553,7 +576,7 @@ function renderAdmin(){
   root.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{A.tab=b.dataset.t;renderAdmin()});
   document.getElementById("aout").onclick=()=>{try{sessionStorage.removeItem("uy_admin")}catch(e){}A.token=null;adminLogin()};
   const v=document.getElementById("av");
-  ({subs:aSubs,students:aStudents,lessons:aLessons,res:aRes,set:aSet})[A.tab](v,d);
+  ({subs:aSubs,stats:aStats,students:aStudents,lessons:aLessons,res:aRes,set:aSet})[A.tab](v,d);
 }
 
 function aSubs(v,d){
@@ -562,7 +585,7 @@ function aSubs(v,d){
     <div class="tabs" style="margin:0">${[["yuborildi","Tekshirilmagan"],["tekshirildi","Baholangan"],["qayta","Qayta"],["all","Hammasi"]].map(([k,t])=>`<button data-f="${k}" class="${A.filter===k?"on":""}" style="padding:8px 14px">${t}</button>`).join("")}</div></div>
     <div class="grid">${list.length?list.map(s=>`<div class="card">
       <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><div><h3>${esc(s.student)}</h3><p class="muted" style="font-size:14px">${s.lesson_num}-dars · ${esc(s.lesson_title)} · ${fmtDate(s.submitted_at)} ${s.on_time?"· o'z vaqtida":"· kechikkan"}</p></div>${s.status==="tekshirildi"?`<span class="tag ok">${s.points}/${s.max_points}</span>`:s.status==="qayta"?`<span class="tag re">Qayta</span>`:s.points!=null?`<span class="tag wait">Qayta yuklangan · oldin ${s.points}/${s.max_points}</span>`:`<span class="tag wait">Yangi</span>`}</div>
-      ${(s.tasks||[]).length?`<div class="hw">${subView(s,parseTasks((d.lessons.find(x=>x.id===s.lesson_id)||{}).homework))}<p class="muted" style="font-size:13px;margin-top:10px">${s.tasks.length}/${parseTasks((d.lessons.find(x=>x.id===s.lesson_id)||{}).homework).length} vazifa yuklangan</p></div>`:`${s.answer?`<div class="hw">${esc(s.answer)}</div>`:""}
+      ${(s.tasks||[]).length?`<div class="hw">${subView(s,parseTasks((d.lessons.find(x=>x.id===s.lesson_id)||{}).homework))}<p class="muted" style="font-size:13px;margin-top:10px">${s.tasks.length}/${parseTasks((d.lessons.find(x=>x.id===s.lesson_id)||{}).homework).length} vazifa yuklangan</p></div>${historyView(s,parseTasks((d.lessons.find(x=>x.id===s.lesson_id)||{}).homework))}`:`${s.answer?`<div class="hw">${esc(s.answer)}</div>`:""}
       <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px">${s.link?`<a class="btn ghost sm" href="${safeUrl(s.link)}" target="_blank" rel="noopener">${ic("link",16)} Havola</a>`:""}${s.file_url?`<a class="btn ghost sm" href="${safeUrl(s.file_url)}" target="_blank" rel="noopener">${ic("file",16)} ${esc(s.file_name||"Fayl")}</a>`:""}</div>`}
       ${(()=>{const L=d.lessons.find(x=>x.id===s.lesson_id)||{},C=L.criteria||{},useAI=s.status!=="tekshirildi"&&!Object.keys(s.task_points||{}).length&&s.ai_status==="tayyor",TP=useAI?(s.ai_task_points||{}):(s.task_points||{}),tf=useAI?(s.ai_task_feedback||{}):(s.task_feedback||{});const ab=({tayyor:useAI?`<div class="aibar">${ic("check",16)} AI qoralamasi tayyor — ball, izoh va namunani tekshirib, “Tasdiqlash”ni bosing. O'quvchiga faqat tasdiqlangandan keyin boradi.</div>`:"",tekshirilmoqda:`<div class="aibar">AI tekshirmoqda… sahifani 1 daqiqadan keyin yangilang.</div>`,kalit_yoq:`<div class="aibar warn">AI kaliti hali ulanmagan — Supabase'ga ANTHROPIC_API_KEY qo'shilgach ishlaydi.</div>`,xato:`<div class="aibar warn">AI tekshira olmadi. “AI bilan tekshirish”ni qayta bosing yoki qo'lda baholang.</div>`})[s.ai_status]||"";
       const tot=Object.values(TP).reduce((a,b)=>a+(+b||0),0);
@@ -591,7 +614,7 @@ function aStudents(v,d){
   v.innerHTML=`<div class="top"><div><p class="kick">Ustoz paneli</p><h2>O'quvchilar <span class="muted" style="font-size:22px">${d.students.length}</span></h2></div>
     <div class="card" style="padding:14px 18px"><p class="muted" style="font-size:13px">Ro'yxatdan o'tish uchun kurs kodi</p><p style="font-family:Poppins;font-weight:800;font-size:20px;letter-spacing:2px">${esc(d.join_code)}</p></div></div>
   <div class="card scroll" style="padding:8px"><table><tr><th>#</th><th>Ism</th><th>Kontakt</th><th>Kod</th><th>Vazifa</th><th>Ball</th><th>Bonus berish</th><th></th></tr>
-  ${d.students.map(s=>`<tr><td>${s.rank}</td><td><b>${esc(s.name)}</b><br><span class="muted">${fmtDate(s.joined)}</span></td><td>${esc(s.phone||"")}<br><span class="muted">${esc(s.telegram||"")}</span></td><td style="font-family:Poppins;font-weight:700;letter-spacing:2px">${esc(s.code)}</td><td>${s.done}</td><td><b>${s.total}</b><br><span class="muted">vazifa ${s.hw} · vaqt ${s.ontime} · bonus ${s.bonus}</span></td>
+  ${d.students.map(s=>`<tr><td>${s.rank}</td><td><b>${esc(s.name)}</b><br><span class="muted">${fmtDate(s.joined)}</span></td><td>${esc(s.phone||"")}<br><span class="muted">${esc(s.telegram||"")}</span>${s.tg_linked?`<br><span class="tag ok" style="margin-top:4px">${ic("send",12)} bot ulangan</span>`:""}</td><td style="font-family:Poppins;font-weight:700;letter-spacing:2px">${esc(s.code)}</td><td>${s.done}</td><td><b>${s.total}</b><br><span class="muted">vazifa ${s.hw} · vaqt ${s.ontime} · bonus ${s.bonus}</span></td>
     <td style="min-width:240px"><div style="display:flex;gap:6px"><input type="number" id="bp_${s.id}" placeholder="+5" style="width:70px;padding:8px"><input id="br_${s.id}" placeholder="Sabab" style="padding:8px"><button class="btn lime sm" data-b="${s.id}">${ic("plus",16)}</button></div></td>
     <td><button class="btn ghost sm" data-del="${s.id}" data-n="${esc(s.name)}">O'chirish</button></td></tr>`).join("")}</table></div>
   ${d.bonus.length?`<h3 style="margin:26px 0 12px">Berilgan bonuslar</h3><div class="card scroll" style="padding:8px"><table><tr><th>O'quvchi</th><th>Ball</th><th>Sabab</th><th>Sana</th><th></th></tr>${d.bonus.map(b=>`<tr><td>${esc(b.student)}</td><td>${b.points}</td><td>${esc(b.reason||"")}</td><td>${fmtDate(b.at)}</td><td><button class="btn ghost sm" data-bd="${b.id}">Bekor qilish</button></td></tr>`).join("")}</table></div>`:""}`;
@@ -615,7 +638,7 @@ function aLessons(v,d){
   bindLessonForms(v);
 }
 function lessonForm(l){const k=l.id??"new";return `<form class="card" data-lf="${k}">
-  <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><h3>${l.id?`${l.num}-dars`:"Yangi dars"}</h3>
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><h3>${l.id?`${l.num}-dars`:"Yangi dars"} ${l.is_open&&!l.deadline?`<span class="tag wait" style="font-family:Inter">Muddat qo'yilmagan — +2 bonus hammaga avtomatik beriladi</span>`:""}</h3>
   <label style="display:flex;align-items:center;gap:10px;margin:0;color:var(--text)"><input type="checkbox" name="is_open" ${l.is_open?"checked":""} style="width:20px;height:20px"> Ochiq</label></div>
   <div style="display:grid;grid-template-columns:90px 1fr 1fr;gap:12px">
     <div><label>Raqam</label><input name="num" type="number" value="${l.num??""}"></div>
@@ -659,6 +682,202 @@ function aSet(v,d){
     <p class="muted" style="font-size:14px;margin-top:14px">Kurs kodini almashtirsangiz, eski kod bilan yangi ro'yxatdan o'tib bo'lmaydi. Ro'yxatdan o'tganlar o'z shaxsiy kodlari bilan kiraveradi.</p>
   </form>`;
   document.getElementById("fs").onsubmit=e=>{e.preventDefault();adminCall("course_admin_settings",{p_join_code:e.target.jc.value,p_new_password:e.target.pw.value},"Saqlandi")};
+}
+
+// ===== v2: Telegram, Grantlarim, AI tekshiruv, o'zaro baholash, tarix =====
+const GST={reja:"Reja",tayyorlanmoqda:"Tayyorlanmoqda",topshirildi:"Topshirildi",yutdi:"Yutdim 🎉",rad:"Rad etildi"};
+const daysLeft=d=>{if(!d)return null;const t=new Date(new Date().toLocaleString("en-US",{timeZone:"Asia/Tashkent"}));t.setHours(0,0,0,0);return Math.round((new Date(d+"T00:00:00")-t)/864e5)};
+const fmtDay=d=>d?new Date(d+"T00:00:00").toLocaleDateString("uz-UZ",{day:"2-digit",month:"2-digit",year:"numeric"}):"—";
+const dlTag=d=>{const n=daysLeft(d);if(n==null)return `<span class="tag">Muddat yo'q</span>`;if(n<0)return `<span class="tag">Muddat o'tgan · ${fmtDay(d)}</span>`;return `<span class="tag ${n<=7?"wait":""}">${ic("clock",14)} ${fmtDay(d)} · ${n===0?"bugun":n+" kun qoldi"}</span>`};
+
+async function tgConnect(btn){
+  const w=window.open("about:blank","_blank");
+  btn&&(btn.disabled=true);
+  try{const r=await rpc("course_tg_link",{p_token:S.token});const url=`https://t.me/${r.bot}?start=${r.code}`;
+    if(w)w.location=url;else location.href=url;
+    toast("Botda «Start»ni bosing, so'ng sahifani yangilang");
+  }catch(e){if(w)w.close();toast(errText(e))}
+  btn&&(btn.disabled=false);
+}
+function tgCard(d){
+  if(d.me.tg_linked) return "";
+  return `<div class="card tgcard"><div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;justify-content:space-between">
+    <div style="flex:1;min-width:240px"><h3>${ic("send",18)} Telegramni ulang</h3><p class="muted" style="font-size:14px">Vazifangiz tekshirilganda, yangi dars ochilganda va muddat yaqinlashganda xabar keladi.</p></div>
+    <button class="btn" id="tgc">${ic("send",16)} Ulash</button></div></div>`;
+}
+
+// --- Javob tarixi ---
+function historyView(s,tasks){
+  const h=(s&&s.history)||[]; if(!h.length) return "";
+  return `<details class="hist"><summary>${ic("clock",16)} Oldingi versiyalar (${h.length}) — o'sishingizni ko'ring</summary>
+    ${h.map((v,i)=>`<div class="hw" style="margin-top:10px"><p style="font-weight:700">${i+1}-versiya · ${v.status==="tekshirildi"?`baho ${v.points}`:"qayta topshirish so'ralgan"} · <span class="muted" style="font-weight:400">${fmtDate(v.submitted_at)}</span></p>
+      ${v.feedback?`<p class="muted" style="white-space:pre-wrap;margin-top:6px">${esc(v.feedback)}</p>`:""}${subView(v,tasks)}</div>`).join("")}
+    ${s.status==="tekshirildi"&&h[0].points!=null?`<p class="muted" style="margin-top:10px">1-versiya: ${h[0].points} → hozir: <b style="color:var(--lime)">${s.points}</b></p>`:""}</details>`;
+}
+
+// --- O'zaro baholash (o'quvchi) ---
+function peerBlock(l,d){
+  const s=l.sub, out=[];
+  if(s&&(s.peer||[]).length) out.push(`<h3 style="margin-top:28px">Kursdoshlaringiz fikri</h3>${s.peer.map(r=>`<div class="hw" style="margin-top:10px"><p class="muted" style="font-size:13px">Anonim kursdosh · ${fmtDate(r.at)} · ${Object.entries(r.scores||{}).map(([n,p])=>`${n}-vazifa: ${p}/2`).join(", ")||"ball qo'yilmagan"}</p><p style="white-space:pre-wrap;margin-top:6px">${esc(r.comment)}</p></div>`).join("")}`);
+  if(!s) return out.join("");
+  if(!d.me.peer_opt_in) out.push(`<div class="card" style="margin-top:22px;background:var(--bg)"><h3>O'zaro baholash</h3><p class="muted" style="font-size:14px">Kursdoshlaringizning javoblarini mezon bo'yicha baholab, har biri uchun <b>+1 bonus ball</b> oling (darsga 2 tagacha). Qatnashsangiz, sizning matnli javoblaringiz ham ismsiz holda kursdoshlarga ko'rsatiladi — fayl va havolalar ko'rsatilmaydi.</p><button class="btn lime sm" style="margin-top:12px" id="peerOn">Qatnashaman</button></div>`);
+  else out.push(`<div class="card" style="margin-top:22px;background:var(--bg)"><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center"><div><h3>O'zaro baholash</h3><p class="muted" style="font-size:14px">Bu dars: ${l.my_reviews}/2 baholangan · har biri +1 ball</p></div>${l.my_reviews<2?`<button class="btn lime sm" id="peerGo">Kursdosh ishini baholash</button>`:`<span class="tag ok">${ic("check",14)} Bajarildi</span>`}</div><button class="muted" style="font-size:13px;margin-top:10px;text-decoration:underline" id="peerOff">Qatnashishni to'xtatish</button></div>`);
+  return out.join("");
+}
+function bindPeer(l){
+  const on=document.getElementById("peerOn"),off=document.getElementById("peerOff"),go=document.getElementById("peerGo");
+  if(on)on.onclick=async()=>{try{await rpc("course_peer_toggle",{p_token:S.token,p_on:true});toast("Qo'shildingiz");await refresh()}catch(e){toast(errText(e))}};
+  if(off)off.onclick=async()=>{try{await rpc("course_peer_toggle",{p_token:S.token,p_on:false});await refresh()}catch(e){toast(errText(e))}};
+  if(go)go.onclick=()=>peerModal(l);
+}
+async function peerModal(l){
+  let r; try{r=await rpc("course_peer_next",{p_token:S.token,p_lesson_id:l.id})}catch(e){return toast(errText(e))}
+  if(r.none) return toast("Hozircha baholash uchun ish yo'q — keyinroq urinib ko'ring");
+  const cr=l.criteria||{}, tasks=parseTasks(l.homework);
+  const m=document.getElementById("modal");
+  m.innerHTML=`<div class="modal" id="pbg"><div class="sheet"><button class="x" id="px">${ic("x")}</button>
+    <p class="kick">${l.num}-dars · o'zaro baholash</p><h2 style="font-size:26px;padding-right:40px">Kursdoshning javobi</h2>
+    <p class="muted" style="font-size:14px;margin-top:6px">Ism ko'rsatilmaydi. Mezon bo'yicha halol baholang va kamida 2 gapli foydali izoh yozing: nima yaxshi va nimani qanday yaxshilash mumkin.</p>
+    <form id="pf">${r.tasks.map(t=>{const tt=tasks.find(x=>x.n===t.n)||{},c=cr[t.n]||{};return `<div class="task"><div class="task-h"><span class="tnum">${t.n}</span><p>${esc(tt.text||"")}</p>
+      <select data-ps="${t.n}" style="width:auto;padding:8px 12px"><option value="">Ball —</option><option>2</option><option>1</option><option>0</option></select></div>
+      ${c.c2?`<div class="crit"><p><b>2 ball:</b> ${esc(c.c2)}</p>${c.c1?`<p><b>1 ball:</b> ${esc(c.c1)}</p>`:""}</div>`:""}
+      <div class="hw">${esc(t.text)}</div></div>`}).join("")}
+      <label>Izohingiz (kamida 40 belgi)</label><textarea id="pc" placeholder="Masalan: Jadvalingiz aniq, lekin 2-universitet uchun ECTS yozilmagan. Har bir fan yoniga kreditni qo'shsangiz, Learning Agreement'ga tayyor bo'ladi."></textarea>
+      <button class="btn full" style="margin-top:16px">${ic("send")} Bahoni yuborish (+1 ball)</button><p class="err" id="perr"></p></form></div></div>`;
+  const close=()=>{m.innerHTML="";openLesson(l.id)};
+  document.getElementById("px").onclick=close; document.getElementById("pbg").onclick=e=>{if(e.target.id==="pbg")close()};
+  document.getElementById("pf").onsubmit=async ev=>{ev.preventDefault();const sc={};m.querySelectorAll("[data-ps]").forEach(x=>{if(x.value!=="")sc[x.dataset.ps]=+x.value});
+    try{await rpc("course_peer_submit",{p_token:S.token,p_sub_id:r.submission_id,p_scores:sc,p_comment:document.getElementById("pc").value});m.innerHTML="";toast("Rahmat! +1 bonus ball");await refresh()}
+    catch(e){document.getElementById("perr").textContent=errText(e)}};
+}
+
+// --- Grantlarim ---
+function viewGrants(v,d){
+  const g=d.grants, cnt=k=>g.filter(x=>x.status===k).length;
+  const groups={}; g.forEach(x=>{const k=x.deadline?x.deadline.slice(0,7):"zzz";(groups[k]=groups[k]||[]).push(x)});
+  const mName=k=>k==="zzz"?"Muddati belgilanmagan":new Date(k+"-01T00:00:00").toLocaleDateString("uz-UZ",{month:"long",year:"numeric"});
+  v.innerHTML=`<div class="top"><div><p class="kick">Grantlarim</p><h2>Mening <span class="script">grantlarim</span></h2><p class="muted" style="margin-top:6px">Topshirmoqchi bo'lgan grantlaringiz, muddatlar kalendari va hujjatlar holati — bir joyda.</p></div><button class="btn" id="gAdd">${ic("plus")} Grant qo'shish</button></div>
+  <div class="grid g4" style="margin-bottom:18px">
+    <div class="card stat"><p class="l">Jami</p><p class="v">${g.length}</p></div>
+    <div class="card stat"><p class="l">Tayyorlanmoqda</p><p class="v">${cnt("reja")+cnt("tayyorlanmoqda")}</p></div>
+    <div class="card stat"><p class="l">Topshirildi</p><p class="v">${cnt("topshirildi")+cnt("yutdi")+cnt("rad")}</p></div>
+    <div class="card stat lime"><p class="l">Yutildi</p><p class="v">${cnt("yutdi")}</p></div></div>
+  <div id="gForm"></div>
+  ${g.length?Object.keys(groups).sort().map(k=>`<h3 style="margin:26px 0 12px;font-size:20px;text-transform:capitalize">${mName(k)}</h3><div class="grid">${groups[k].map(grantCard).join("")}</div>`).join("")
+    :`<div class="card"><p class="muted">Hali grant qo'shilmagan. "Grant qo'shish"ni bosing va katalogdan tanlang — kerakli hujjatlar ro'yxati avtomatik qo'shiladi.</p></div>`}
+  ${g.some(x=>x.status==="topshirildi")?`<p class="muted" style="margin-top:18px;font-size:14px">Natija kelganda holatni "Yutdim" yoki "Rad etildi" qilib belgilang — bu keyingi o'quvchilarga ham motivatsiya bo'ladi.</p>`:""}`;
+  document.getElementById("gAdd").onclick=()=>grantForm(d);
+  bindGrants(v,d);
+}
+function grantCard(x){
+  const docs=x.docs||[], done=docs.filter(e=>e.d).length, pct=docs.length?Math.round(done/docs.length*100):0;
+  return `<div class="card" data-gid="${x.id}"><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start">
+    <div style="flex:1;min-width:220px"><h3>${esc(x.name)}</h3><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px">${dlTag(x.deadline)}${x.url?`<a class="tag" href="${safeUrl(x.url)}" target="_blank" rel="noopener">${ic("link",14)} Rasmiy sayt</a>`:""}</div></div>
+    <select data-gs="${x.id}" style="width:auto;padding:8px 12px">${Object.entries(GST).map(([k,t])=>`<option value="${k}" ${x.status===k?"selected":""}>${t}</option>`).join("")}</select></div>
+    <p class="muted" style="font-size:14px;margin-top:14px">Hujjatlar: ${done}/${docs.length}</p><div class="bar"><i style="width:${pct}%"></i></div>
+    <div class="docs">${docs.map((e,i)=>`<label class="chk"><input type="checkbox" data-gd="${x.id}" data-i="${i}" ${e.d?"checked":""}> <span>${esc(e.t)}</span></label>`).join("")}</div>
+    <div style="display:flex;gap:8px;margin-top:10px"><input data-gn="${x.id}" placeholder="Yangi hujjat qo'shish…" style="padding:8px 12px"><button class="btn ghost sm" data-gna="${x.id}">${ic("plus",16)}</button></div>
+    <details class="hist" style="margin-top:12px"><summary>Izoh va tahrirlash</summary>
+      <label>Izoh</label><textarea data-gnote="${x.id}" style="min-height:70px">${esc(x.note||"")}</textarea>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div><label>Muddat</label><input type="date" data-gdl="${x.id}" value="${x.deadline||""}"></div><div><label>Havola</label><input data-gu="${x.id}" value="${esc(x.url||"")}" placeholder="https://"></div></div>
+      <div style="display:flex;gap:10px;margin-top:12px"><button class="btn lime sm" data-gsave="${x.id}">Saqlash</button><button class="btn ghost sm" data-gdel="${x.id}">O'chirish</button></div></details></div>`;
+}
+async function grantSave(x,patch,msg){
+  try{await rpc("course_grant_save",{p_token:S.token,p:Object.assign({id:x.id,name:x.name,deadline:x.deadline,url:x.url,status:x.status,docs:x.docs,note:x.note},patch)});if(msg)toast(msg);await refresh()}catch(e){toast(errText(e))}
+}
+function bindGrants(v,d){
+  const G=id=>d.grants.find(x=>String(x.id)===String(id));
+  v.querySelectorAll("[data-gs]").forEach(s=>s.onchange=()=>grantSave(G(s.dataset.gs),{status:s.value},s.value==="yutdi"?"Tabriklaymiz! 🎉 Ustozingizga ham yozib qo'ying":"Saqlandi"));
+  v.querySelectorAll("[data-gd]").forEach(c=>c.onchange=()=>{const x=G(c.dataset.gd),docs=x.docs.map((e,i)=>i===+c.dataset.i?{t:e.t,d:c.checked}:e);grantSave(x,{docs})});
+  v.querySelectorAll("[data-gna]").forEach(b=>b.onclick=()=>{const x=G(b.dataset.gna),i=v.querySelector(`[data-gn="${x.id}"]`);if(!i.value.trim())return;grantSave(x,{docs:[...x.docs,{t:i.value.trim(),d:false}]},"Qo'shildi")});
+  v.querySelectorAll("[data-gsave]").forEach(b=>b.onclick=()=>{const id=b.dataset.gsave;grantSave(G(id),{note:v.querySelector(`[data-gnote="${id}"]`).value,deadline:v.querySelector(`[data-gdl="${id}"]`).value||null,url:v.querySelector(`[data-gu="${id}"]`).value},"Saqlandi")});
+  v.querySelectorAll("[data-gdel]").forEach(b=>b.onclick=()=>confirmBox("Bu grant ro'yxatdan o'chirilsinmi?",async()=>{try{await rpc("course_grant_delete",{p_token:S.token,p_id:+b.dataset.gdel});await refresh()}catch(e){toast(errText(e))}}));
+}
+function grantForm(d){
+  const f=document.getElementById("gForm");
+  f.innerHTML=`<form class="card" id="gf" style="margin-bottom:18px"><h3>Yangi grant</h3>
+    <label>Katalogdan tanlang</label><select id="gOpp"><option value="">— O'zim yozaman —</option>${d.catalog.map(o=>`<option value="${esc(o.id)}">${esc(o.name)}${o.deadline?" · "+fmtDay(o.deadline):""}</option>`).join("")}</select>
+    <div id="gCustom"><label>Grant yoki dastur nomi</label><input id="gName" maxlength="160" placeholder="Masalan: Erasmus+ HSZG almashinuvi">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div><label>Muddat</label><input type="date" id="gDl"></div><div><label>Havola</label><input id="gUrl" placeholder="https://"></div></div></div>
+    <p class="muted" style="font-size:13px;margin-top:10px">Katalogdan tanlasangiz, muddat, havola va hujjatlar ro'yxati avtomatik qo'shiladi. Muddatni rasmiy saytdan tekshirib turing.</p>
+    <div style="display:flex;gap:10px;margin-top:14px"><button class="btn lime sm">${ic("plus",16)} Qo'shish</button><button type="button" class="btn ghost sm" id="gCancel">Bekor qilish</button></div><p class="err" id="gerr"></p></form>`;
+  const opp=document.getElementById("gOpp"),cu=document.getElementById("gCustom");
+  opp.onchange=()=>cu.classList.toggle("hide",!!opp.value);
+  document.getElementById("gCancel").onclick=()=>f.innerHTML="";
+  document.getElementById("gf").onsubmit=async e=>{e.preventDefault();const p=opp.value?{opp_id:opp.value}:{name:document.getElementById("gName").value,deadline:document.getElementById("gDl").value||null,url:document.getElementById("gUrl").value,docs:[{t:"Motivatsion xat",d:false},{t:"CV",d:false},{t:"Til sertifikati",d:false},{t:"Diplom / transkript",d:false}]};
+    try{await rpc("course_grant_save",{p_token:S.token,p});toast("Grant qo'shildi");await refresh()}catch(err){document.getElementById("gerr").textContent=errText(err)}};
+}
+
+// --- AI hujjat tekshiruvi ---
+const DKIND={cv:"CV",ml:"Motivatsion xat",essay:"Esse (Chevening va b.)"};
+function docResult(r){
+  if(!r) return "";
+  if(r.error) return `<p class="err">AI tekshira olmadi. Qayta urinib ko'ring.</p>`;
+  return `<div class="docres"><div style="display:flex;gap:16px;align-items:center"><div class="score">${r.score}<span>/10</span></div><p style="flex:1">${esc(r.summary)}</p></div>
+    ${(r.criteria||[]).length?`<div class="crit" style="background:var(--bg)">${r.criteria.map(c=>`<p>${c.ok?`<b>✓</b>`:`<span style="color:var(--danger);font-weight:700">✗</span>`} ${esc(c.name)}${c.note?` <span class="muted">— ${esc(c.note)}</span>`:""}</p>`).join("")}</div>`:""}
+    ${(r.strengths||[]).length?`<p class="lbl" style="margin-top:14px">Kuchli tomonlar</p>${r.strengths.map(x=>`<p style="font-size:14px">• ${esc(x)}</p>`).join("")}`:""}
+    ${(r.fixes||[]).length?`<p class="lbl" style="margin-top:14px">Nimani tuzatish kerak</p>${r.fixes.map((f,i)=>`<div class="task" style="margin-top:10px"><p style="font-weight:700">${i+1}. ${esc(f.issue)}</p><p class="tfb">${esc(f.fix)}</p>${f.before||f.after?`<div class="tex">${f.before?`<p class="lbl">Hozir</p><p style="white-space:pre-wrap">${esc(f.before)}</p>`:""}${f.after?`<p class="lbl" style="margin-top:6px">Yaxshiroq</p><p style="white-space:pre-wrap">${esc(f.after)}</p>`:""}</div>`:""}</div>`).join("")}`:""}</div>`;
+}
+function viewAI(v,d){
+  v.innerHTML=`<div class="top"><div><p class="kick">AI tekshiruv</p><h2>Hujjatingizni <span class="script">tekshiring</span></h2><p class="muted" style="margin-top:6px">CV, motivatsion xat yoki esseni yuklang — AI kursdagi mezonlar bo'yicha baholab, aniq tuzatishlarni ko'rsatadi. Kuniga 5 ta tekshiruv.</p></div></div>
+  <form class="card" id="df">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><div><label>Hujjat turi</label><select id="dk">${Object.entries(DKIND).map(([k,t])=>`<option value="${k}">${t}</option>`).join("")}</select></div>
+    <div><label>Qaysi grant uchun (ixtiyoriy)</label><input id="dt" list="dtl" maxlength="200" placeholder="Masalan: DAAD EPOS"><datalist id="dtl">${d.grants.map(g=>`<option value="${esc(g.name)}">`).join("")}</datalist></div></div>
+    <label>Matnni shu yerga qo'ying</label><textarea id="dx" style="min-height:200px" placeholder="Hujjat matni… yoki pastdan PDF yuklang"></textarea>
+    <div class="drop" id="ddr" style="margin-top:10px">${ic("upload")} <span id="dfn">yoki PDF / TXT fayl — 10 MB gacha</span></div><input type="file" id="dfi" class="hide" accept=".pdf,.txt">
+    <button class="btn full" style="margin-top:16px" id="dbtn">${ic("send")} AI bilan tekshirish</button><p class="err" id="derr"></p></form>
+  <div id="dout"></div>
+  ${d.doc_checks.length?`<h3 style="margin:28px 0 12px;font-size:22px">Oldingi tekshiruvlar</h3><div class="grid">${d.doc_checks.map(c=>`<details class="card hist"><summary><b>${esc(DKIND[c.kind]||c.kind)}</b>${c.target?` · ${esc(c.target)}`:""} · ${c.status==="tayyor"?`<span class="tag ok">${c.result.score}/10</span>`:c.status==="xato"?`<span class="tag re">xato</span>`:`<span class="tag">tekshirilmoqda</span>`} <span class="muted" style="font-size:13px">${fmtDate(c.at)}</span></summary>${c.status==="tayyor"?docResult(c.result):""}</details>`).join("")}</div>`:""}`;
+  let file=null; const fi=document.getElementById("dfi"),dr=document.getElementById("ddr");
+  const pick=x=>{if(!x)return;if(x.size>10*1024*1024)return toast("Fayl 10 MB dan katta");if(!/\.(pdf|txt)$/i.test(x.name))return toast("Faqat PDF yoki TXT. Word faylni PDF qilib saqlang");file=x;document.getElementById("dfn").textContent=x.name};
+  dr.onclick=()=>fi.click(); fi.onchange=()=>pick(fi.files[0]);
+  dr.ondragover=e=>e.preventDefault(); dr.ondrop=e=>{e.preventDefault();pick(e.dataTransfer.files[0])};
+  document.getElementById("df").onsubmit=async ev=>{ev.preventDefault();const b=document.getElementById("dbtn"),er=document.getElementById("derr");er.textContent="";
+    const text=document.getElementById("dx").value.trim(); if(!text&&!file){er.textContent="Matn kiriting yoki fayl yuklang.";return}
+    b.disabled=true;b.textContent="Tekshirilmoqda… (30–60 soniya)";
+    try{let file_url=null,file_name=null;
+      if(file){const ext=file.name.split(".").pop().toLowerCase();const path=`docs/${crypto.randomUUID()}.${ext}`;const {error}=await sb.storage.from(BUCKET).upload(path,file,{contentType:file.type||undefined,upsert:false});if(error)throw new Error("UPLOAD");file_url=sb.storage.from(BUCKET).getPublicUrl(path).data.publicUrl;file_name=file.name.slice(0,120)}
+      const {data,error}=await sb.functions.invoke("course-doc-check",{body:{student_token:S.token,kind:document.getElementById("dk").value,target:document.getElementById("dt").value,text,file_url,file_name}});
+      if(error){let m="";try{m=(await error.context.json()).error}catch(_){}throw new Error(m||"AI")}
+      S.view="ai"; S.data=await rpc("course_dashboard",{p_token:S.token}); renderApp();
+      document.getElementById("dout").innerHTML=`<div class="card" style="margin-top:18px"><h3>Natija</h3>${docResult(data.result)}</div>`;
+      document.getElementById("dout").scrollIntoView({behavior:"smooth"});
+    }catch(e){const m=e.message;er.textContent=m==="LIMIT"?"Bugungi 5 ta tekshiruv tugadi. Ertaga qayta urinib ko'ring.":m==="UPLOAD"?"Faylni yuklab bo'lmadi.":m==="NO_KEY"?"AI hali ulanmagan.":m==="TOO_LONG"?"Matn juda uzun (30 000 belgigacha).":"AI tekshira olmadi. Birozdan keyin qayta urinib ko'ring.";b.disabled=false;b.innerHTML=ic("send")+" AI bilan tekshirish"}
+  };
+}
+
+// --- ADMIN: tahlil ---
+function aStats(v,d){
+  const open=d.lessons.filter(l=>l.is_open), N=d.students.length||1, subs=d.submissions;
+  const byL=id=>subs.filter(s=>s.lesson_id===id);
+  const avg=a=>a.length?(a.reduce((x,y)=>x+y,0)/a.length):null;
+  const graded=subs.filter(s=>s.status==="tekshirildi");
+  const lag=d.students.map(s=>({s,miss:open.filter(l=>!subs.some(x=>x.lesson_id===l.id&&x.student_id===s.id))})).filter(x=>x.miss.length>=2).sort((a,b)=>b.miss.length-a.miss.length);
+  const tasks=[];open.forEach(l=>{const g=byL(l.id).filter(s=>s.status==="tekshirildi");parseTasks(l.homework).forEach(t=>{const pts=g.map(s=>s.task_points&&s.task_points[t.n]).filter(x=>x!=null).map(Number);if(pts.length)tasks.push({l,t,a:avg(pts),n:pts.length})})});
+  tasks.sort((a,b)=>a.a-b.a);
+  const G=d.grants, gc=k=>G.filter(x=>x.status===k);
+  v.innerHTML=`<div class="top"><div><p class="kick">Ustoz paneli</p><h2>Tahlil</h2></div></div>
+  <div class="grid g4"><div class="card stat"><p class="l">O'quvchilar</p><p class="v">${d.students.length}</p></div>
+    <div class="card stat"><p class="l">Telegram ulangan</p><p class="v">${d.students.filter(s=>s.tg_linked).length}</p></div>
+    <div class="card stat"><p class="l">O'rtacha baho</p><p class="v">${graded.length?(avg(graded.map(s=>s.points/s.max_points))*100).toFixed(0)+"%":"—"}</p></div>
+    <div class="card stat lime"><p class="l">Grant yutganlar</p><p class="v">${gc("yutdi").length}</p></div></div>
+  <h3 style="margin:28px 0 12px;font-size:22px">Darslar bo'yicha</h3>
+  <div class="card scroll" style="padding:8px"><table><tr><th>Dars</th><th>Topshirgan</th><th>Baholangan</th><th>O'rtacha</th><th>Kechikkan</th><th>Muddat</th></tr>
+  ${open.map(l=>{const b=byL(l.id),g=b.filter(s=>s.status==="tekshirildi"),a=avg(g.map(s=>s.points));return `<tr><td><b>${l.num}-dars</b><br><span class="muted">${esc(l.title)}</span></td><td>${b.length}/${d.students.length} <span class="muted">(${Math.round(b.length/N*100)}%)</span></td><td>${g.length}</td><td>${a!=null?a.toFixed(1)+"/"+l.max_points:"—"}</td><td>${b.filter(s=>!s.on_time).length}</td><td>${l.deadline?fmtDate(l.deadline):`<span class="tag wait">Qo'yilmagan</span>`}</td></tr>`}).join("")}</table></div>
+  <div class="grid g2" style="margin-top:18px">
+    <div class="card"><h3>Eng qiyin vazifalar</h3><p class="muted" style="font-size:13px">O'rtacha ball eng past — darsda qayta tushuntirishga arziydi</p>
+      ${tasks.slice(0,6).map(x=>`<div class="lb-row" style="padding:10px 0"><div class="rk">${x.a.toFixed(1)}</div><div><p style="font-weight:600">${x.l.num}-dars · ${x.t.n}-vazifa</p><p class="muted" style="font-size:13px">${esc(x.t.text.slice(0,90))} · ${x.n} ta baho</p></div></div>`).join("")||`<p class="muted" style="margin-top:10px">Baholangan vazifalar hali kam.</p>`}</div>
+    <div class="card"><h3>Orqada qolganlar</h3><p class="muted" style="font-size:13px">2 va undan ko'p ochiq dars vazifasi topshirilmagan</p>
+      ${lag.map(x=>`<div class="lb-row" style="padding:10px 0"><div class="rk">${x.miss.length}</div><div><p style="font-weight:600">${esc(x.s.name)}</p><p class="muted" style="font-size:13px">${x.miss.map(l=>l.num+"-dars").join(", ")} · ${esc(x.s.telegram||x.s.phone||"")}${x.s.tg_linked?" · TG ✓":""}</p></div></div>`).join("")||`<p class="muted" style="margin-top:10px">Hamma vaqtida topshiryapti 👏</p>`}</div></div>
+  <h3 style="margin:28px 0 12px;font-size:22px">Natijalar — o'quvchilar grantlari</h3>
+  <div class="grid g4">${Object.entries(GST).map(([k,t])=>`<div class="card stat ${k==="yutdi"?"lime":""}"><p class="l">${t}</p><p class="v">${gc(k).length}</p></div>`).join("")}</div>
+  ${G.filter(x=>["yutdi","topshirildi","rad"].includes(x.status)).length?`<div class="card scroll" style="padding:8px;margin-top:14px"><table><tr><th>O'quvchi</th><th>Grant</th><th>Holat</th><th>Yangilangan</th></tr>${G.filter(x=>["yutdi","topshirildi","rad"].includes(x.status)).map(x=>`<tr><td>${esc(x.student)}</td><td>${esc(x.name)}</td><td>${x.status==="yutdi"?`<span class="tag ok">Yutdi</span>`:x.status==="rad"?`<span class="tag re">Rad</span>`:`<span class="tag">Topshirildi</span>`}</td><td>${fmtDate(x.updated_at)}</td></tr>`).join("")}</table></div>`:`<p class="muted" style="margin-top:12px">O'quvchilar grantlarini "Grantlarim" bo'limida belgilaydi — natijalar shu yerda chiqadi.</p>`}
+  <h3 style="margin:28px 0 12px;font-size:22px">AI hujjat tekshiruvlari <span class="muted" style="font-size:16px">${d.doc_checks.length}</span></h3>
+  ${d.doc_checks.length?`<div class="card scroll" style="padding:8px"><table><tr><th>O'quvchi</th><th>Turi</th><th>Grant</th><th>Ball</th><th>Sana</th></tr>${d.doc_checks.slice(0,15).map(c=>`<tr><td>${esc(c.student)}</td><td>${esc(DKIND[c.kind]||c.kind)}</td><td>${esc(c.target||"")}</td><td>${c.score??"—"}</td><td>${fmtDate(c.at)}</td></tr>`).join("")}</table></div>`:`<p class="muted">Hali tekshiruv yo'q.</p>`}
+  <h3 style="margin:28px 0 12px;font-size:22px">O'zaro baholashlar <span class="muted" style="font-size:16px">${d.reviews.length}</span></h3>
+  <p class="muted" style="font-size:14px;margin-bottom:10px">Sifatsiz izohni o'chirsangiz, unga berilgan +1 bonus ham bekor bo'ladi.</p>
+  ${d.reviews.length?`<div class="grid">${d.reviews.map(r=>`<div class="card"><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><p><b>${esc(r.reviewer)}</b> → ${esc(r.author)} · ${r.lesson_num}-dars <span class="muted" style="font-size:13px">· ${fmtDate(r.at)} · ${Object.entries(r.scores||{}).map(([n,p])=>n+":"+p).join(" ")}</span></p><button class="btn ghost sm" data-rvd="${r.id}">O'chirish</button></div><p style="white-space:pre-wrap;margin-top:8px;font-size:14px">${esc(r.comment)}</p></div>`).join("")}</div>`:`<p class="muted">Hali o'zaro baholash yo'q.</p>`}`;
+  v.querySelectorAll("[data-rvd]").forEach(b=>b.onclick=()=>confirmBox("Bu baho va uning +1 bonusi o'chirilsinmi?",()=>adminCall("course_admin_delete_review",{p_id:+b.dataset.rvd},"O'chirildi")));
 }
 
 // ===== Ishga tushirish =====
