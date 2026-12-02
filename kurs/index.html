@@ -338,6 +338,7 @@ function statusTag(l){
   if(!s) return `<span class="tag wait">${ic("clock",14)} Vazifa kutilmoqda</span>`;
   if(s.status==="tekshirildi") return `<span class="tag ok">${ic("check",14)} ${s.points}/${l.max_points} ball</span>`;
   if(s.status==="qayta") return `<span class="tag re">Qayta topshiring</span>`;
+  if(s.points!=null) return `<span class="tag">${ic("send",14)} Qayta tekshiruvda · ${s.points}/${l.max_points}</span>`;
   return `<span class="tag">${ic("send",14)} Tekshiruvda</span>`;
 }
 
@@ -381,7 +382,7 @@ function viewHome(v,d){
       ${pending.length?pending.map(l=>`<div class="lb-row" style="padding:12px 0;cursor:pointer" data-l="${l.id}"><div class="rk">${l.num}</div><div><p style="font-weight:600">${esc(l.title)}</p><p class="muted" style="font-size:13px">${l.deadline?"Muddat: "+fmtDate(l.deadline):"Muddat belgilanmagan"}</p></div></div>`).join(""):`<p class="muted" style="margin-top:10px">Barcha ochiq vazifalar topshirilgan. Zo'r!</p>`}
     </div>
     <div class="card"><h3>Ustozdan izohlar</h3>
-      ${fbs.length?fbs.map(l=>`<div style="padding:12px 0;border-bottom:1px solid var(--line)"><p style="font-weight:600">${l.num}-dars · ${l.sub.status==="tekshirildi"?l.sub.points+" ball":"qayta topshirish"}</p><p class="muted" style="font-size:14px;white-space:pre-wrap">${esc(l.sub.feedback)}</p></div>`).join(""):`<p class="muted" style="margin-top:10px">Vazifalaringiz tekshirilgach, izohlar shu yerda chiqadi.</p>`}
+      ${fbs.length?fbs.map(l=>`<div style="padding:12px 0;border-bottom:1px solid var(--line)"><p style="font-weight:600">${l.num}-dars · ${l.sub.status==="qayta"?"qayta topshirish":l.sub.points!=null?l.sub.points+" ball":"tekshiruvda"}</p><p class="muted" style="font-size:14px;white-space:pre-wrap">${esc(l.sub.feedback)}</p></div>`).join(""):`<p class="muted" style="margin-top:10px">Vazifalaringiz tekshirilgach, izohlar shu yerda chiqadi.</p>`}
       ${d.bonus.length?`<p style="font-weight:600;margin-top:16px">Bonuslar</p>${d.bonus.slice(0,3).map(b=>`<p class="muted" style="font-size:14px">${b.points>0?"+":""}${b.points} · ${esc(b.reason||"Bonus")}</p>`).join("")}`:""}
     </div>
   </div>
@@ -430,9 +431,10 @@ function openLesson(id){
     ${l.homework?`<h3 style="margin-top:28px">Uy vazifasi</h3>
       <p class="muted" style="font-size:14px">${l.deadline?"Muddat: "+fmtDate(l.deadline)+" · o'z vaqtida topshirsangiz +2 ball":"Muddat belgilanmagan"} · ${tasks.length} ta vazifa × 2 ball = ${l.max_points} ball</p>
       <div class="hw">${esc(l.homework)}</div>`:""}
-    ${s&&s.feedback||graded?`<div class="fb ${s.status==="qayta"?"re":""}"><p style="font-weight:700">${graded?`Baho: ${s.points}/${l.max_points}`:"Qayta topshirish so'raldi"}</p>${s.feedback?`<p style="white-space:pre-wrap;margin-top:6px">${esc(s.feedback)}</p>`:""}</div>`:""}
-    ${l.homework?(graded?`<div class="hw" style="margin-top:14px"><p class="muted" style="font-size:13px">Sizning javoblaringiz</p>${subView(s,tasks)}</div>`:`
-      <h3 style="margin-top:28px">${s?"Javoblaringizni yangilash":"Javob yuborish"}</h3>
+    ${s&&s.feedback||graded?`<div class="fb ${s.status==="qayta"?"re":""}"><p style="font-weight:700">${graded?`Baho: ${s.points}/${l.max_points}`:s.status==="qayta"?"Qayta topshirish so'raldi":`Oldingi baho: ${s.points!=null?s.points+"/"+l.max_points:"—"} · yangi javobingiz qayta tekshirilmoqda`}</p>${s.feedback?`<p style="white-space:pre-wrap;margin-top:6px">${esc(s.feedback)}</p>`:""}</div>`:""}
+    ${l.homework?`${graded?`<div class="hw" style="margin-top:14px"><p class="muted" style="font-size:13px">Sizning javoblaringiz va izohlar</p>${subView(s,tasks)}</div>`:""}
+      <h3 style="margin-top:28px">${graded?"Izoh asosida qayta yuklash":s?"Javoblaringizni yangilash":"Javob yuborish"}</h3>
+      ${graded?`<p class="muted" style="font-size:14px">Izohlarni hisobga olib, javoblaringizni tuzatib qayta yuborishingiz mumkin. Yangi javob qayta tekshiriladi; shu paytgacha joriy balingiz saqlanib turadi.</p>`:""}
       <p class="muted" style="font-size:14px">${tasks.length} ta vazifa · har biriga alohida matn, havola yoki fayl yuklang. Hammasini birdan qilish shart emas — tayyorini yuborib, qolganini keyin qo'shishingiz mumkin.${s?" Oxirgi yuborilgan: "+fmtDate(s.submitted_at):""}</p>
       ${s&&!(s.tasks||[]).length&&(s.answer||s.link||s.file_url)?`<div class="hw" style="margin-top:10px"><p class="muted" style="font-size:13px">Oldingi javobingiz</p>${subView(s,[])}</div>`:""}
       <form id="fSub">
@@ -444,9 +446,9 @@ function openLesson(id){
           <div class="drop" id="dr_${t.n}">${ic("upload")} <span id="fn_${t.n}">${e.file_name?"Joriy fayl: "+esc(e.file_name)+" · almashtirish uchun bosing":"Fayl: PDF, Word, Excel, rasm — 10 MB gacha"}</span></div>
           <input type="file" id="fi_${t.n}" class="hide" accept=".pdf,.doc,.docx,.ppt,.pptx,.xlsx,.xls,.csv,.png,.jpg,.jpeg,.webp,.txt">
         </div>`}).join("")}
-        <button class="btn full" style="margin-top:18px" id="sbtn">${ic("send")} ${s?"Yangilash":"Yuborish"}</button>
+        <button class="btn full" style="margin-top:18px" id="sbtn">${ic("send")} ${graded?"Qayta yuborish":s?"Yangilash":"Yuborish"}</button>
         <p class="err" id="serr"></p>
-      </form>`):""}
+      </form>`:""}
   </div></div>`;
   const close=()=>{S.lessonOpen=null;m.innerHTML=""};
   document.getElementById("mx").onclick=close;
@@ -559,7 +561,7 @@ function aSubs(v,d){
   v.innerHTML=`<div class="top"><div><p class="kick">Ustoz paneli</p><h2>Uy vazifalari</h2></div>
     <div class="tabs" style="margin:0">${[["yuborildi","Tekshirilmagan"],["tekshirildi","Baholangan"],["qayta","Qayta"],["all","Hammasi"]].map(([k,t])=>`<button data-f="${k}" class="${A.filter===k?"on":""}" style="padding:8px 14px">${t}</button>`).join("")}</div></div>
     <div class="grid">${list.length?list.map(s=>`<div class="card">
-      <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><div><h3>${esc(s.student)}</h3><p class="muted" style="font-size:14px">${s.lesson_num}-dars · ${esc(s.lesson_title)} · ${fmtDate(s.submitted_at)} ${s.on_time?"· o'z vaqtida":"· kechikkan"}</p></div>${s.status==="tekshirildi"?`<span class="tag ok">${s.points}/${s.max_points}</span>`:s.status==="qayta"?`<span class="tag re">Qayta</span>`:`<span class="tag wait">Yangi</span>`}</div>
+      <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><div><h3>${esc(s.student)}</h3><p class="muted" style="font-size:14px">${s.lesson_num}-dars · ${esc(s.lesson_title)} · ${fmtDate(s.submitted_at)} ${s.on_time?"· o'z vaqtida":"· kechikkan"}</p></div>${s.status==="tekshirildi"?`<span class="tag ok">${s.points}/${s.max_points}</span>`:s.status==="qayta"?`<span class="tag re">Qayta</span>`:s.points!=null?`<span class="tag wait">Qayta yuklangan · oldin ${s.points}/${s.max_points}</span>`:`<span class="tag wait">Yangi</span>`}</div>
       ${(s.tasks||[]).length?`<div class="hw">${subView(s,parseTasks((d.lessons.find(x=>x.id===s.lesson_id)||{}).homework))}<p class="muted" style="font-size:13px;margin-top:10px">${s.tasks.length}/${parseTasks((d.lessons.find(x=>x.id===s.lesson_id)||{}).homework).length} vazifa yuklangan</p></div>`:`${s.answer?`<div class="hw">${esc(s.answer)}</div>`:""}
       <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px">${s.link?`<a class="btn ghost sm" href="${safeUrl(s.link)}" target="_blank" rel="noopener">${ic("link",16)} Havola</a>`:""}${s.file_url?`<a class="btn ghost sm" href="${safeUrl(s.file_url)}" target="_blank" rel="noopener">${ic("file",16)} ${esc(s.file_name||"Fayl")}</a>`:""}</div>`}
       ${(()=>{const L=d.lessons.find(x=>x.id===s.lesson_id)||{},C=L.criteria||{},useAI=s.status!=="tekshirildi"&&!Object.keys(s.task_points||{}).length&&s.ai_status==="tayyor",TP=useAI?(s.ai_task_points||{}):(s.task_points||{}),tf=useAI?(s.ai_task_feedback||{}):(s.task_feedback||{});const ab=({tayyor:useAI?`<div class="aibar">${ic("check",16)} AI qoralamasi tayyor — ball, izoh va namunani tekshirib, “Tasdiqlash”ni bosing. O'quvchiga faqat tasdiqlangandan keyin boradi.</div>`:"",tekshirilmoqda:`<div class="aibar">AI tekshirmoqda… sahifani 1 daqiqadan keyin yangilang.</div>`,kalit_yoq:`<div class="aibar warn">AI kaliti hali ulanmagan — Supabase'ga ANTHROPIC_API_KEY qo'shilgach ishlaydi.</div>`,xato:`<div class="aibar warn">AI tekshira olmadi. “AI bilan tekshirish”ni qayta bosing yoki qo'lda baholang.</div>`})[s.ai_status]||"";
