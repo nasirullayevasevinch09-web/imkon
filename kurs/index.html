@@ -327,7 +327,7 @@ function renderApp(){
   root.innerHTML = `
   <div class="app">
     <aside class="side">
-      <div class="brand">unlimited <span class="script">you</span><span class="ver">1.0</span></div>
+      <div class="brand">unlimited <span class="script">you</span><span class="ver">${esc(d.me.cohort||"1.0")}</span></div>
       ${NAV.map(([k,t,i])=>`<button class="nav ${S.view===k?"on":""}" data-v="${k}">${ic(i)}${t}</button>`).join("")}
       <div class="spacer"></div>
       <div class="card" style="padding:16px"><p class="muted" style="font-size:13px">Kirish kodingiz</p><p style="font-family:Poppins;font-weight:800;font-size:22px;letter-spacing:3px">${esc(d.me.code)}</p></div>
@@ -547,11 +547,11 @@ function viewResources(v,d){
 }
 
 // ===== ADMIN =====
-let A={token:null,data:null,tab:"subs",filter:"yuborildi"};
+let A={token:null,data:null,tab:"subs",filter:"yuborildi",cohort:(()=>{try{return sessionStorage.getItem("uy_cohort")||"1.0"}catch(e){return "1.0"}})()};
 async function adminBoot(){
   A.token=sessionStorage.getItem?(()=>{try{return sessionStorage.getItem("uy_admin")}catch(e){return null}})():null;
   if(!A.token) return adminLogin();
-  try{A.data=await rpc("course_admin_data",{p_token:A.token});renderAdmin()}catch(e){adminLogin()}
+  try{A.data=await rpc("course_admin_data",{p_token:A.token,p_cohort:A.cohort});renderAdmin()}catch(e){adminLogin()}
 }
 function adminLogin(){
   root.innerHTML=`<div class="loading"><div class="card" style="max-width:400px;width:100%;margin:16px">
@@ -561,19 +561,21 @@ function adminLogin(){
     <a class="muted" href="#" style="font-size:14px">← O'quvchi sahifasiga</a></div></div>`;
   document.getElementById("fa").onsubmit=async e=>{e.preventDefault();try{const r=await rpc("course_admin_login",{p_password:document.getElementById("ap").value});A.token=r.token;try{sessionStorage.setItem("uy_admin",r.token)}catch(_){}adminBoot()}catch(err){document.getElementById("aerr").textContent=errText(err)}};
 }
-async function adminReload(){try{A.data=await rpc("course_admin_data",{p_token:A.token});renderAdmin()}catch(e){toast(errText(e));if((e.message||"").includes("ADMIN"))adminLogin()}}
+async function adminReload(){try{A.data=await rpc("course_admin_data",{p_token:A.token,p_cohort:A.cohort});renderAdmin()}catch(e){toast(errText(e));if((e.message||"").includes("ADMIN"))adminLogin()}}
 async function adminCall(fn,args,ok){try{await rpc(fn,Object.assign({p_token:A.token},args));if(ok)toast(ok);await adminReload()}catch(e){toast(errText(e))}}
 
 function renderAdmin(){
   const d=A.data; const waiting=d.submissions.filter(s=>s.status==="yuborildi").length;
   const tabs=[["subs",`Vazifalar${waiting?` (${waiting})`:""}`,"file"],["stats","Tahlil","spark"],["students","O'quvchilar","users"],["lessons","Darslar","book"],["res","Resurslar","link"],["set","Sozlamalar","gear"]];
-  root.innerHTML=`<div class="app"><aside class="side"><div class="brand">unlimited <span class="script">you</span><span class="ver">1.0</span></div>
-    <p class="kick" style="margin:0 14px 10px">Ustoz paneli</p>
+  root.innerHTML=`<div class="app"><aside class="side"><div class="brand">unlimited <span class="script">you</span><span class="ver">${esc(A.cohort)}</span></div>
+    <p class="kick" style="margin:0 14px 6px">Ustoz paneli</p>
+    <div style="margin:0 14px 14px"><label style="margin:0 0 6px;font-size:13px">Oqim</label><select id="acoh" style="padding:8px 12px">${(d.cohorts||["1.0"]).map(c=>`<option value="${esc(c)}" ${c===A.cohort?"selected":""}>Unlimited You ${esc(c)}</option>`).join("")}</select></div>
     ${tabs.map(([k,t,i])=>`<button class="nav ${A.tab===k?"on":""}" data-t="${k}">${ic(i)}${t}</button>`).join("")}
     <div class="spacer"></div><button class="nav" id="aout">${ic("logout")}Chiqish</button></aside>
     <main class="main" id="av"></main>
     <nav class="mob-nav">${tabs.map(([k,t,i])=>`<button class="${A.tab===k?"on":""}" data-t="${k}">${ic(i)}${t.split(" ")[0]}</button>`).join("")}</nav></div><div id="modal"></div>`;
   root.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{A.tab=b.dataset.t;renderAdmin()});
+  document.getElementById("acoh").onchange=e=>{A.cohort=e.target.value;try{sessionStorage.setItem("uy_cohort",A.cohort)}catch(_){}adminReload()};
   document.getElementById("aout").onclick=()=>{try{sessionStorage.removeItem("uy_admin")}catch(e){}A.token=null;adminLogin()};
   const v=document.getElementById("av");
   ({subs:aSubs,stats:aStats,students:aStudents,lessons:aLessons,res:aRes,set:aSet})[A.tab](v,d);
@@ -612,7 +614,7 @@ function aSubs(v,d){
 
 function aStudents(v,d){
   v.innerHTML=`<div class="top"><div><p class="kick">Ustoz paneli</p><h2>O'quvchilar <span class="muted" style="font-size:22px">${d.students.length}</span></h2></div>
-    <div class="card" style="padding:14px 18px"><p class="muted" style="font-size:13px">Ro'yxatdan o'tish uchun kurs kodi</p><p style="font-family:Poppins;font-weight:800;font-size:20px;letter-spacing:2px">${esc(d.join_code)}</p></div></div>
+    ${A.cohort==="1.0"?`<div class="card" style="padding:14px 18px"><p class="muted" style="font-size:13px">Ro'yxatdan o'tish uchun kurs kodi</p><p style="font-family:Poppins;font-weight:800;font-size:20px;letter-spacing:2px">${esc(d.join_code)}</p></div>`:`<div class="card" style="padding:14px 18px"><p class="muted" style="font-size:13px">Bir martalik kodlar</p><p style="font-family:Poppins;font-weight:800;font-size:20px">${(d.invites||[]).filter(i=>!i.used).length} / ${(d.invites||[]).length} bo'sh</p><p class="muted" style="font-size:13px">Sozlamalar bo'limida</p></div>`}</div>
   <div class="card scroll" style="padding:8px"><table><tr><th>#</th><th>Ism</th><th>Kontakt</th><th>Kod</th><th>Vazifa</th><th>Ball</th><th>Bonus berish</th><th></th></tr>
   ${d.students.map(s=>`<tr><td>${s.rank}</td><td><b>${esc(s.name)}</b><br><span class="muted">${fmtDate(s.joined)}</span></td><td>${esc(s.phone||"")}<br><span class="muted">${esc(s.telegram||"")}</span>${s.tg_linked?`<br><span class="tag ok" style="margin-top:4px">${ic("send",12)} bot ulangan</span>`:""}</td><td style="font-family:Poppins;font-weight:700;letter-spacing:2px">${esc(s.code)}</td><td>${s.done}</td><td><b>${s.total}</b><br><span class="muted">vazifa ${s.hw} · vaqt ${s.ontime} · bonus ${s.bonus}</span></td>
     <td style="min-width:240px"><div style="display:flex;gap:6px"><input type="number" id="bp_${s.id}" placeholder="+5" style="width:70px;padding:8px"><input id="br_${s.id}" placeholder="Sabab" style="padding:8px"><button class="btn lime sm" data-b="${s.id}">${ic("plus",16)}</button></div></td>
@@ -632,7 +634,7 @@ function confirmBox(text,yes){
 const toLocalInput=iso=>{if(!iso)return"";const d=new Date(new Date(iso).getTime()+5*3600e3);return d.toISOString().slice(0,16)};
 const fromLocalInput=v=>v?v+":00+05:00":"";
 function aLessons(v,d){
-  v.innerHTML=`<div class="top"><div><p class="kick">Ustoz paneli</p><h2>Darslar</h2><p class="muted" style="margin-top:6px">Dars ochilgach o'quvchilar prezentatsiya va vazifani ko'radi. Vaqt — Toshkent vaqti.</p></div><button class="btn" id="addL">${ic("plus")} Yangi dars</button></div>
+  v.innerHTML=`<div class="top"><div><p class="kick">Ustoz paneli</p><h2>Darslar <span class="muted" style="font-size:22px">${esc(A.cohort)}</span></h2><p class="muted" style="margin-top:6px">Faqat Unlimited You ${esc(A.cohort)} o'quvchilari ko'radi. Dars ochilgach o'quvchilar prezentatsiya va vazifani ko'radi. Vaqt — Toshkent vaqti.</p></div><button class="btn" id="addL">${ic("plus")} Yangi dars</button></div>
   <div class="grid">${d.lessons.map(l=>lessonForm(l)).join("")}<div id="newL"></div></div>`;
   document.getElementById("addL").onclick=()=>{document.getElementById("newL").innerHTML=lessonForm({id:null,num:(d.lessons.at(-1)?.num||0)+1,title:"",max_points:10,is_open:false});bindLessonForms(v)};
   bindLessonForms(v);
@@ -655,7 +657,7 @@ function lessonForm(l){const k=l.id??"new";return `<form class="card" data-lf="$
   <div style="display:flex;gap:10px;margin-top:16px"><button class="btn lime sm">Saqlash</button>${l.id?`<button type="button" class="btn ghost sm" data-ld="${l.id}">O'chirish</button>`:""}</div></form>`}
 function bindLessonForms(v){
   v.querySelectorAll("[data-lf]").forEach(f=>f.onsubmit=e=>{e.preventDefault();const g=n=>f.elements[n].value;
-    const p={num:parseInt(g("num"),10),title:g("title").trim(),program:g("program"),description:g("description"),slides_url:g("slides_url").trim(),extra_url:g("extra_url").trim(),homework:g("homework"),deadline:fromLocalInput(g("deadline")),max_points:parseInt(g("max_points"),10)||10,is_open:f.elements.is_open.checked};
+    const p={cohort:A.cohort,num:parseInt(g("num"),10),title:g("title").trim(),program:g("program"),description:g("description"),slides_url:g("slides_url").trim(),extra_url:g("extra_url").trim(),homework:g("homework"),deadline:fromLocalInput(g("deadline")),max_points:parseInt(g("max_points"),10)||10,is_open:f.elements.is_open.checked};
     if(f.dataset.lf!=="new")p.id=parseInt(f.dataset.lf,10);
     adminCall("course_admin_save_lesson",{p},"Saqlandi")});
   v.querySelectorAll("[data-ld]").forEach(b=>b.onclick=()=>confirmBox("Dars va unga topshirilgan barcha vazifalar o'chirilsinmi?",()=>adminCall("course_admin_delete_lesson",{p_id:parseInt(b.dataset.ld,10)},"O'chirildi")));
@@ -669,7 +671,7 @@ function aRes(v,d){
     <button class="btn lime sm" style="margin-top:16px">${ic("plus",16)} Qo'shish</button></form>
   <div class="card scroll" style="padding:8px;margin-top:18px"><table><tr><th>Bo'lim</th><th>Nomi</th><th>Izoh</th><th>Dars</th><th></th></tr>
   ${d.resources.map(r=>`<tr><td>${esc(r.category)}</td><td><a href="${safeUrl(r.url)}" target="_blank" rel="noopener">${esc(r.title)}</a></td><td class="muted">${esc(r.note||"")}</td><td>${r.lesson_num??""}</td><td><button class="btn ghost sm" data-rd="${r.id}">O'chirish</button></td></tr>`).join("")}</table></div>`;
-  document.getElementById("fr").onsubmit=e=>{e.preventDefault();const f=e.target;adminCall("course_admin_save_resource",{p:{title:f.title.value,url:f.url.value,category:f.category.value,note:f.note.value,lesson_num:f.lesson_num.value}},"Qo'shildi")};
+  document.getElementById("fr").onsubmit=e=>{e.preventDefault();const f=e.target;adminCall("course_admin_save_resource",{p:{cohort:A.cohort,title:f.title.value,url:f.url.value,category:f.category.value,note:f.note.value,lesson_num:f.lesson_num.value}},"Qo'shildi")};
   v.querySelectorAll("[data-rd]").forEach(b=>b.onclick=()=>adminCall("course_admin_delete_resource",{p_id:parseInt(b.dataset.rd,10)},"O'chirildi"));
 }
 
@@ -682,6 +684,14 @@ function aSet(v,d){
     <p class="muted" style="font-size:14px;margin-top:14px">Kurs kodini almashtirsangiz, eski kod bilan yangi ro'yxatdan o'tib bo'lmaydi. Ro'yxatdan o'tganlar o'z shaxsiy kodlari bilan kiraveradi.</p>
   </form>`;
   document.getElementById("fs").onsubmit=e=>{e.preventDefault();adminCall("course_admin_settings",{p_join_code:e.target.jc.value,p_new_password:e.target.pw.value},"Saqlandi")};
+  const inv=d.invites||[];
+  v.insertAdjacentHTML("beforeend",`<div class="card" style="max-width:760px;margin-top:18px">
+    <h3>Unlimited You ${esc(A.cohort)} — bir martalik kodlar</h3>
+    <p class="muted" style="font-size:14px;margin-top:6px">Har bir kod bilan faqat bitta o'quvchi ro'yxatdan o'tadi va u avtomatik ${esc(A.cohort)} oqimiga tushadi. Kodni ro'yxatdan o'tishdagi “Kurs kodi” maydoniga yozadi.</p>
+    ${inv.length?`<div class="scroll" style="margin-top:12px"><table><tr><th>Kod</th><th>Holati</th></tr>${inv.map(i=>`<tr><td style="font-family:Poppins;font-weight:700;letter-spacing:2px">${esc(i.code)}</td><td>${i.used?`<span class="tag ok">${esc(i.student||"Ishlatilgan")}</span> <span class="muted">${fmtDate(i.used_at)}</span>`:`<span class="tag">Bo'sh</span>`}</td></tr>`).join("")}</table></div>`:`<p class="muted" style="margin-top:12px">Hali kod yaratilmagan.</p>`}
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center"><input type="number" id="invN" value="10" min="1" max="50" style="width:90px;padding:8px"><button class="btn lime sm" id="invMake">${ic("plus",16)} Yangi kodlar</button>${inv.some(i=>!i.used)?`<button class="btn ghost sm" id="invCopy">Bo'sh kodlarni nusxalash</button>`:""}</div></div>`);
+  document.getElementById("invMake").onclick=()=>adminCall("course_admin_invites",{p_cohort:A.cohort,p_count:parseInt(document.getElementById("invN").value,10)||0},"Kodlar yaratildi");
+  const cp=document.getElementById("invCopy");if(cp)cp.onclick=async()=>{try{await navigator.clipboard.writeText(inv.filter(i=>!i.used).map(i=>i.code).join("\n"));toast("Nusxalandi")}catch(e){toast("Nusxalab bo'lmadi")}};
 }
 
 // ===== v2: Telegram, Grantlarim, AI tekshiruv, o'zaro baholash, tarix =====

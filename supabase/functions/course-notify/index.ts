@@ -1,4 +1,4 @@
-// Kurs xabarnomalari Telegram orqali: baholandi, yangi dars ochildi, muddat yaqin, grant muddati yaqin.
+// Kurs xabarnomalari Telegram orqali (har bir oqim — 1.0, 2.0 — faqat o'z darslari haqida): baholandi, yangi dars ochildi, muddat yaqin, grant muddati yaqin.
 // Faqat bazadagi trigger va pg_cron chaqiradi (x-cron-key bilan).
 import { createClient } from "npm:@supabase/supabase-js@2";
 
@@ -39,10 +39,10 @@ async function graded(subId: string) {
 }
 
 async function lessonOpen(lessonId: number) {
-  const { data: l } = await db.from("course_lessons").select("id,num,title,deadline,is_open,homework").eq("id", lessonId).maybeSingle();
+  const { data: l } = await db.from("course_lessons").select("id,num,title,deadline,is_open,homework,cohort").eq("id", lessonId).maybeSingle();
   if (!l?.is_open) return 0;
   if (!(await once("lesson_open", String(l.id), null))) return 0;
-  const { data: sts } = await db.from("course_students").select("tg_id").not("tg_id", "is", null);
+  const { data: sts } = await db.from("course_students").select("tg_id").eq("cohort", l.cohort ?? "1.0").not("tg_id", "is", null);
   const text = `🆕 <b>${l.num}-dars ochildi: ${esc(l.title)}</b>\n\nPrezentatsiya va uy vazifasi platformada.` +
     (l.deadline ? `\n⏰ Muddat: <b>${fmt(l.deadline)}</b> (o'z vaqtida topshirsangiz +2 ball)` : "");
   let n = 0;
@@ -54,14 +54,15 @@ async function deadlines() {
   let n = 0;
   const now = Date.now();
   // Dars muddati: 24 soat ichida tugaydi, vazifa hali topshirilmagan
-  const { data: ls } = await db.from("course_lessons").select("id,num,title,deadline").eq("is_open", true)
+  const { data: ls } = await db.from("course_lessons").select("id,num,title,deadline,cohort").eq("is_open", true)
     .gt("deadline", new Date(now).toISOString()).lt("deadline", new Date(now + 24 * 36e5).toISOString());
   if (ls?.length) {
-    const { data: sts } = await db.from("course_students").select("id,tg_id").not("tg_id", "is", null);
+    const { data: sts } = await db.from("course_students").select("id,tg_id,cohort").not("tg_id", "is", null);
     for (const l of ls) {
       const { data: subs } = await db.from("course_submissions").select("student_id").eq("lesson_id", l.id);
       const done = new Set((subs ?? []).map((s) => s.student_id));
       for (const s of sts ?? []) {
+        if ((s.cohort ?? "1.0") !== (l.cohort ?? "1.0")) continue;
         if (done.has(s.id) || !(await once("deadline", String(l.id), s.id))) continue;
         if (await send(s.tg_id, `⏰ <b>${l.num}-dars vazifasi muddati yaqin</b>\n${esc(l.title)}\n\nMuddat: <b>${fmt(l.deadline)}</b>. Hozir topshirsangiz +2 ball olasiz. Hammasi tayyor bo'lmasa ham, tayyorini yuboring.`)) n++;
       }
