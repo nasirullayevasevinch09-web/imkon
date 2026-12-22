@@ -1,0 +1,202 @@
+@ To be: am, is, are|Unit 1
+"Bo'lmoq" fe'li. O'zbekchada -man, -san, -dir qo'shimchalari o'rnida turadi va inglizchada **tushib qolmaydi**.
+I **am** · you / we / they **are** · he / she / it **is**
+I **am** a student. = Men o'quvchiman.
+Inkor: **not** qo'shiladi. She **is not** (isn't) a doctor. = U shifokor emas.
+Savol: fe'l oldinga chiqadi. **Are** you ready? = Tayyormisiz?
+c|I ___ a student.|am|is|are
+c|She ___ my sister.|is|am|are
+c|They ___ at home.|are|is|am
+c|___ you ready?|Are|Is|Am
+c|He ___ a teacher. He is a doctor.|isn't|aren't|am not
+t|We ___ (to be) friends.|are|'re
+o|Mening ismim Lola.|My name is Lola
+o|Siz talabamisiz?|Are you a student
+@ A / an, ko'plik, this va that|Unit 1, 22, 28
+Bitta narsa haqida gapirganda **a** yoki **an** qo'yiladi. Unli tovushdan oldin **an**: **an** apple, **a** book.
+Ko'plik: oxiriga **-s**: book, book**s**. Ba'zilari o'zgaradi: man, **men**; woman, **women**; child, **children**.
+**this** = bu (yaqin), **these** = bular (yaqin)
+**that** = anavi (uzoq), **those** = anavilar (uzoq)
+**These are** my books. = Bular mening kitoblarim.
+c|It is ___ apple.|an|a|two
+c|She is ___ teacher.|a|an|some
+c|I have two ___.|sisters|sister|a sister
+c|___ are my books.|These|This|That
+c|___ is my phone.|This|These|Those
+t|One man, two ___ (man).|men
+t|Three ___ (child) are here.|children
+o|Bular mening kalitlarim.|These are my keys
+@ There is / there are|Unit 1, 41
+Biror joyda narsa **borligini** aytamiz.
+Bitta bo'lsa **there is**, ko'p bo'lsa **there are**.
+**There is** a book on the table. = Stol ustida kitob bor.
+Savol: **Is there** a bank near here? = Yaqin atrofda bank bormi?
+Joy: **in** = ichida, **on** = ustida, **under** = ostida, **near** = yonida, **between** = orasida
+c|There ___ a cat under the chair.|is|are|am
+c|There ___ three rooms in my house.|are|is|be
+c|___ there a park near your house?|Is|Are|Am
+c|The key is ___ the bag. (ichida)|in|on|under
+c|The picture is ___ the wall.|on|in|between
+t|There ___ (not) a bank here. Bu yerda bank yo'q.|isn't|is not
+o|Bog'da daraxtlar bor.|There are trees in the park
+o|Karavot ostida quti bor.|There is a box under the bed
+@ Have got va kimniki: my, your, his|Unit 25, 31, 32
+**have / have got** = menda bor. I, you, we, they **have**; he, she, it **has**.
+I **have** a brother. She **has got** a car.
+Egalik: I, **my**; you, **your**; he, **his**; she, **her**; it, **its**; we, **our**; they, **their**
+Ismga **'s** qo'shiladi: Ali**'s** book = Alining kitobi.
+**his** erkakka, **her** ayolga tegishli.
+c|I ___ two brothers.|have|has|am
+c|She ___ a new phone.|has|have|is
+c|This is Ali. ___ car is white.|His|Her|He
+c|This is Lola. ___ dress is red.|Her|His|She
+c|We love ___ parents.|our|we|us
+t|They are at home with ___ (they) children.|their
+o|Bu Alining kitobi.|This is Ali's book
+o|Uning (ayol) katta oilasi bor.|She has a big family
+@ Present Simple: har kungi ishlar|Unit 2
+Doim yoki har kuni takrorlanadigan ish.
+I / you / we / they **work**. He / she / it work**s**: uchinchi shaxsda **-s** qo'shiladi.
+**-es**: go, go**es**; watch, watch**es**; do, do**es**. study, stud**ies**.
+My father **works** in a bank. = Otam bankda ishlaydi.
+Eng ko'p xato: he, she, it bilan **-s** ni unutish.
+c|I ___ tea every morning.|drink|drinks|am drink
+c|He ___ in an office.|works|work|working
+c|They ___ in Tashkent.|live|lives|is live
+c|She ___ to school by bus.|goes|go|gos
+t|My sister ___ (study) English.|studies
+t|The lesson ___ (start) at eight.|starts
+o|Men har kuni suv ichaman.|I drink water every day
+o|U (ayol) inglizcha yaxshi gapiradi.|She speaks English well
+@ Present Simple: inkor va savol|Unit 4
+Inkor: I / you / we / they **don't**; he / she / it **doesn't** + fe'l.
+Savol: **Do** you...? **Does** she...?
+**doesn't** va **does** dan keyin fe'lga -s **qo'shilmaydi**: She **doesn't eat** meat.
+**Do** you **like** tea? Yes, I **do**. / No, I **don't**.
+c|I ___ like onions.|don't|doesn't|am not
+c|He ___ drink coffee.|doesn't|don't|isn't
+c|___ you speak English?|Do|Does|Are
+c|___ she live here?|Does|Do|Is
+c|She doesn't ___ on Sunday.|work|works|working
+t|Do you like tea? No, I ___.|don't|do not
+o|Men go'sht yemayman.|I don't eat meat
+o|Siz qayerda yashaysiz?|Where do you live
+@ Always, usually va at, on, in|Unit 41
+**always** doim, **usually** odatda, **often** tez-tez, **sometimes** ba'zan, **never** hech qachon
+Bu so'zlar fe'ldan **oldin**, "to be" dan **keyin** keladi: I **always** drink tea. He **is never** late.
+Vaqt: **at** seven o'clock, **at** night
+**on** Monday, **on** Friday
+**in** the morning, **in** summer, **in** May
+c|The lesson is ___ Monday.|on|at|in
+c|I get up ___ six o'clock.|at|on|in
+c|It is cold ___ winter.|in|on|at
+c|He ___ late. (hech qachon)|is never|never is|never
+c|I drink tea ___ the morning.|in|on|at
+t|I sleep ___ night.|at
+o|Biz bog'ga tez-tez boramiz.|We often go to the park
+o|Men ertalab doim choy ichaman.|I always drink tea in the morning
+@ Can va buyruq gaplar|Unit 19, 40
+**can** = qila olmoq. Hamma shaxsda bir xil, -s qo'shilmaydi: She **can swim**.
+Inkor: **can't**. I **can't drive**. = Mashina haydashni bilmayman.
+Savol: **Can** you **help** me? = Yordam bera olasizmi?
+Buyruq: fe'lning o'zi. **Open** the door. = Eshikni oching.
+Taqiq: **Don't**. **Don't be** late. = Kechikmang.
+c|She can ___ very well.|sing|sings|singing
+c|I ___ swim. Suzishni bilmayman.|can't|don't can|not can
+c|___ you help me, please?|Can|Are|Does
+c|___ the window, please.|Open|Opens|Opening
+c|___ be late!|Don't|Not|Doesn't
+t|He can ___ (run) fast.|run
+o|Menga yordam bera olasizmi?|Can you help me
+o|Bu yerga keling, iltimos.|Come here please
+@ Present Continuous: hozir bo'layotgan ish|Unit 5
+**am / is / are + fe'l + -ing** = ayni hozir bo'lyapti.
+I **am reading**. = O'qiyapman. She **is sleeping**. = U uxlayapti.
+Imlo: write, writ**ing**; sit, sit**ting**; run, run**ning**.
+Inkor: They **are not working**.
+Savol: What **are** you **doing**? = Nima qilyapsiz?
+c|I ___ reading now.|am|is|are
+c|The baby ___ sleeping.|is|are|am
+c|They are ___ football.|playing|play|plays
+c|What ___ you doing?|are|do|is
+t|He is ___ (write) a letter.|writing
+t|She is ___ (sit) in the garden.|sitting
+o|Men avtobusni kutyapman.|I am waiting for the bus
+o|Nega kulyapsiz?|Why are you laughing
+@ Har kunimi yoki hozirmi?|Unit 7
+**every day, usually, always** bo'lsa: Present Simple. I **work** every day.
+**now, at the moment, Look!** bo'lsa: Present Continuous. I **am working** now.
+**know, like, want, need, love, understand** odatda -ing olmaydi: I **want** tea. (I am wanting emas)
+c|She ___ tea every morning.|drinks|is drinking|drink
+c|Look! The bird ___.|is singing|sings|sing
+c|I ___ this book. Menga yoqadi.|like|am liking|likes
+c|We ___ dinner now.|are having|have|has
+c|He usually ___ up at seven.|gets|is getting|get
+t|Be quiet! The baby ___ (sleep).|is sleeping|'s sleeping
+t|My father ___ (work) in a bank every day.|works
+o|Men sizni tushunaman.|I understand you
+@ Some, any, much, many|Unit 22, 23, 25
+Sanaladigan: apple, two apples. Sanalmaydigan: water, bread, money, rice (ko'pligi va **a** yo'q).
+**some** = bir oz, darak gapda: I have **some** water.
+**any** = inkor va savolda: I don't have **any** money. Do you have **any** eggs?
+**How many** + sanaladigan: How many apples? **How much** + sanalmaydigan: How much water?
+**How much is it?** = Bu qancha turadi?
+c|I have ___ bread.|some|any|a
+c|There isn't ___ milk.|any|some|a
+c|How ___ students are there?|many|much|any
+c|How ___ sugar do you want?|much|many|some
+c|Do you have ___ brothers?|any|much|a
+t|How ___ is this shirt?|much
+o|Menga bir oz suv kerak.|I need some water
+o|Nechta kitobingiz bor?|How many books do you have
+@ Savol so'zlari|Unit 26
+**Who** kim, **What** nima, **Where** qayerda, **When** qachon, **Why** nega, **How** qanday, **Which** qaysi
+Tartib: **savol so'zi + do/does/am/is/are + ega + fe'l**
+Where **do you live**? When **does the lesson start**? Who **is she**?
+**Why...?** savoliga **Because...** bilan javob beriladi.
+c|___ is your name?|What|Who|Where
+c|___ do you live? In Samarkand.|Where|When|Who
+c|___ is that man? My brother.|Who|What|Why
+c|___ are you sad? Because I am ill.|Why|When|How
+c|When ___ the lesson start?|does|do|is
+t|___ are you? I'm fine, thank you.|how
+o|Dars qachon boshlanadi?|When does the lesson start
+o|Ruchkangiz qayerda?|Where is your pen
+@ O'tgan zamon 1: was, were va -ed|Unit 8
+"Edi": I / he / she / it **was**; you / we / they **were**. I **was** ill yesterday.
+Oddiy fe'llarga **-ed**: work, work**ed**; live, liv**ed**; study, stud**ied**; stop, stop**ped**.
+Hamma shaxsda bir xil: He **worked**. They **worked**.
+Belgilari: **yesterday, last week, two days ago**
+c|I ___ at home yesterday.|was|were|am
+c|They ___ happy.|were|was|are
+c|We ___ a film last night.|watched|watch|watches
+c|___ you at school yesterday?|Were|Was|Did
+t|She ___ (visit) her grandmother last week.|visited
+t|He ___ (study) English two years ago.|studied
+o|Men yakshanba kuni dam oldim.|I rested on Sunday
+o|Film zerikarli edi.|The film was boring
+@ O'tgan zamon 2: noto'g'ri fe'llar va did|Unit 10
+Ba'zi fe'llar -ed olmaydi, yodlanadi: go, **went**; see, **saw**; eat, **ate**; buy, **bought**; have, **had**; come, **came**.
+Inkor: **didn't** + fe'lning **birinchi** shakli: I **didn't go**. (didn't went emas)
+Savol: **Did** you **see** him? Where **did** you **go**?
+c|I ___ to the market yesterday.|went|go|goed
+c|She ___ two apples.|ate|eated|eat
+c|I didn't ___ him.|see|saw|seen
+c|___ you do your homework?|Did|Do|Were
+c|Where did you ___?|go|went|going
+t|He ___ (buy) a new car last month.|bought
+t|We ___ (have) dinner at seven yesterday.|had
+o|Men kecha ukangizni ko'rdim.|I saw your brother yesterday
+@ Kelasi zamon: going to va will|Unit 17
+**am / is / are going to + fe'l** = oldindan qilingan reja: I **am going to visit** my friend tomorrow.
+**will + fe'l** = hozir qilingan qaror, va'da yoki fikr: I **will help** you. I think it **will rain**.
+Inkor: I'm **not going to**..., **won't** (will not)
+Savol: **Are** you **going to** work tomorrow? **Will** you come?
+c|I ___ going to buy a car.|am|will|do
+c|She is going to ___ English.|study|studies|studying
+c|Don't worry, I ___ help you.|will|am|going to
+c|___ you going to travel in summer?|Are|Will|Do
+c|I think it will ___ tomorrow.|rain|rains|raining
+t|He will not come. = He ___ come.|won't
+o|Men sizga tez orada qo'ng'iroq qilaman.|I will call you soon
+o|Biz ertaga bog'ga bormoqchimiz.|We are going to go to the park tomorrow

@@ -1,0 +1,429 @@
+# Tanishuv
+hello|salom|👋|Hello, I am Ali.|Salom, men Aliman.
+name|ism|🏷️|My name is Lola.|Mening ismim Lola.
+I|men|🙋|I am a student.|Men o'quvchiman.
+you|sen, siz|👉|You are my friend.|Sen mening do'stimsan.
+friend|do'st|🤝|He is my friend.|U mening do'stim.
+student|o'quvchi, talaba|🎓|She is a student.|U talaba.
+teacher|o'qituvchi|👩‍🏫|My teacher is kind.|O'qituvchim mehribon.
+good|yaxshi|👍|You are a good student.|Siz yaxshi o'quvchisiz.
+yes|ha|✅|Yes, I am ready.|Ha, men tayyorman.
+no|yo'q|❌|No, I am not a doctor.|Yo'q, men shifokor emasman.
+please|iltimos|🙏|Sit down, please.|O'tiring, iltimos.
+thank you|rahmat|💐|Thank you, my friend.|Rahmat, do'stim.
+# Odamlar
+he|u (erkak)|👨|He is a doctor.|U shifokor.
+she|u (ayol)|👩|She is my sister.|U mening opam.
+we|biz|👥|We are at home.|Biz uydamiz.
+they|ular|👨‍👩‍👧|They are students.|Ular talabalar.
+man|erkak kishi|👨|The man is tall.|Bu kishi baland bo'yli.
+woman|ayol|👩|The woman is a teacher.|Bu ayol o'qituvchi.
+boy|o'g'il bola|👦|The boy is happy.|Bola xursand.
+girl|qiz bola|👧|The girl is my friend.|Bu qiz mening do'stim.
+child|bola|🧒|The child is five years old.|Bola besh yoshda.
+people|odamlar|👥|The people are kind.|Odamlar mehribon.
+person|kishi, inson|🧍|He is a good person.|U yaxshi inson.
+baby|chaqaloq|👶|The baby is small.|Chaqaloq kichkina.
+# Oila
+family|oila|👨‍👩‍👧‍👦|My family is big.|Mening oilam katta.
+mother|ona|👩|My mother is a doctor.|Onam shifokor.
+father|ota|👨|My father is at work.|Otam ishda.
+brother|aka, uka|👦|My brother is ten.|Ukam o'n yoshda.
+sister|opa, singil|👧|My sister is a student.|Singlim talaba.
+son|o'g'il (farzand)|👦|Her son is five.|Uning o'g'li besh yoshda.
+daughter|qiz (farzand)|👧|His daughter is a baby.|Uning qizi chaqaloq.
+grandmother|buvi|👵|My grandmother is kind.|Buvim mehribon.
+grandfather|bobo|👴|My grandfather is old.|Bobom keksa.
+husband|er (turmush o'rtoq)|🤵|Her husband is a driver.|Uning eri haydovchi.
+wife|xotin (turmush o'rtoq)|👰|His wife is a teacher.|Uning xotini o'qituvchi.
+parents|ota-ona|👫|My parents are at home.|Ota-onam uyda.
+# Sonlar
+one|bir|1️⃣|I have one brother.|Mening bitta ukam bor.
+two|ikki|2️⃣|I have two sisters.|Mening ikkita singlim bor.
+three|uch|3️⃣|Three students are here.|Uch o'quvchi shu yerda.
+four|to'rt|4️⃣|The baby is four months old.|Chaqaloq to'rt oylik.
+five|besh|5️⃣|It is five o'clock.|Soat besh bo'ldi.
+six|olti|6️⃣|My son is six.|O'g'lim olti yoshda.
+seven|yetti|7️⃣|There are seven days in a week.|Bir haftada yetti kun bor.
+eight|sakkiz|8️⃣|The lesson is at eight.|Dars soat sakkizda.
+nine|to'qqiz|9️⃣|I am at home at nine.|Soat to'qqizda uydaman.
+ten|o'n|🔟|I have ten books.|Mening o'nta kitobim bor.
+twenty|yigirma|🔢|She is twenty years old.|U yigirma yoshda.
+hundred|yuz (100)|💯|It is one hundred years old.|Bu yuz yoshda.
+# Narsalar
+book|kitob|📖|This is my book.|Bu mening kitobim.
+pen|ruchka|🖊️|The pen is blue.|Ruchka ko'k.
+notebook|daftar|📓|My notebook is new.|Daftarim yangi.
+bag|sumka|🎒|Your bag is heavy.|Sumkangiz og'ir.
+phone|telefon|📱|My phone is old.|Telefonim eski.
+key|kalit|🔑|Where is my key?|Kalitim qayerda?
+watch|qo'l soati|⌚|This watch is nice.|Bu soat chiroyli.
+money|pul|💵|The money is in the bag.|Pul sumkada.
+table|stol|🪵|The book is on the table.|Kitob stol ustida.
+chair|stul|🪑|This chair is small.|Bu stul kichik.
+door|eshik|🚪|The door is open.|Eshik ochiq.
+window|deraza|🪟|The window is closed.|Deraza yopiq.
+# Ranglar
+red|qizil|🔴|The apple is red.|Olma qizil.
+blue|ko'k|🔵|The sky is blue.|Osmon ko'k.
+green|yashil|🟢|The tree is green.|Daraxt yashil.
+yellow|sariq|🟡|The sun is yellow.|Quyosh sariq.
+black|qora|⚫|My cat is black.|Mushugim qora.
+white|oq|⚪|The door is white.|Eshik oq.
+brown|jigarrang|🟤|His eyes are brown.|Uning ko'zlari jigarrang.
+color|rang|🎨|What color is it?|Bu qanday rangda?
+big|katta|🐘|The house is big.|Uy katta.
+small|kichkina|🐜|My room is small.|Xonam kichkina.
+new|yangi|✨|I have a new phone.|Mening yangi telefonim bor.
+old|eski, keksa|🕰️|This car is old.|Bu mashina eski.
+# Uy
+house|uy (bino)|🏠|Our house is new.|Uyimiz yangi.
+home|uy (yashash joyi)|🏡|I am at home now.|Men hozir uydaman.
+room|xona|🛋️|There are three rooms.|Uchta xona bor.
+kitchen|oshxona|🍳|My mother is in the kitchen.|Onam oshxonada.
+bathroom|hammom, yuvinish xonasi|🛁|The bathroom is clean.|Hammom toza.
+bedroom|yotoqxona|🛏️|My bedroom is small.|Yotoqxonam kichkina.
+bed|karavot|🛏️|The cat is on the bed.|Mushuk karavot ustida.
+wall|devor|🧱|The wall is white.|Devor oq.
+floor|pol, qavat|🪵|The bag is on the floor.|Sumka polda.
+garden|bog', hovli|🌳|There is a tree in the garden.|Hovlida daraxt bor.
+clean|toza|🧼|The room is clean.|Xona toza.
+dirty|iflos, kir|🧹|The floor is dirty.|Pol iflos.
+# Shahar
+city|shahar|🏙️|Tashkent is a big city.|Toshkent katta shahar.
+street|ko'cha|🛣️|My house is on this street.|Uyim shu ko'chada.
+shop|do'kon|🏪|The shop is open.|Do'kon ochiq.
+school|maktab|🏫|The children are at school.|Bolalar maktabda.
+hospital|kasalxona|🏥|She is in the hospital.|U kasalxonada.
+bank|bank|🏦|The bank is near the park.|Bank bog' yonida.
+park|istirohat bog'i|🏞️|There are trees in the park.|Bog'da daraxtlar bor.
+market|bozor|🧺|The market is far.|Bozor uzoq.
+near|yaqin, yonida|📍|The school is near my house.|Maktab uyimga yaqin.
+far|uzoq|🗺️|The airport is far.|Aeroport uzoq.
+here|shu yerda|📌|My friends are here.|Do'stlarim shu yerda.
+there|u yerda|👉|The shop is there.|Do'kon u yerda.
+# Joylashuv
+in|ichida|📥|The key is in the bag.|Kalit sumkada.
+on|ustida|🔛|The phone is on the table.|Telefon stol ustida.
+under|ostida|⬇️|The cat is under the chair.|Mushuk stul ostida.
+behind|orqasida|🔙|The garden is behind the house.|Bog' uy orqasida.
+between|orasida|↔️|The bank is between two shops.|Bank ikki do'kon orasida.
+left|chap|⬅️|The door is on the left.|Eshik chap tomonda.
+right|o'ng, to'g'ri|➡️|The kitchen is on the right.|Oshxona o'ng tomonda.
+open|ochiq, ochmoq|📂|Open the window, please.|Derazani oching, iltimos.
+closed|yopiq|🔒|The bank is closed today.|Bank bugun yopiq.
+box|quti|📦|There is a box under the bed.|Karavot ostida quti bor.
+picture|rasm|🖼️|The picture is on the wall.|Rasm devorda.
+tree|daraxt|🌳|This tree is very old.|Bu daraxt juda qari.
+# Ovqat
+food|ovqat|🍲|The food is good.|Ovqat yaxshi.
+bread|non|🍞|I like bread.|Men nonni yaxshi ko'raman.
+water|suv|💧|Cold water, please.|Sovuq suv, iltimos.
+tea|choy|🍵|My father drinks tea.|Otam choy ichadi.
+milk|sut|🥛|The baby drinks milk.|Chaqaloq sut ichadi.
+meat|go'sht|🥩|I don't eat meat.|Men go'sht yemayman.
+rice|guruch|🍚|We eat rice.|Biz guruch yeymiz.
+egg|tuxum|🥚|I have two eggs.|Menda ikkita tuxum bor.
+apple|olma|🍎|This apple is sweet.|Bu olma shirin.
+sugar|shakar|🧂|Tea with sugar, please.|Shakarli choy, iltimos.
+hot|issiq|🔥|The tea is hot.|Choy issiq.
+cold|sovuq|🧊|The water is cold.|Suv sovuq.
+# Harakatlar
+go|bormoq|🚶|I go to school every day.|Men har kuni maktabga boraman.
+come|kelmoq|🏃|Come here, please.|Bu yerga keling, iltimos.
+eat|yemoq|🍽️|I eat breakfast at seven.|Men soat yettida nonushta qilaman.
+drink|ichmoq|🥤|I drink water every day.|Men har kuni suv ichaman.
+sleep|uxlamoq|😴|The baby sleeps a lot.|Chaqaloq ko'p uxlaydi.
+work|ishlamoq, ish|💼|My father works in a bank.|Otam bankda ishlaydi.
+live|yashamoq|🏠|I live in Tashkent.|Men Toshkentda yashayman.
+like|yoqtirmoq|❤️|I like this book.|Menga bu kitob yoqadi.
+have|ega bo'lmoq (menda bor)|🤲|I have a new bag.|Mening yangi sumkam bor.
+want|xohlamoq|⭐|I want a cup of tea.|Men bir piyola choy xohlayman.
+know|bilmoq|💡|I know the answer.|Men javobni bilaman.
+speak|gapirmoq|🗣️|She speaks English well.|U inglizcha yaxshi gapiradi.
+# Kun tartibi
+morning|ertalab, tong|🌅|I drink tea in the morning.|Men ertalab choy ichaman.
+afternoon|tushdan keyin|🌤️|We work in the afternoon.|Biz tushdan keyin ishlaymiz.
+evening|kechqurun|🌆|I read in the evening.|Men kechqurun kitob o'qiyman.
+night|tun, kecha|🌙|I sleep at night.|Men tunda uxlayman.
+breakfast|nonushta|🍳|Breakfast is at eight.|Nonushta soat sakkizda.
+lunch|tushlik|🍱|We have lunch at one.|Biz soat birda tushlik qilamiz.
+dinner|kechki ovqat|🍲|Dinner is ready.|Kechki ovqat tayyor.
+get up|o'rnidan turmoq|⏰|I get up at six.|Men soat oltida turaman.
+wash|yuvmoq|🧼|I wash my hands.|Men qo'limni yuvaman.
+start|boshlanmoq, boshlamoq|▶️|The lesson starts at eight.|Dars soat sakkizda boshlanadi.
+finish|tugamoq, tugatmoq|🏁|I finish work at five.|Men ishni soat beshda tugataman.
+every day|har kuni|📆|I study every day.|Men har kuni o'qiyman.
+# Hafta kunlari
+Monday|dushanba|📅|We have a lesson on Monday.|Dushanba kuni darsimiz bor.
+Tuesday|seshanba|📅|I work on Tuesday.|Men seshanba kuni ishlayman.
+Wednesday|chorshanba|📅|The test is on Wednesday.|Test chorshanba kuni.
+Thursday|payshanba|📅|She is free on Thursday.|U payshanba kuni bo'sh.
+Friday|juma|📅|I see my friends on Friday.|Juma kuni do'stlarimni ko'raman.
+Saturday|shanba|📅|The shop is open on Saturday.|Do'kon shanba kuni ochiq.
+Sunday|yakshanba|📅|I don't work on Sunday.|Yakshanba kuni ishlamayman.
+today|bugun|📍|Today is my birthday.|Bugun tug'ilgan kunim.
+tomorrow|ertaga|⏭️|Tomorrow is Friday.|Ertaga juma.
+yesterday|kecha|⏮️|Yesterday was cold.|Kecha sovuq edi.
+week|hafta|🗓️|I read one book a week.|Haftada bitta kitob o'qiyman.
+weekend|dam olish kunlari|🏖️|I rest at the weekend.|Dam olish kunlari hordiq chiqaraman.
+# O'qish
+read|o'qimoq (kitob)|📖|I read every evening.|Men har oqshom o'qiyman.
+write|yozmoq|✍️|Write your name here.|Ismingizni shu yerga yozing.
+listen|tinglamoq|👂|Listen to the teacher.|O'qituvchini tinglang.
+learn|o'rganmoq|🧠|I learn ten words every day.|Men har kuni o'nta so'z o'rganaman.
+study|o'qimoq, dars qilmoq|📚|She studies at university.|U universitetda o'qiydi.
+lesson|dars|🏫|The lesson is interesting.|Dars qiziqarli.
+word|so'z|🔤|This word is new.|Bu so'z yangi.
+question|savol|❓|I have a question.|Mening savolim bor.
+answer|javob, javob bermoq|💬|Your answer is right.|Javobingiz to'g'ri.
+homework|uy vazifasi|📝|I do my homework at home.|Uy vazifamni uyda qilaman.
+easy|oson|😌|This question is easy.|Bu savol oson.
+difficult|qiyin|😓|The test is difficult.|Test qiyin.
+# Kasblar
+job|ish, kasb|💼|He has a good job.|Uning ishi yaxshi.
+doctor|shifokor|👨‍⚕️|My aunt is a doctor.|Xolam shifokor.
+driver|haydovchi|🚕|The driver is late.|Haydovchi kechikdi.
+cook|oshpaz, pishirmoq|👨‍🍳|My brother is a cook.|Akam oshpaz.
+nurse|hamshira|👩‍⚕️|The nurse is very kind.|Hamshira juda mehribon.
+engineer|muhandis|👷|My father is an engineer.|Otam muhandis.
+seller|sotuvchi|🛍️|The seller is in the shop.|Sotuvchi do'konda.
+farmer|fermer, dehqon|👨‍🌾|The farmer has ten cows.|Fermerning o'nta sigiri bor.
+office|idora, ofis|🏢|She works in an office.|U ofisda ishlaydi.
+busy|band|⏳|I am busy today.|Bugun bandman.
+free|bo'sh, bepul|🆓|Are you free tomorrow?|Ertaga bo'shmisiz?
+help|yordam bermoq|🆘|Can you help me?|Menga yordam bera olasizmi?
+# Tez-tezlik
+always|doim|♾️|I always drink tea in the morning.|Men ertalab doim choy ichaman.
+usually|odatda|🔁|She usually gets up at seven.|U odatda soat yettida turadi.
+often|tez-tez|📈|We often go to the park.|Biz bog'ga tez-tez boramiz.
+sometimes|ba'zan|🎲|I sometimes watch TV.|Men ba'zan televizor ko'raman.
+never|hech qachon|🚫|He never drinks coffee.|U hech qachon qahva ichmaydi.
+early|erta|🐓|I get up early.|Men erta turaman.
+late|kech|🌃|Don't be late.|Kechikmang.
+now|hozir|⏱️|I am busy now.|Men hozir bandman.
+time|vaqt|⌛|What time is it?|Soat necha bo'ldi?
+hour|soat (60 daqiqa)|🕐|I study for one hour.|Men bir soat o'qiyman.
+minute|daqiqa|⏲️|Wait a minute, please.|Bir daqiqa kuting, iltimos.
+day|kun|☀️|Have a good day!|Kuningiz xayrli o'tsin!
+# Tana
+head|bosh|🗣️|My head hurts.|Boshim og'riyapti.
+face|yuz|🙂|Wash your face.|Yuzingizni yuving.
+eye|ko'z|👁️|Close your eyes.|Ko'zingizni yuming.
+ear|quloq|👂|The rabbit has long ears.|Quyonning quloqlari uzun.
+nose|burun|👃|Your nose is red.|Burningiz qizil.
+mouth|og'iz|👄|Open your mouth, please.|Og'zingizni oching, iltimos.
+hair|soch|💇|She has long hair.|Uning sochi uzun.
+hand|qo'l (kaft)|✋|My hands are cold.|Qo'llarim sovuq.
+foot|oyoq (panja)|🦶|My foot hurts.|Oyog'im og'riyapti.
+long|uzun|📏|This street is long.|Bu ko'cha uzun.
+short|qisqa, past bo'yli|✂️|His hair is short.|Uning sochi qisqa.
+tall|baland (bo'yli)|🦒|My brother is tall.|Akam baland bo'yli.
+# His-tuyg'u
+happy|xursand|😊|I am happy today.|Bugun xursandman.
+sad|xafa|😢|Why are you sad?|Nega xafasiz?
+tired|charchagan|😩|I am tired after work.|Ishdan keyin charchayman.
+hungry|och (qorni)|🍽️|The children are hungry.|Bolalar och.
+thirsty|chanqagan|🥵|I am thirsty. Water, please.|Chanqadim. Suv, iltimos.
+angry|jahli chiqqan|😠|The teacher is not angry.|O'qituvchining jahli chiqmagan.
+ill|kasal|🤒|My sister is ill.|Singlim kasal.
+fine|yaxshi, joyida|👌|I am fine, thank you.|Yaxshiman, rahmat.
+love|sevmoq|💖|I love my family.|Men oilamni sevaman.
+smile|jilmaymoq, tabassum|😄|Smile, please!|Jilmaying, iltimos!
+cry|yig'lamoq|😭|The baby is crying.|Chaqaloq yig'layapti.
+kind|mehribon|🤗|Your mother is very kind.|Onangiz juda mehribon.
+# Qobiliyat
+can|qila olmoq|💪|I can speak English.|Men inglizcha gapira olaman.
+swim|suzmoq|🏊|Can you swim?|Suza olasizmi?
+run|yugurmoq|🏃|He can run fast.|U tez yugura oladi.
+drive|mashina haydamoq|🚗|My mother can drive.|Onam mashina haydashni biladi.
+sing|qo'shiq aytmoq|🎤|She sings very well.|U juda yaxshi kuylaydi.
+dance|raqsga tushmoq|💃|I can't dance.|Men raqsga tusha olmayman.
+play|o'ynamoq, chalmoq|⚽|The boys play football.|Bolalar futbol o'ynaydi.
+draw|rasm chizmoq|✏️|Draw a cat, please.|Mushuk chizing, iltimos.
+fast|tez|⚡|This car is fast.|Bu mashina tez.
+slow|sekin|🐢|The bus is slow.|Avtobus sekin.
+well|yaxshi (qanday?)|🌟|You speak English well.|Siz inglizcha yaxshi gapirasiz.
+stop|to'xtamoq|🛑|Stop here, please.|Shu yerda to'xtang, iltimos.
+# Hozirgi harakat
+sit|o'tirmoq|🪑|They are sitting in the garden.|Ular bog'da o'tirishibdi.
+stand|turmoq (tik)|🧍|He is standing near the door.|U eshik yonida turibdi.
+walk|piyoda yurmoq|🚶|We are walking in the park.|Biz bog'da sayr qilyapmiz.
+talk|suhbatlashmoq|💬|She is talking to her friend.|U do'sti bilan gaplashyapti.
+wait|kutmoq|⌛|I am waiting for the bus.|Men avtobusni kutyapman.
+look|qaramoq|👀|Look at the picture.|Rasmga qarang.
+see|ko'rmoq|👁️|I can see the mountain.|Men tog'ni ko'ryapman.
+wear|kiymoq (kiyib yurmoq)|👕|She is wearing a red dress.|U qizil ko'ylak kiygan.
+buy|sotib olmoq|🛒|I am buying bread.|Men non sotib olyapman.
+carry|ko'tarib yurmoq|🎒|He is carrying a heavy bag.|U og'ir sumka ko'tarib ketyapti.
+laugh|kulmoq|😂|Why are you laughing?|Nega kulyapsiz?
+call|qo'ng'iroq qilmoq|📞|I am calling my mother.|Men onamga qo'ng'iroq qilyapman.
+# Kiyimlar
+clothes|kiyim-kechak|👚|These clothes are clean.|Bu kiyimlar toza.
+shirt|ko'ylak (erkaklar)|👔|His shirt is white.|Uning ko'ylagi oq.
+dress|ko'ylak (ayollar)|👗|This dress is beautiful.|Bu ko'ylak chiroyli.
+shoes|poyabzal|👟|My shoes are new.|Poyabzalim yangi.
+trousers|shim|👖|These trousers are long.|Bu shim uzun.
+coat|palto|🧥|Put on your coat.|Paltongizni kiying.
+hat|shlyapa, bosh kiyim|👒|I like your hat.|Bosh kiyimingiz menga yoqdi.
+socks|paypoq|🧦|My socks are black.|Paypog'im qora.
+size|o'lcham|📐|What size are you?|O'lchamingiz qanday?
+beautiful|chiroyli|🌹|The city is beautiful.|Shahar chiroyli.
+cheap|arzon|💰|This shirt is cheap.|Bu ko'ylak arzon.
+expensive|qimmat|💎|The phone is expensive.|Telefon qimmat.
+# Ob-havo
+weather|ob-havo|🌦️|The weather is good today.|Bugun ob-havo yaxshi.
+sun|quyosh|☀️|The sun is hot.|Quyosh issiq.
+rain|yomg'ir|🌧️|I don't like rain.|Men yomg'irni yoqtirmayman.
+snow|qor|❄️|The snow is white.|Qor oq.
+wind|shamol|💨|The wind is strong.|Shamol kuchli.
+warm|iliq|🌤️|It is warm today.|Bugun iliq.
+spring|bahor|🌸|It often rains in spring.|Bahorda tez-tez yomg'ir yog'adi.
+summer|yoz|🏖️|Summer is hot in Tashkent.|Toshkentda yoz issiq.
+autumn|kuz|🍂|The trees are yellow in autumn.|Kuzda daraxtlar sariq.
+winter|qish|⛄|It is cold in winter.|Qishda sovuq.
+month|oy (vaqt)|📅|There are twelve months in a year.|Bir yilda o'n ikki oy bor.
+year|yil|🎆|Happy New Year!|Yangi yilingiz bilan!
+# Transport
+car|mashina|🚗|My car is white.|Mashinam oq.
+bus|avtobus|🚌|I go to work by bus.|Men ishga avtobusda boraman.
+train|poyezd|🚆|The train is late.|Poyezd kechikyapti.
+plane|samolyot|✈️|The plane is very big.|Samolyot juda katta.
+bike|velosiped|🚲|He has a new bike.|Uning yangi velosipedi bor.
+taxi|taksi|🚕|Call a taxi, please.|Taksi chaqiring, iltimos.
+station|bekat, vokzal|🚉|Where is the station?|Vokzal qayerda?
+airport|aeroport|🛫|We are at the airport.|Biz aeroportdamiz.
+ticket|chipta|🎫|One ticket, please.|Bitta chipta, iltimos.
+road|yo'l|🛣️|This road is long.|Bu yo'l uzun.
+travel|sayohat qilmoq|🧳|I want to travel.|Men sayohat qilishni xohlayman.
+way|yo'l (yo'nalish)|🧭|Is this the right way?|Bu to'g'ri yo'lmi?
+# Meva va sabzavot
+fruit|meva|🍇|Fruit is good for you.|Meva siz uchun foydali.
+vegetable|sabzavot|🥦|I eat vegetables every day.|Men har kuni sabzavot yeyman.
+banana|banan|🍌|The banana is yellow.|Banan sariq.
+orange|apelsin|🍊|I like orange juice.|Menga apelsin sharbati yoqadi.
+grapes|uzum|🍇|These grapes are sweet.|Bu uzum shirin.
+potato|kartoshka|🥔|We need five potatoes.|Bizga beshta kartoshka kerak.
+tomato|pomidor|🍅|There are some tomatoes in the kitchen.|Oshxonada bir nechta pomidor bor.
+onion|piyoz|🧅|I don't like onions.|Men piyozni yoqtirmayman.
+carrot|sabzi|🥕|Rabbits like carrots.|Quyonlar sabzini yaxshi ko'radi.
+some|bir oz, bir nechta|🤏|I need some water.|Menga bir oz suv kerak.
+many|ko'p (sanaladigan)|📚|How many apples are there?|Nechta olma bor?
+much|ko'p (sanalmaydigan)|🌊|How much is it?|Bu qancha turadi?
+# Dasturxon
+cup|piyola, chashka|☕|A cup of coffee, please.|Bir chashka qahva, iltimos.
+glass|stakan|🥛|I drink a glass of milk.|Men bir stakan sut ichaman.
+plate|likopcha|🍽️|The plate is on the table.|Likopcha stol ustida.
+spoon|qoshiq|🥄|I need a clean spoon.|Menga toza qoshiq kerak.
+knife|pichoq|🔪|The knife is dirty.|Pichoq kir.
+bottle|shisha, butilka|🍾|There is a bottle of water.|Bir shisha suv bor.
+fish|baliq|🐟|We eat fish on Fridays.|Biz juma kunlari baliq yeymiz.
+chicken|tovuq|🍗|Chicken and rice, please.|Guruch bilan tovuq, iltimos.
+soup|sho'rva|🍜|The soup is very hot.|Sho'rva juda issiq.
+cheese|pishloq|🧀|I want some cheese.|Men bir oz pishloq xohlayman.
+sweet|shirin|🍬|This tea is very sweet.|Bu choy juda shirin.
+delicious|mazali|😋|The dinner is delicious.|Kechki ovqat mazali.
+# Savol so'zlari
+who|kim|🧑|Who is that man?|U kishi kim?
+what|nima, qanday|❓|What is your name?|Ismingiz nima?
+where|qayerda, qayerga|📍|Where do you live?|Qayerda yashaysiz?
+when|qachon|🕒|When is the lesson?|Dars qachon?
+why|nega|🤔|Why are you here?|Nega bu yerdasiz?
+how|qanday|🛠️|How are you?|Qalaysiz?
+which|qaysi|🔀|Which book is yours?|Qaysi kitob sizniki?
+because|chunki|🔗|I am tired because I work a lot.|Charchaganman, chunki ko'p ishlayman.
+ask|so'ramoq|🙋|Ask your teacher.|O'qituvchingizdan so'rang.
+tell|aytmoq|🗨️|Tell me your name.|Ismingizni ayting.
+understand|tushunmoq|💡|I understand you.|Sizni tushunyapman.
+need|kerak bo'lmoq|📌|I need your help.|Menga yordamingiz kerak.
+# Hayvonlar
+animal|hayvon|🐾|The elephant is a big animal.|Fil katta hayvon.
+cat|mushuk|🐈|The cat is sleeping.|Mushuk uxlayapti.
+dog|it|🐕|My dog can run fast.|Itim tez yugura oladi.
+bird|qush|🐦|The bird is singing.|Qush sayrayapti.
+horse|ot (hayvon)|🐎|The horse is brown.|Ot jigarrang.
+cow|sigir|🐄|The cow gives milk.|Sigir sut beradi.
+sheep|qo'y|🐑|There are ten sheep.|O'nta qo'y bor.
+rabbit|quyon|🐇|The rabbit is white.|Quyon oq.
+lion|sher|🦁|The lion is strong.|Sher kuchli.
+strong|kuchli|💪|My brother is strong.|Akam kuchli.
+give|bermoq|🎁|Give me the book, please.|Kitobni menga bering, iltimos.
+take|olmoq|🫳|Take your bag.|Sumkangizni oling.
+# O'tgan zamon
+was|edi (I, he, she, it)|⏪|I was at home yesterday.|Men kecha uyda edim.
+were|edi (you, we, they)|⏪|They were happy.|Ular xursand edi.
+last week|o'tgan hafta|📆|I was ill last week.|O'tgan hafta kasal edim.
+ago|oldin, avval|⏮️|I called you two hours ago.|Sizga ikki soat oldin qo'ng'iroq qildim.
+born|tug'ilgan|👶|I was born in Samarkand.|Men Samarqandda tug'ilganman.
+visit|mehmonga bormoq, ziyorat qilmoq|🏘️|We visited our grandmother.|Biz buvimiznikiga bordik.
+stay|qolmoq, turmoq|🏨|I stayed at home.|Men uyda qoldim.
+rest|dam olmoq|🛌|We rested on Sunday.|Biz yakshanba kuni dam oldik.
+story|hikoya|📜|The story was interesting.|Hikoya qiziqarli edi.
+holiday|bayram, ta'til|🎉|The holiday was great.|Ta'til ajoyib o'tdi.
+interesting|qiziqarli|🤩|This book is interesting.|Bu kitob qiziqarli.
+boring|zerikarli|🥱|The film was boring.|Film zerikarli edi.
+# Noto'g'ri fe'llar 1
+went|bordi (go)|🚶|I went to the market yesterday.|Men kecha bozorga bordim.
+came|keldi (come)|🏃|My friend came late.|Do'stim kech keldi.
+saw|ko'rdi (see)|👀|I saw your brother.|Men ukangizni ko'rdim.
+had|bor edi (have)|🤲|We had a big house.|Bizning katta uyimiz bor edi.
+ate|yedi (eat)|🍽️|She ate two apples.|U ikkita olma yedi.
+drank|ichdi (drink)|🥤|I drank some water.|Men bir oz suv ichdim.
+bought|sotib oldi (buy)|🛍️|He bought a new car.|U yangi mashina sotib oldi.
+did|qildi (do)|✔️|I did my homework.|Men uy vazifamni qildim.
+got|oldi (get)|📬|I got a letter.|Men xat oldim.
+wrote|yozdi (write)|✍️|She wrote a story.|U hikoya yozdi.
+took|oldi (take)|🫴|He took my pen.|U ruchkamni oldi.
+gave|berdi (give)|🎁|My father gave me money.|Otam menga pul berdi.
+# Bo'sh vaqt
+music|musiqa|🎵|I listen to music every day.|Men har kuni musiqa tinglayman.
+film|film|🎬|We watched a good film.|Biz yaxshi film ko'rdik.
+game|o'yin|🎮|This game is easy.|Bu o'yin oson.
+sport|sport|🏅|Do you like sport?|Sportni yoqtirasizmi?
+football|futbol|⚽|They are playing football.|Ular futbol o'ynashyapti.
+song|qo'shiq|🎶|This is my favourite song.|Bu mening sevimli qo'shig'im.
+favourite|sevimli|💛|My favourite color is blue.|Sevimli rangim ko'k.
+photo|surat|📷|I took a photo of my family.|Men oilamni suratga oldim.
+party|bazm, ziyofat|🎈|The party is on Saturday.|Ziyofat shanba kuni.
+birthday|tug'ilgan kun|🎂|Happy birthday!|Tug'ilgan kuningiz bilan!
+gift|sovg'a|🎁|This gift is for you.|Bu sovg'a siz uchun.
+together|birga|👫|We study together.|Biz birga o'qiymiz.
+# Tabiat
+river|daryo|🏞️|The river is long.|Daryo uzun.
+mountain|tog'|⛰️|The mountains are beautiful.|Tog'lar chiroyli.
+sea|dengiz|🌊|The sea is blue.|Dengiz ko'k.
+sky|osmon|🌌|Look at the sky!|Osmonga qarang!
+star|yulduz|⭐|There are many stars tonight.|Bugun kechasi yulduzlar ko'p.
+moon|oy (osmonda)|🌙|The moon is white.|Oy oq.
+flower|gul|🌷|These flowers are for my mother.|Bu gullar onam uchun.
+world|dunyo|🌍|I want to see the world.|Men dunyoni ko'rishni xohlayman.
+country|mamlakat|🗺️|Uzbekistan is a beautiful country.|O'zbekiston go'zal mamlakat.
+village|qishloq|🏡|My grandfather lives in a village.|Bobom qishloqda yashaydi.
+place|joy|📍|This is a quiet place.|Bu tinch joy.
+quiet|tinch, sokin|🤫|Be quiet, please.|Jim bo'ling, iltimos.
+# Rejalar
+plan|reja|📋|I have a plan for tomorrow.|Ertaga uchun rejam bor.
+next|keyingi|⏭️|See you next week!|Keyingi hafta ko'rishguncha!
+soon|tez orada|🔜|I will call you soon.|Sizga tez orada qo'ng'iroq qilaman.
+future|kelajak|🚀|I think about my future.|Men kelajagim haqida o'ylayman.
+dream|orzu, tush|💭|My dream is to travel.|Orzum sayohat qilish.
+hope|umid qilmoq|🌈|I hope you are well.|Umid qilamanki, yaxshisiz.
+try|harakat qilmoq, urinib ko'rmoq|🎯|Try again, please.|Yana urinib ko'ring, iltimos.
+meet|uchrashmoq, tanishmoq|🤝|Nice to meet you!|Tanishganimdan xursandman!
+bring|olib kelmoq|📦|I will bring some fruit.|Men bir oz meva olib kelaman.
+think|o'ylamoq|🧠|I think it is a good plan.|Menimcha, bu yaxshi reja.
+important|muhim|❗|English is important for my job.|Ingliz tili ishim uchun muhim.
+ready|tayyor|✅|Are you ready?|Tayyormisiz?
+# Muloqot
+sorry|kechirasiz|🙇|Sorry, I am late.|Kechirasiz, kechikdim.
+excuse me|uzr (murojaat)|🙋|Excuse me, where is the bank?|Uzr, bank qayerda?
+of course|albatta|👌|Of course, I can help you.|Albatta, yordam bera olaman.
+maybe|balki|🤷|Maybe he is at home.|Balki u uydadir.
+again|yana, qayta|🔁|Say it again, please.|Yana bir marta ayting, iltimos.
+say|demoq, aytmoq|💬|How do you say it in English?|Buni inglizcha qanday aytasiz?
+language|til (tillar)|🌐|English is a world language.|Ingliz tili dunyo tili.
+true|to'g'ri, rost|✔️|Is it true?|Bu rostmi?
+wrong|noto'g'ri|✖️|This answer is wrong.|Bu javob noto'g'ri.
+problem|muammo|⚠️|No problem!|Muammo emas!
+welcome|xush kelibsiz|🎊|Welcome to our home!|Uyimizga xush kelibsiz!
+goodbye|xayr|👋|Goodbye, see you tomorrow!|Xayr, ertaga ko'rishguncha!
