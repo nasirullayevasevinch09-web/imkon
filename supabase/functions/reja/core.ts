@@ -57,9 +57,61 @@ export const prayerTimes = (day: string, city: string) =>
   Object.fromEntries(Object.entries(prayers(day, city)).map(([k, h]) => [k, toHM(h * 60)])) as Record<string, string>;
 
 export type Task = { id: string; day: string; text: string; emoji?: string; time?: string; mins?: number; goal_id?: string; done: boolean; done_at?: string; hop: number; moved: boolean };
-export type Habit = { id: string; title: string; emoji?: string; target: number; unit?: string; weekdays: number[]; active: boolean; since: string };
+export type Habit = { id: string; title: string; emoji?: string; target: number; unit?: string; weekdays: number[]; active: boolean; since: string; until?: string | null; time?: string | null; mins?: number | null; fixed?: boolean; off?: [string, string][] };
 export type Log = { habit_id: string; day: string; n: number };
-export const habitOn = (h: Habit, d: string) => h.active && h.since <= d && h.weekdays.includes(wday(d));
+export type Day = { day: string; closed: boolean; rest?: boolean; fast?: boolean | null; fasted?: boolean };
+export const habitOn = (h: Habit, d: string) => h.active && h.since <= d && (!h.until || d <= h.until) && h.weekdays.includes(wday(d)) && !h.off?.some(([a, b]) => d >= a && d <= b);
+// Ro'za vazifasi: kun ovqatini o'zgartiradi, ko'chirilsa ball kuymaydi
+export const isFastTask = (t: { text: string }) => /^qazo ro'za/i.test(t.text);
+
+/* ---------- Soatma-soat kun tartibi ---------- */
+// ulush: kunlik kaloriyadan qancha qismi
+export const SLOTS: Record<string, { name: string; time: string; mins: number; part: number; emoji: string }> = {
+  nonushta: { name: "Nonushta", time: "08:00", mins: 25, part: 0.26, emoji: "🍳" }, tushlik: { name: "Tushlik", time: "13:00", mins: 40, part: 0.32, emoji: "🍲" },
+  gazak: { name: "Gazak", time: "16:30", mins: 10, part: 0.1, emoji: "🍏" }, kechki: { name: "Kechki ovqat", time: "19:00", mins: 40, part: 0.32, emoji: "🥗" },
+  saharlik: { name: "Saharlik", time: "", mins: 30, part: 0.35, emoji: "🌌" }, iftor: { name: "Iftorlik", time: "", mins: 40, part: 0.42, emoji: "🌇" },
+  yengil: { name: "Yengil kechki", time: "", mins: 20, part: 0.23, emoji: "🥣" },
+};
+export const slotsOf = (fast: boolean) => fast ? ["saharlik", "iftor", "yengil"] : ["nonushta", "tushlik", "gazak", "kechki"];
+export const isFast = (d: string, days: Day[], tasks: Task[] = [], ramadan?: string[] | null, soft: [string, string][] = []) => !soft.some(([a, b]) => d >= a && d <= b) && (days.find((x) => x.day === d)?.fast ?? (tasks.some((t) => t.day === d && !t.moved && isFastTask(t)) || (!!ramadan?.[0] && d >= ramadan[0] && d <= ramadan[1])));
+export type Item = { k: "t" | "h" | "f"; id: string; time: string | null; mins: number; auto?: boolean };
+const round5 = (m: number) => Math.ceil(m / 5) * 5;
+// Qat'iy vaqtlar joyida turadi, ovqat va odat to'qnashsa keyinroqqa suriladi, vaqtsiz vazifa birinchi bo'sh joyga tushadi.
+export function layout(day: string, tasks: Task[], habits: Habit[], fast: boolean, pr: Record<string, string>, o: { work?: string; meals?: Record<string, string> } = {}): Item[] {
+  const busy: [number, number][] = [], out: Item[] = [], END = 22 * 60 + 30, WORK = toMin(o.work ?? "09:30");
+  const free = (from: number, mins: number, end = END) => {
+    let t = round5(from);
+    for (let moved = true; moved;) { moved = false; for (const [a, b] of busy) if (t < b && t + mins > a) { t = round5(b); moved = true; } }
+    return t + mins <= end ? t : null;
+  };
+  const put = (i: Item, at: number | null) => { if (at != null) busy.push([at, at + i.mins]); out.push({ ...i, time: at == null ? null : toHM(at) }); };
+  const ts = tasks.filter((t) => t.day === day && !t.moved && !isFastTask(t)), hs = habits.filter((h) => habitOn(h, day) && h.time);
+  for (const h of hs) if (h.fixed) put({ k: "h", id: h.id, time: null, mins: h.mins ?? 60 }, toMin(h.time!));
+  for (const t of ts) if (t.time) put({ k: "t", id: t.id, time: null, mins: t.mins ?? 60 }, toMin(t.time));
+  const base: Record<string, number> = { saharlik: toMin(pr.Bomdod) - 45, iftor: toMin(pr.Shom), yengil: toMin(pr.Shom) + 150 };
+  for (const s of slotsOf(fast)) put({ k: "f", id: s, time: null, mins: SLOTS[s].mins }, s === "saharlik" || s === "iftor" ? base[s] : free(base[s] ?? toMin(o.meals?.[s] ?? SLOTS[s].time), SLOTS[s].mins, 1440));
+  for (const h of hs) if (!h.fixed) put({ k: "h", id: h.id, time: null, mins: h.mins ?? 30 }, free(toMin(h.time!), h.mins ?? 30, 1430));
+  const mock = (t: Task) => +/^ielts mock/i.test(t.text); // to'liq mock ertalab, imtihon vaqtida
+  for (const t of [...ts].sort((a, b) => mock(b) - mock(a))) if (!t.time) { const m = t.mins ?? 60, at = free(WORK, m); put({ k: "t", id: t.id, time: null, mins: m, auto: true }, at); }
+  return out.sort((a, b) => (a.time ?? "99") < (b.time ?? "99") ? -1 : 1);
+}
+// Kechki hisob dars ustiga tushsa, dars tugagach 15 daqiqadan keyin keladi.
+export function eveningAt(day: string, evening: string, habits: Habit[]) {
+  let e = toMin(evening);
+  for (const h of habits) if (h.fixed && h.time && habitOn(h, day)) { const a = toMin(h.time), b = a + (h.mins ?? 60); if (e >= a && e < b + 15) e = b + 15; }
+  return toHM(Math.min(e, 23 * 60 + 50));
+}
+
+/* ---------- Vazn ---------- */
+export type Weight = { day: string; kg: number };
+export function weightPlan(ws: Weight[], start: number, target: number, pace: number, today: string) {
+  const s = [...ws].sort((a, b) => a.day < b.day ? -1 : 1), first = s[0] ?? { day: today, kg: start }, last = s.at(-1) ?? null;
+  const step = first.kg > target ? -pace : pace, lim = (x: number) => step < 0 ? Math.max(target, x) : Math.min(target, x);
+  const at = (d: string) => Math.round(lim(first.kg + step * diff(d, first.day) / 7) * 10) / 10;
+  const prev = last ? [...s].reverse().find((w) => diff(last.day, w.day) >= 5) ?? null : null;
+  return { first, last, prev, now: at(today), next: at(shift(today, 7)), finish: shift(first.day, Math.ceil(Math.abs(first.kg - target) / pace) * 7),
+    rate: last && prev ? Math.round((last.kg - prev.kg) / diff(last.day, prev.day) * 70) / 10 : null };
+}
 
 // Boshlanishdan maqsadgacha bosib o'tilgan ulush; kamayadigan sonlar uchun ham to'g'ri.
 export const progress = (g: { start?: number; current?: number; target?: number }) => {
@@ -68,21 +120,55 @@ export const progress = (g: { start?: number; current?: number; target?: number 
   return d === 0 ? (g.current >= g.target ? 1 : 0) : Math.max(0, Math.min(1, (g.current - s) / d));
 };
 export const KEEP = 0.8; // kun "ushlangan" hisoblanishi uchun ulush
-export function score(tasks: Task[], habits: Habit[], logs: Log[], days: { day: string; closed: boolean }[], today: string) {
-  const lg = new Map(logs.map((l) => [l.habit_id + l.day, l.n]));
-  const wall: Record<string, [number, number]> = {};
+export const PT = { task: 10, habit: 5, closed: 10, meal: 3, weight: 15, fast: 20, week: 50 };
+export const LEVELS = ["Urug'", "Nihol", "Yaproq", "G'uncha", "Gul", "Atirgul", "Gulshan", "Bahor", "Quyosh", "Yulduz", "Oy", "Orzu"];
+export const levelAt = (i: number) => 150 * i * (i + 1); // 0, 300, 900, 1800, 3000...
+export function score(tasks: Task[], habits: Habit[], logs: Log[], days: Day[], today: string, x: { meals?: { day: string }[]; weights?: Weight[]; since?: string } = {}) {
+  const lg = new Map(logs.map((l) => [l.habit_id + l.day, l.n])), dm = new Map(days.map((d) => [d.day, d]));
+  const wall: Record<string, [number, number]> = {}, pts: Record<string, { e: number; b: number; r: number }> = {};
+  const since = x.since ?? "0000";
   const hit = (d: string, ok: boolean) => { const w = wall[d] ??= [0, 0]; w[1]++; if (ok) w[0]++; };
-  for (const t of tasks) if (!t.moved) hit(t.day, t.done);
-  for (const h of habits) for (let d = h.since; d <= today; d = shift(d, 1)) if (habitOn(h, d)) hit(d, (lg.get(h.id + d) ?? 0) >= h.target);
-  const kept = (d: string) => !!wall[d] && wall[d][0] / wall[d][1] >= KEEP;
+  // e = yig'ilgan, b = kuygan, r = bugun hali kuyishi mumkin bo'lgan
+  const pt = (d: string, e: number, miss = 0) => {
+    if (d > today || d < since) return; const p = pts[d] ??= { e: 0, b: 0, r: 0 }; p.e += e;
+    if (miss && !dm.get(d)?.rest) { if (d < today) p.b += miss; else p.r += miss; }
+  };
+  for (const t of tasks) {
+    if (!t.moved) { hit(t.day, t.done); pt(t.day, t.done ? PT.task : 0, t.done || isFastTask(t) ? 0 : PT.task / 2); }
+    else if (t.hop > 0 && !isFastTask(t)) pt(t.day, 0, t.day < today ? PT.task / 2 : 0); // birinchi ko'chirish bepul
+  }
+  for (const h of habits) for (let d = h.since; d <= today; d = shift(d, 1)) if (habitOn(h, d)) {
+    const r = Math.min(1, (lg.get(h.id + d) ?? 0) / h.target); hit(d, r >= 1);
+    pt(d, Math.round(PT.habit * r), Math.round(PT.habit * (1 - r) / 2));
+  }
+  for (const d of days) { if (d.closed) pt(d.day, PT.closed); if (d.fasted) pt(d.day, PT.fast); }
+  for (const m of x.meals ?? []) pt(m.day, PT.meal);
+  const wk = new Set<string>(); for (const w of x.weights ?? []) { const m = shift(w.day, 1 - wday(w.day)); if (!wk.has(m)) { wk.add(m); pt(w.day, PT.weight); } }
+  const kept = (d: string) => !!wall[d] && wall[d][0] / wall[d][1] >= KEEP, rest = (d: string) => !!dm.get(d)?.rest;
   let streak = kept(today) ? 1 : 0;
-  for (let d = shift(today, -1); kept(d); d = shift(d, -1)) streak++;
+  for (let d = shift(today, -1); kept(d) || rest(d); d = shift(d, -1)) if (kept(d)) streak++;
+  // Har 7 kunlik uzluksiz seriya uchun qo'shimcha ball
+  const all = Object.keys(wall).filter((d) => d <= today).sort(); let run = 0;
+  for (let d = all[0]; d && d <= today; d = shift(d, 1)) { if (kept(d)) { if (++run % 7 === 0) pt(d, PT.week); } else if (!rest(d) && d < today) run = 0; }
+  let balance = 0, earned = 0, burned = 0;
+  for (const d of Object.keys(pts).sort()) { const p = pts[d]; balance = Math.max(0, balance + p.e - p.b); earned += p.e; burned += p.b; }
+  let level = 0; while (level < LEVELS.length - 1 && balance >= levelAt(level + 1)) level++;
   const mon = shift(today, 1 - wday(today));
-  const inWeek = (d: string) => d >= mon && d <= today;
-  const points = 10 * tasks.filter((t) => t.done && inWeek(t.day)).length +
-    5 * habits.reduce((s, h) => s + logs.filter((l) => l.habit_id === h.id && inWeek(l.day) && l.n >= h.target).length, 0) +
-    10 * days.filter((d) => d.closed && inWeek(d.day)).length;
-  return { wall, streak, points };
+  const week = Object.entries(pts).filter(([d]) => d >= mon), points = week.reduce((s, [, p]) => s + p.e, 0), burnt = week.reduce((s, [, p]) => s + p.b, 0);
+  return { wall, streak, points, burnt, pts, balance, earned, burned, level: { n: level + 1, name: LEVELS[level], from: levelAt(level), to: level < LEVELS.length - 1 ? levelAt(level + 1) : null, nextName: LEVELS[level + 1] ?? null } };
+}
+
+// "vazn 71,4" yoki "71.4 kg": AI'siz ham aniq tushuniladi.
+export function parseWeight(raw: string): number | null {
+  const m = raw.trim().match(/^(vazn(?:im)?\s*[:=-]?\s*)?(\d{2,3}(?:[.,]\d{1,2})?)\s*(kg|kilo)?\.?$/i);
+  if (!m || !(m[1] || m[3])) return null;
+  const n = +m[2].replace(",", "."); return n >= 30 && n <= 250 ? n : null;
+}
+// "tushlik: osh 650" ko'rinishidagi yozuv
+export function parseMeal(raw: string): { slot: string; name: string; kcal: number } | null {
+  const m = raw.trim().match(/^(nonushta|tushlik|gazak|kechki(?: ovqat)?|saharlik|iftor(?:lik)?)(?:ga|da)?\s*[:,-]?\s+(.+?)\s+(\d{2,4})\s*(?:kkal|kaloriya|kal)$/i);
+  if (!m || +m[3] < 10 || +m[3] > 3000) return null;
+  const s = m[1].toLowerCase(); return { slot: s.startsWith("kechki") ? "kechki" : s.startsWith("iftor") ? "iftor" : s, name: m[2], kcal: +m[3] };
 }
 
 const UNIT: Record<string, number> = { ming: 1e3, k: 1e3, mln: 1e6, million: 1e6, "so'm": 1, som: 1, sum: 1 };
