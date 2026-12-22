@@ -57,10 +57,10 @@ export const prayerTimes = (day: string, city: string) =>
   Object.fromEntries(Object.entries(prayers(day, city)).map(([k, h]) => [k, toHM(h * 60)])) as Record<string, string>;
 
 export type Task = { id: string; day: string; text: string; emoji?: string; time?: string; mins?: number; goal_id?: string; done: boolean; done_at?: string; hop: number; moved: boolean };
-export type Habit = { id: string; title: string; emoji?: string; target: number; unit?: string; weekdays: number[]; active: boolean; since: string; until?: string | null; time?: string | null; mins?: number | null; fixed?: boolean; off?: [string, string][] };
+export type Habit = { id: string; title: string; emoji?: string; target: number; unit?: string; weekdays: number[]; active: boolean; since: string; until?: string | null; time?: string | null; mins?: number | null; fixed?: boolean; off?: [string, string][]; only?: [string, string][] };
 export type Log = { habit_id: string; day: string; n: number };
-export type Day = { day: string; closed: boolean; rest?: boolean; fast?: boolean | null; fasted?: boolean };
-export const habitOn = (h: Habit, d: string) => h.active && h.since <= d && (!h.until || d <= h.until) && h.weekdays.includes(wday(d)) && !h.off?.some(([a, b]) => d >= a && d <= b);
+export type Day = { day: string; closed: boolean; rest?: boolean; fast?: boolean | null; fasted?: boolean; light?: boolean };
+export const habitOn = (h: Habit, d: string) => h.active && h.since <= d && (!h.until || d <= h.until) && h.weekdays.includes(wday(d)) && !h.off?.some(([a, b]) => d >= a && d <= b) && (!h.only || h.only.some(([a, b]) => d >= a && d <= b));
 // Ro'za vazifasi: kun ovqatini o'zgartiradi, ko'chirilsa ball kuymaydi
 export const isFastTask = (t: { text: string }) => /^qazo ro'za/i.test(t.text);
 
@@ -92,8 +92,18 @@ export function layout(day: string, tasks: Task[], habits: Habit[], fast: boolea
   for (const s of slotsOf(fast)) put({ k: "f", id: s, time: null, mins: SLOTS[s].mins }, s === "saharlik" || s === "iftor" ? base[s] : free(base[s] ?? toMin(o.meals?.[s] ?? SLOTS[s].time), SLOTS[s].mins, 1440));
   for (const h of hs) if (!h.fixed) put({ k: "h", id: h.id, time: null, mins: h.mins ?? 30 }, free(toMin(h.time!), h.mins ?? 30, 1430));
   const mock = (t: Task) => +/^ielts mock/i.test(t.text); // to'liq mock ertalab, imtihon vaqtida
-  for (const t of [...ts].sort((a, b) => mock(b) - mock(a))) if (!t.time) { const m = t.mins ?? 60, at = free(WORK, m); put({ k: "t", id: t.id, time: null, mins: m, auto: true }, at); }
+  // speaking mashg'uloti har doim bir soatda: 15:00
+  for (const t of [...ts].sort((a, b) => mock(b) - mock(a))) if (!t.time) { const m = t.mins ?? 60, at = (/^ielts speaking/i.test(t.text) ? free(15 * 60, m, 18 * 60) : null) ?? free(WORK, m); put({ k: "t", id: t.id, time: null, mins: m, auto: true }, at); }
   return out.sort((a, b) => (a.time ?? "99") < (b.time ?? "99") ? -1 : 1);
+}
+// Suv: shu vaqtgacha nechta stakan ichilgan bo'lishi kerak. Ro'za kuni faqat iftordan keyin
+export const waterPlan = (fast: boolean, shom: string): [string, number][] => fast
+  ? [[toHM(toMin(shom) + 60), 3], [toHM(toMin(shom) + 150), 5], [toHM(toMin(shom) + 215), 6]]
+  : [["09:30", 2], ["11:30", 3], ["14:00", 4], ["16:00", 5], ["18:00", 6], ["20:15", 7]];
+// Rasmdagi ovqat kunlik rejaga sig'adimi
+export function mealFit(kcal: number, slot: string, plan: number, eaten: number, later: string[]) {
+  const own = plan * (SLOTS[slot]?.part ?? 0.1), rest = later.reduce((a, x) => a + plan * SLOTS[x].part, 0), over = Math.round((eaten + kcal + rest - plan) / 10) * 10;
+  return { level: kcal <= own * 1.2 && over <= plan * 0.1 ? "ok" : eaten + kcal <= plan ? "warn" : "over", over: Math.max(0, over), total: eaten + kcal } as const;
 }
 // Kechki hisob dars ustiga tushsa, dars tugagach 15 daqiqadan keyin keladi.
 export function eveningAt(day: string, evening: string, habits: Habit[]) {
@@ -120,10 +130,11 @@ export const progress = (g: { start?: number; current?: number; target?: number 
   return d === 0 ? (g.current >= g.target ? 1 : 0) : Math.max(0, Math.min(1, (g.current - s) / d));
 };
 export const KEEP = 0.8; // kun "ushlangan" hisoblanishi uchun ulush
-export const PT = { task: 10, habit: 5, closed: 10, meal: 3, weight: 15, fast: 20, week: 50 };
+export const LIGHT = 3; // og'ir kunda shuncha ish bajarilsa, qolgani kuymaydi
+export const PT = { ielts: 15, task: 10, habit: 5, closed: 10, meal: 3, weight: 15, fast: 20, week: 50 };
 export const LEVELS = ["Urug'", "Nihol", "Yaproq", "G'uncha", "Gul", "Atirgul", "Gulshan", "Bahor", "Quyosh", "Yulduz", "Oy", "Orzu"];
 export const levelAt = (i: number) => 150 * i * (i + 1); // 0, 300, 900, 1800, 3000...
-export function score(tasks: Task[], habits: Habit[], logs: Log[], days: Day[], today: string, x: { meals?: { day: string }[]; weights?: Weight[]; since?: string } = {}) {
+export function score(tasks: Task[], habits: Habit[], logs: Log[], days: Day[], today: string, x: { meals?: { day: string }[]; weights?: Weight[]; ielts?: { day: string; kind: string }[]; since?: string } = {}) {
   const lg = new Map(logs.map((l) => [l.habit_id + l.day, l.n])), dm = new Map(days.map((d) => [d.day, d]));
   const wall: Record<string, [number, number]> = {}, pts: Record<string, { e: number; b: number; r: number }> = {};
   const since = x.since ?? "0000";
@@ -138,13 +149,16 @@ export function score(tasks: Task[], habits: Habit[], logs: Log[], days: Day[], 
     else if (t.hop > 0 && !isFastTask(t)) pt(t.day, 0, t.day < today ? PT.task / 2 : 0); // birinchi ko'chirish bepul
   }
   for (const h of habits) for (let d = h.since; d <= today; d = shift(d, 1)) if (habitOn(h, d)) {
-    const r = Math.min(1, (lg.get(h.id + d) ?? 0) / h.target); hit(d, r >= 1);
-    pt(d, Math.round(PT.habit * r), Math.round(PT.habit * (1 - r) / 2));
+    const r = Math.min(1, (lg.get(h.id + d) ?? 0) / h.target); if (!h.only || r >= 1) hit(d, r >= 1); // faqat yengil kunlarda chiqadigan odat majburiy emas
+    pt(d, Math.round(PT.habit * r), h.only ? 0 : Math.round(PT.habit * (1 - r) / 2));
   }
   for (const d of days) { if (d.closed) pt(d.day, PT.closed); if (d.fasted) pt(d.day, PT.fast); }
   for (const m of x.meals ?? []) pt(m.day, PT.meal);
+  for (const i of x.ielts ?? []) if (i.kind !== "mashq") pt(i.day, PT.ielts);
   const wk = new Set<string>(); for (const w of x.weights ?? []) { const m = shift(w.day, 1 - wday(w.day)); if (!wk.has(m)) { wk.add(m); pt(w.day, PT.weight); } }
-  const kept = (d: string) => !!wall[d] && wall[d][0] / wall[d][1] >= KEEP, rest = (d: string) => !!dm.get(d)?.rest;
+  const eased = (d: string) => !!dm.get(d)?.light && (wall[d]?.[0] ?? 0) >= Math.min(LIGHT, wall[d]?.[1] ?? LIGHT);
+  for (const d of days) if (eased(d.day) && pts[d.day]) { pts[d.day].b = 0; pts[d.day].r = 0; }
+  const kept = (d: string) => !!wall[d] && (eased(d) || wall[d][0] / wall[d][1] >= KEEP), rest = (d: string) => !!dm.get(d)?.rest;
   let streak = kept(today) ? 1 : 0;
   for (let d = shift(today, -1); kept(d) || rest(d); d = shift(d, -1)) if (kept(d)) streak++;
   // Har 7 kunlik uzluksiz seriya uchun qo'shimcha ball
@@ -156,6 +170,27 @@ export function score(tasks: Task[], habits: Habit[], logs: Log[], days: Day[], 
   const mon = shift(today, 1 - wday(today));
   const week = Object.entries(pts).filter(([d]) => d >= mon), points = week.reduce((s, [, p]) => s + p.e, 0), burnt = week.reduce((s, [, p]) => s + p.b, 0);
   return { wall, streak, points, burnt, pts, balance, earned, burned, level: { n: level + 1, name: LEVELS[level], from: levelAt(level), to: level < LEVELS.length - 1 ? levelAt(level + 1) : null, nextName: LEVELS[level + 1] ?? null } };
+}
+
+/* ---------- IELTS ---------- */
+export const SKILLS = ["listening", "reading", "writing", "speaking"] as const;
+export type Ielts = { id: string; day: string; kind: string; listening?: number; reading?: number; writing?: number; speaking?: number; l_raw?: number; r_raw?: number };
+// 40 talik natijadan taxminiy ball (Academic)
+const RAW: Record<string, [number, number][]> = {
+  listening: [[39, 9], [37, 8.5], [35, 8], [32, 7.5], [30, 7], [26, 6.5], [23, 6], [18, 5.5], [16, 5], [13, 4.5], [10, 4]],
+  reading: [[39, 9], [37, 8.5], [35, 8], [33, 7.5], [30, 7], [27, 6.5], [23, 6], [19, 5.5], [15, 5], [13, 4.5], [10, 4]],
+};
+export const bandOf = (skill: "listening" | "reading", raw: number) => RAW[skill].find(([n]) => raw >= n)?.[1] ?? 3.5;
+export const overall = (x: Partial<Ielts>) => SKILLS.every((k) => x[k] != null) ? Math.floor(SKILLS.reduce((a, k) => a + x[k]!, 0) / 4 * 2 + 0.5) / 2 : null;
+// "mock listening 7 reading 6,5" yoki "reading 31/40"
+export function parseIelts(raw: string): Partial<Ielts> | null {
+  const t = raw.trim().toLowerCase().replace(/,(?=\d)/g, "."), o: Record<string, unknown> = {}; let rest = t, raws = false;
+  for (const m of t.matchAll(/(listening|reading|writing|speaking)\s*[:=-]?\s*(\d{1,2}(?:\.5|\.0)?)(\s*\/\s*40)?(?=$|[\s,;.])/g)) {
+    const n = +m[2]; rest = rest.replace(m[0], " ");
+    if (m[3]) { if (!(m[1] in RAW) || n > 40) return null; o[m[1][0] + "_raw"] = n; o[m[1]] = bandOf(m[1] as "reading", n); raws = true; } else { if (n > 9) return null; o[m[1]] = n; }
+  }
+  if (!Object.keys(o).length || rest.replace(/ielts|mock|mashq|ball(im)?|[\s,;.:]/g, "")) return null;
+  return { ...o, kind: /mashq/.test(t) || (raws && !/mock/.test(t)) ? "mashq" : "mock" } as Partial<Ielts>;
 }
 
 // "vazn 71,4" yoki "71.4 kg": AI'siz ham aniq tushuniladi.

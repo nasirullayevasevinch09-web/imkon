@@ -1,7 +1,7 @@
 // 2027 reja boti: Telegram webhook, mini ilova API'si va eslatmalar. Bitta egasi bor, boshqalarga javob bermaydi.
 import postgres from "npm:postgres@3.4.5";
 import {
-  CITIES, diff, eveningAt, habitOn, isDay, isFast, isFastTask, layout, local, nice, parseMeal, parseRule, parseWeight, prayerTimes, progress, PT, score, shift, SLOTS, slotsOf, toHM, toMin, tzOf, WD, wday, weightPlan,
+  bandOf, CITIES, diff, eveningAt, habitOn, isDay, isFast, isFastTask, layout, mealFit, local, nice, overall, parseIelts, parseMeal, parseRule, parseWeight, prayerTimes, progress, PT, score, shift, SKILLS, SLOTS, slotsOf, toHM, toMin, tzOf, WD, waterPlan, wday, weightPlan,
   type Habit, type Item, type Task,
 } from "./core.ts";
 
@@ -11,6 +11,8 @@ const GEMINI = env("REJA_GEMINI_KEY") || env("GEMINI_API_KEY");
 const TG = env("REJA_TG_BASE") || "https://api.telegram.org";
 const AI = env("REJA_AI_BASE") || "https://generativelanguage.googleapis.com";
 const APP = env("REJA_APP_URL") || "https://nasirullayevasevinch09-web.github.io/imkon/reja/";
+// Ilova versiyasi: Telegram eski sahifani keshdan ko'rsatmasligi uchun manzilga qo'shiladi
+const VER = "5";
 const sql = postgres(env("SUPABASE_DB_URL"), {
   prepare: false, max: 2, idle_timeout: 20,
   types: {
@@ -45,7 +47,7 @@ const getSet = async (k: string) => (await sql`select value from reja.settings w
 const putSet = (k: string, v: any) => sql`insert into reja.settings values (${k}, ${sql.json(v)}) on conflict (key) do update set value = excluded.value`;
 const config = async () => (await getSet("config")) as Obj;
 const once = async (k: string) => (await sql`insert into reja.once (key) values (${k}) on conflict do nothing returning key`).length > 0;
-const openBtn = (text = "📱 Ilovani ochish", tab = "") => ({ text, web_app: { url: APP + (tab ? "?tab=" + tab : "") } });
+const openBtn = (text = "📱 Ilovani ochish", tab = "") => ({ text, web_app: { url: `${APP}?v=${VER}${tab ? "&tab=" + tab : ""}` } });
 const send = (chat: number, text: string, kb?: Obj[][], extra: Obj = {}) =>
   tg("sendMessage", { chat_id: chat, text, parse_mode: "HTML", link_preview_options: { is_disabled: true }, ...(kb ? { reply_markup: { inline_keyboard: kb } } : {}), ...extra });
 
@@ -114,12 +116,12 @@ async function log(id: string, day: string, n: number, undo?: Undo) {
 async function setDay(day: string, v: Obj, undo?: Undo) {
   if (!isDay(day)) throw new Bad("Sana noto'g'ri");
   const o: Obj = {}; for (const k of ["good", "block", "next"]) if (k in v) o[k] = str(2000)(v[k]);
-  for (const k of ["closed", "rest", "fasted"]) if (k in v) o[k] = !!v[k];
+  for (const k of ["closed", "rest", "fasted", "light"]) if (k in v) o[k] = !!v[k];
   if ("fast" in v) o.fast = v.fast == null ? null : !!v.fast;
   if (!Object.keys(o).length) return;
   const [old] = await sql`select * from reja.days where day = ${day}`;
   await sql`insert into reja.days ${sql({ day, ...o })} on conflict (day) do update set ${sql(o)}`;
-  undo?.unshift({ op: "day", day, v: Object.fromEntries(Object.keys(o).map((k) => [k, old?.[k] ?? (["closed", "rest", "fasted"].includes(k) ? false : null)])) });
+  undo?.unshift({ op: "day", day, v: Object.fromEntries(Object.keys(o).map((k) => [k, old?.[k] ?? (["closed", "rest", "fasted", "light"].includes(k) ? false : null)])) });
 }
 // Vazn: kg birlikli maqsad ham birga yangilanadi
 const kgGoal = async () => (await sql`select id, start, current, target from reja.goals where lower(unit) = 'kg' and status = 'faol' order by at limit 1`)[0];
@@ -135,6 +137,31 @@ async function weigh(day: string, kg: number | null, undo?: Undo) {
 async function eat(day: string, slot: string, m: Obj, undo?: Undo) {
   if (slot !== "qoshimcha") for (const o of await sql`select * from reja.meals where day = ${need(date)(day)} and slot = ${slot}`) { await del("meals", o.id); undo?.unshift({ op: "add", t: "meals", v: o, id: o.id }); }
   return add("meals", { ...m, day, slot }, undo);
+}
+// IELTS ballari: bir kun va tur uchun bitta yozuv, keyin aytilgan ko'nikma ustiga qo'shiladi
+const half: V = (x) => { const n = num(0, 9)(x); if (n != null && n * 2 % 1) throw new Bad("Ball 0,5 qadamda bo'ladi"); return n; };
+const ieltsGoal = async () => (await sql`select id, start, current, target from reja.goals where title ilike '%ielts%' and status = 'faol' order by at limit 1`)[0];
+async function exam(day: string, v: Obj, undo?: Undo) {
+  if (!isDay(day) || day > (await now()).day) throw new Bad("Sana noto'g'ri");
+  const kind = one("mock", "mashq", "imtihon")(v.kind ?? "mock"), o: Obj = {};
+  for (const k of SKILLS) if (k in v) o[k] = half(v[k]);
+  for (const [k, s] of [["l_raw", "listening"], ["r_raw", "reading"]] as const) if (k in v) { o[k] = int(0, 40)(v[k]); if (o[k] != null && o[s] == null) o[s] = bandOf(s, o[k]); }
+  if (!SKILLS.some((k) => o[k] != null)) throw new Bad("Kamida bitta ball yozing");
+  const [old] = await sql`select * from reja.ielts where day = ${day} and kind = ${kind}`;
+  const [r] = await sql`insert into reja.ielts ${sql({ day, kind, ...o })} on conflict (day, kind) do update set ${sql(o)} returning *`;
+  undo?.unshift({ op: "exam", day, kind, v: old ? Object.fromEntries([...SKILLS, "l_raw", "r_raw"].map((k) => [k, old[k]])) : null });
+  await examGoal(); return r;
+}
+async function examGoal() {
+  const g = await ieltsGoal(); if (!g) return;
+  const l = (await sql`select * from reja.ielts where kind <> 'mashq' order by day desc, at desc limit 30`).map((x) => overall(x as any)).find((x) => x != null);
+  if (l != null) await edit("goals", g.id, { current: l });
+}
+// Oxirgi mock balli. Speaking ertasiga kelgani uchun mock kunidan 3 kungacha qo'shiladi
+async function examDay(v: Obj, today: string) {
+  if (v.kind === "mashq") return today;
+  const [m] = await sql`select * from reja.ielts where kind = 'mock' and day >= ${shift(today, -3)} order by day desc limit 1`;
+  return m && SKILLS.every((k) => v[k] == null || m[k] == null) ? m.day : today;
 }
 // Ro'za tutildi: Ramazondan tashqari kun bo'lsa, qazo hisobiga qo'shiladi
 async function fasted(day: string, on: boolean, undo?: Undo) {
@@ -183,6 +210,7 @@ async function revert(ops: Undo) {
   for (const o of ops) {
     if (o.op === "del") await del(o.t, o.id);
     else if (o.op === "add") await add(o.t, o.v, undefined, o.id);
+    else if (o.op === "exam") { if (o.v) await sql`update reja.ielts set ${sql(o.v)} where day = ${o.day} and kind = ${o.kind}`; else await sql`delete from reja.ielts where day = ${o.day} and kind = ${o.kind}`; await examGoal(); }
     else if (o.op === "weigh") await weigh(o.day, o.kg);
     else if (o.op === "edit") await edit(o.t, o.id, o.v);
     else if (o.op === "log") await log(o.id, o.day, o.n);
@@ -195,19 +223,20 @@ async function now() { const c = await config(); return { ...local(tzOf(c.city))
 async function state() {
   const { day: today, time: hm, c } = await now();
   const from = shift(today.slice(0, 8) + "01", -1).slice(0, 8) + "01";
-  const [goals, projects, months, outcomes, tasks, days, habits, logs, tx, sums, foods, meals, weights, goal_log, softRows] = await Promise.all([
+  const [goals, projects, months, outcomes, tasks, days, habits, logs, tx, sums, foods, meals, weights, goal_log, softRows, ielts] = await Promise.all([
     sql`select * from reja.goals order by at`, sql`select * from reja.projects order by at`, sql`select * from reja.months`,
     sql`select * from reja.outcomes order by at`, sql`select * from reja.tasks order by day, time nulls last, at`,
     sql`select * from reja.days`, sql`select * from reja.habits order by at`, sql`select * from reja.habit_logs`,
     sql`select * from reja.tx where day >= ${from} order by day desc, at desc`,
     sql`select to_char(day, 'YYYY-MM') m, kind, sum(amount) s from reja.tx group by 1, 2`,
     sql`select * from reja.foods where active order by slot, ord`, sql`select * from reja.meals order by day, at`,
-    sql`select day, kg from reja.weights order by day`, sql`select * from reja.goal_log order by day`, sql`select * from reja.softs order by start_day`,
+    sql`select day, kg from reja.weights order by day`, sql`select * from reja.goal_log order by day`, sql`select * from reja.softs order by start_day`, sql`select * from reja.ielts order by day, at`,
   ]);
   const totals: Obj = {}; for (const r of sums) (totals[r.m] ??= { in: 0, out: 0 })[r.kind] = r.s;
   // Yengil davr: matni, kaloriyasi va qaysi odatlar to'xtashi bazadagi config.soft da
   const softs = softRows.map((x) => [x.start_day, shift(x.start_day, x.days - 1)] as [string, string]), lastSoft = softRows.at(-1), C = softCycle(softRows as any);
   for (const h of habits) if (c.soft?.off?.includes(h.id)) h.off = softs;
+  for (const h of habits) if (c.soft?.only?.includes(h.id)) h.only = softs;
   const inSoft = (d: string) => softs.some(([a, b]) => d >= a && d <= b);
   const soft = c.soft ? { name: c.soft.name, on: inSoft(today), day: lastSoft && inSoft(today) ? diff(today, lastSoft.start_day) + 1 : 0, ask: !!lastSoft && !lastSoft.closed && today > softs.at(-1)![1], next: lastSoft ? shift(lastSoft.start_day, C.len) : null, sure: C.sure, ranges: softs, tips: c.soft.tips ?? [] } : null;
   const plans: Record<string, Item[]> = {}, fasts: Record<string, boolean> = {}, kcals: Record<string, number> = {};
@@ -215,9 +244,10 @@ async function state() {
   const seen = new Set<string>(), eaten = meals.filter((m) => m.slot !== "qoshimcha" && !seen.has(m.day + m.slot) && seen.add(m.day + m.slot));
   const kg = goals.find((g) => /^kg$/i.test(g.unit ?? "") && g.target != null && g.status === "faol");
   const weight = kg ? { goal: kg.id, target: kg.target, ...weightPlan(weights as any, kg.start ?? kg.current ?? kg.target, kg.target, c.pace ?? 0.5, today) } : null;
-  return { plans, fasts, kcals, soft, foods, meals, weights, weight, goal_log, slots: SLOTS, pt: PT, evening: eveningAt(today, c.evening, habits as any),
+  const workouts: Record<string, Obj | null> = {}; for (let i = -7; i <= 45; i++) workouts[shift(today, i)] = workoutOf({ config: c, habits } as any, shift(today, i));
+  return { ver: VER, workouts, ielts: ielts.map((x) => ({ ...x, overall: overall(x as any) })), plans, fasts, kcals, soft, foods, meals, weights, weight, goal_log, slots: SLOTS, pt: PT, evening: eveningAt(today, c.evening, habits as any),
     today, time: hm, config: c, cities: Object.keys(CITIES), ai: !!GEMINI, goals, projects, months, outcomes, tasks, days, habits, logs, tx, totals,
-    prayers: prayerTimes(today, c.city), ...score(tasks as any, habits as any, logs as any, days as any, today, { meals: eaten as any, weights: weights as any, since: c.since }) };
+    prayers: prayerTimes(today, c.city), ...score(tasks as any, habits as any, logs as any, days as any, today, { meals: eaten as any, weights: weights as any, ielts: ielts as any, since: c.since }) };
 }
 type State = Awaited<ReturnType<typeof state>>;
 
@@ -269,7 +299,7 @@ Amallar (sana YYYY-MM-DD, vaqt HH:MM, goal/ref faqat HOLATdagi belgi, noma'lum m
 {"op":"add_outcome","month":"YYYY-MM","text","goal"} {"op":"done_outcome","ref"}
 {"op":"add_project","title","next","due","goal"} {"op":"update_project","ref","next","status":"rejada|faol|to'xtagan|tugadi","due"}
 {"op":"add_tx","kind":"in|out","amount":to'liq son,"category":"Ovqat|Transport|Ta'lim|Uy|Kiyim|Sog'liq|Sovg'a|Ish|Oylik|Boshqa","note","day"}
-{"op":"log_meal","slot":"nonushta|tushlik|gazak|kechki|saharlik|iftor|yengil|qoshimcha","name","kcal":taxminiy butun son,"protein":gramm} {"op":"log_weight","kg"} {"op":"set_fast","day","on":true|false}
+{"op":"log_meal","slot":"nonushta|tushlik|gazak|kechki|saharlik|iftor|yengil|qoshimcha","name","kcal":taxminiy butun son,"protein":gramm} {"op":"log_weight","kg"} {"op":"log_ielts","kind":"mock|mashq","listening","reading","writing","speaking":0-9 ball,"l_raw","r_raw":40 tadan nechta,"day"} {"op":"set_fast","day","on":true|false}
 {"op":"note","field":"good|block","text"}
 Qoidalar: bir xabarda bir nechta amal bo'lishi mumkin. "ming"=1000, "mln"=1000000. Bajarilgan deb faqat foydalanuvchi aniq aytganini belgila. O'chirish amali yo'q: so'ralsa, ilovadan o'chirishini ayt. Yillik katta istak aytilsa add_goal, bir martalik ish aytilsa add_task, har kuni takrorlanadigan ish aytilsa add_habit. Maqsad nomini foydalanuvchi so'zlari bilan yoz. Maosh kelsa category "Oylik". Maqsadga bog'liq son aytilsa yoki jamg'armaga pul qo'yilsa, update_goal qil: bu xarajat emas. Yegan ovqati aytilsa log_meal qil, kaloriyani porsiyaga qarab ehtiyotkor taxmin qil; vazni aytilsa log_weight. Kuniga 1200 kkal dan kam yeyishni, och qolishni yoki tez ozishni hech qachon taklif qilma. Tushunarsiz bo'lsa amal qilma, reply'da bitta savol ber.`;
 
@@ -296,6 +326,7 @@ async function apply(a: Obj, s: State, id: (r: unknown) => string | undefined, u
     case "add_tx": { const x = await add("tx", { ...pick("note", "category"), kind: a.kind, amount: a.amount, day }, undo); return `${x.kind === "in" ? "💚 Kirim" : "💸 Xarajat"}: ${som(x.amount)} ${esc(cur)}${x.note || x.category ? ` <i>${esc(x.note || x.category)}</i>` : ""}${x.kind === "in" && x.category === "Oylik" && s.config.shares?.length ? "\nUlushlar: " + s.config.shares.map((h: Obj) => `${esc(h.name)} ${som(x.amount * h.pct / 100)}`).join(", ") : ""}`; }
     case "log_meal": { const slot = a.slot in SLOTS ? a.slot : "qoshimcha", m = await eat(day, slot, { name: a.name, kcal: a.kcal, protein: a.protein }, undo); return `${SLOTS[slot]?.emoji ?? "🍽"} ${esc(m.name)}: ~${m.kcal} kkal${m.protein ? `, ${m.protein} g oqsil` : ""}`; }
     case "log_weight": { await weigh(day, a.kg, undo); return `⚖️ Vazn: ${String(a.kg).replace(".", ",")} kg`; }
+    case "log_ielts": { const v = pick("kind", ...SKILLS, "l_raw", "r_raw"), r = await exam(isDay(a.day) ? a.day : await examDay(v, s.today), v, undo); return `📝 IELTS, ${nice(r.day)}: ${examLine(r)}`; }
     case "set_fast": { await setDay(day, { fast: !!a.on }, undo); return a.on ? `🌙 ${nice(day)}: ro'za kuni, saharlik ${prayerTimes(day, s.config.city).Bomdod} gacha` : `${nice(day)}: ro'za rejadan olindi`; }
     case "note": { const f = a.field === "block" ? "block" : "good"; await setDay(s.today, { [f]: a.text }, undo); return `🌙 Yozib qo'ydim`; }
   }
@@ -314,10 +345,13 @@ function weightText(s: State) {
   if (w.last.kg > w.target) L.push(`Keyingi haftaga: <b>${n1(w.next)} kg</b>. Shu sur'atda maqsadga ${nice(w.finish)} atrofida yetasiz.`);
   return L.join("\n");
 }
+const examLine = (x: Obj) => SKILLS.filter((k) => x[k] != null).map((k) => `${k[0].toUpperCase() + k.slice(1)} <b>${n1(x[k])}</b>${x[k[0] + "_raw"] != null ? ` (${x[k[0] + "_raw"]}/40)` : ""}`).join(", ") + (overall(x as any) != null ? `\nUmumiy: <b>${n1(overall(x as any)!)}</b>` : "");
 function mealSum(s: State, d: string) { const m = (s.meals as any[]).filter((x) => x.day === d); return { k: m.reduce((a, x) => a + x.kcal, 0), p: m.reduce((a, x) => a + (x.protein ?? 0), 0), n: m.length }; }
 const mealText = (s: State, d: string) => { const m = mealSum(s, d); return `Bugun ${m.k} / ${s.kcals[d] ?? s.config.kcal} kkal, oqsil ${m.p} / ${s.config.protein} g`; };
 async function understand(text: string, audio?: { mime: string; data: string }) {
   const s = await state(), undo: Undo = [], lines: string[] = [];
+  const ie = audio ? null : parseIelts(text);
+  if (ie) { const r = await exam(await examDay(ie, s.today), ie, undo); return { text: `📝 IELTS ${r.kind === "mashq" ? "mashq" : "mock"}, ${nice(r.day)}\n${examLine(r)}`, undo: await keep(undo) }; }
   const kg = audio ? null : parseWeight(text), ml = audio ? null : parseMeal(text);
   if (kg) { await weigh(s.today, kg, undo); return { text: `⚖️ Yozib qo'ydim. +${PT.weight} ball (haftada bir marta).\n\n${weightText(await state())}`, undo: await keep(undo) }; }
   if (ml) { await eat(s.today, ml.slot, ml, undo); return { text: `${SLOTS[ml.slot].emoji} ${esc(ml.name)}: ${ml.kcal} kkal\n${mealText(await state(), s.today)}`, undo: await keep(undo) }; }
@@ -368,6 +402,38 @@ function timeline(s: State, d: string) {
   });
 }
 const softNote = (x: { moved: string[]; long: string }) => [x.moved.length ? `Ro'za kunlarini ko'chirdim: ${x.moved.map(nice).join(", ")}.` : "", x.long].filter(Boolean).join("\n");
+// IELTS speaking va writing Claude loyihasida mashq qilinadi (havola: config.ielts.link)
+const slotNow = (s: State) => { const t = toMin(s.time), l = s.plans[s.today].filter((i) => i.k === "f" && i.time && !(s.meals as any[]).some((m) => m.day === s.today && m.slot === i.id)).map((i) => ({ id: i.id, d: Math.abs(toMin(i.time!) - t) })).sort((a, b) => a.d - b.d)[0]; return l && l.d <= 100 ? l.id : "qoshimcha"; };
+const EYE = `Rasmdagi ovqatni aniqla va kaloriyasini porsiya hajmiga (likopcha, qoshiq, qo'l bilan solishtirib) qarab hisobla. Ko'rinmaydigan yog', sous va shakarni ham hisobga ol. FAQAT JSON qaytar: {"food":true|false,"name":"qisqa o'zbekcha nomi","grams":taxminiy umumiy gramm,"kcal":butun son,"low":eng kam,"high":eng ko'p,"protein":gramm,"items":"tarkibi va miqdori, qisqa","tip":"shu ovqatni sog'lomroq qilish uchun bitta amaliy maslahat, uyaltirmasdan"}. Ovqat bo'lmasa food=false.`;
+function photoCard(s: State, f: Obj, id: string) {
+  const at = s.plans[s.today].filter((i) => i.k === "f"), done = new Set((s.meals as any[]).filter((m) => m.day === s.today).map((m) => m.slot)), cur = at.find((i) => i.id === f.slot);
+  const later = at.filter((i) => i.id !== f.slot && !done.has(i.id) && (i.time ?? "") > (cur?.time ?? s.time)).map((i) => i.id), plan = s.kcals[s.today], v = mealFit(f.kcal, f.slot, plan, mealSum(s, s.today).k, later);
+  const fastDay = s.fasts[s.today] && s.time > s.prayers.Bomdod && s.time < s.prayers.Shom;
+  const say = fastDay ? `🌙 Bugun ro'za kuni, iftor ${s.prayers.Shom} da. Ungacha asrab qo'ying.` : v.level === "ok" ? "✅ Bemalol yesangiz bo'ladi, rejaga mos." : v.level === "warn" ? `🟡 Mumkin, lekin bu ovqat uchun rejadan ko'proq. ${v.over ? `Qolgan ovqatlarni jami ~${v.over} kkal ga yengillashtiring.` : ""}` : `🟠 Bugungi rejadan ~${v.total - plan} kkal oshadi. Yarmini yeb, qolganini keyinga qoldirish yaxshiroq. Yeb qo'ysangiz ham xavotir olmang: ertaga odatdagi rejaga qaytasiz, och qolish shart emas.`;
+  return { text: `📷 <b>${esc(f.name)}</b>${f.grams ? `, ~${f.grams} g` : ""}\n~<b>${f.kcal} kkal</b>${f.low && f.high ? ` (${f.low}–${f.high})` : ""}, oqsil ~${f.protein ?? 0} g\n<i>${esc(f.items)}</i>\n\n${say}${f.tip ? `\n💡 ${esc(f.tip)}` : ""}\n\nYesangiz, bugun ${v.total} / ${plan} kkal bo'ladi. Bu rasmdan taxmin, porsiya boshqacha bo'lsa, tuzating.`,
+    kb: [[{ text: `✅ Yedim (${SLOTS[f.slot]?.name ?? "Qo'shimcha"})`, callback_data: `p:yes:${id}` }], [{ text: "➖ Kamroq", callback_data: `p:less:${id}` }, { text: "➕ Ko'proq", callback_data: `p:more:${id}` }], [{ text: "Yemadim", callback_data: `p:no:${id}` }]] };
+}
+async function photo(chat: number, m: Obj) {
+  if (!GEMINI) return send(chat, "📷 Rasmdan kaloriya hisoblash uchun AI kaliti hali ulanmagan. Hozircha shunday yozing: <i>tushlik: osh 650 kkal</i>");
+  const p = (m.photo as Obj[] | undefined)?.filter((x) => (x.file_size ?? 0) < 4e6).at(-1) ?? m.document; if ((p.file_size ?? 0) > 9e6) return send(chat, "Rasm juda katta. Oddiy rasm qilib yuboring.");
+  tg("sendChatAction", { chat_id: chat, action: "typing" });
+  const data = await fileOf(p.file_id), s = await state(); let o: Obj | null = null;
+  try { o = parseJson(await gemini([{ inlineData: { mimeType: m.document?.mime_type ?? "image/jpeg", data } }, { text: `Izoh: ${String(m.caption ?? "yo'q").slice(0, 500)}` }], EYE)); } catch { /* */ }
+  if (!o) return send(chat, "Rasmni hozir tahlil qilib bo'lmadi. Birozdan keyin qayta yuboring yoki yozing: <i>tushlik: osh 650 kkal</i>");
+  const k = Math.round(+o.kcal); if (!o.food || !(k > 0 && k <= 5000)) return send(chat, "Rasmda ovqatni ko'rmadim. Yuqoridan, yorug'roq joyda qayta olib yuboring.");
+  const f = { op: "photo", day: s.today, slot: slotNow(s), name: String(o.name ?? "Ovqat").slice(0, 100), kcal: Math.round(k / 10) * 10, low: Math.round(+o.low) || null, high: Math.round(+o.high) || null, protein: Math.min(500, Math.max(0, Math.round(+o.protein) || 0)), grams: Math.round(+o.grams) || null, items: String(o.items ?? "").slice(0, 300), tip: String(o.tip ?? "").slice(0, 300) };
+  const [d] = await sql`insert into reja.undo (ops) values (${sql.json([f])}) returning id`, c = photoCard(s, f, d.id); return send(chat, c.text, c.kb);
+}
+async function fileOf(id: string) {
+  const f = await tg("getFile", { file_id: id }); if (!f.ok) throw new Error("getFile");
+  const by = new Uint8Array(await (await fetch(`${TG}/file/bot${TOKEN}/${f.result.file_path}`)).arrayBuffer());
+  let bin = ""; for (let i = 0; i < by.length; i += 0x8000) bin += String.fromCharCode(...by.subarray(i, i + 0x8000)); return btoa(bin);
+}
+const claudeBtn = (s: State, text: string): Obj[][] => /^ielts (speaking|writing)/i.test(text) && s.config.ielts?.link ? [[{ text: "🎙 Claude bilan mashq", url: s.config.ielts.link }]] : [];
+const scoreAsk = async (chat: number, id: string) => { const [t] = await sql`select text from reja.tasks where id = ${id}`; if (/^ielts mock/i.test(t?.text ?? "")) await send(chat, "📝 Mock uchun barakalla! Ballaringizni yozing: <i>mock listening 7 reading 6,5</i>\n40 tadan natija bo'lsa ham bo'ladi: <i>mock listening 32/40 reading 30/40</i>. Writing va speakingni tekshirtirgach qo'shasiz.", [[openBtn("📝 Ballarni kiritish", "ielts")]]); };
+// Mashq dasturi bazadagi config.workouts da: navbat bilan almashadi, yengil kunlarda alohida
+const workoutOf = (s: State, d: string): Obj | null => { const W = s.config.workouts; if (!W) return null; const h = (s.habits as any[]).find((h) => (h.id === W.light_id || h.id === W.id) && habitOn(h, d)); if (!h) return null; if (h.id === W.light_id) return { ...W.light, habit: h.id };
+  let n = 0; for (let x = h.since; x < d; x = shift(x, 1)) if (habitOn(h, x)) n++; return { ...W.list[n % W.list.length], habit: h.id }; };
 const riskOf = (s: State) => s.pts[s.today]?.r ?? 0;
 function dayView(s: State, kind: "m" | "e" | "d") {
   const d = s.today, tasks = (s.tasks as any[]).filter((t) => t.day === d && !t.moved), habits = (s.habits as any[]).filter((h) => habitOn(h as Habit, d));
@@ -407,6 +473,8 @@ function weekView(s: State) {
   L.push("", `Jami ${n}/${all}${all ? ` (${Math.round(n / all * 100)}%)` : ""}, 🔥 ${s.streak} kun ketma-ket`, `⭐ Shu hafta +${s.points} ball yig'ildi, ${s.burnt} ball kuydi. Jami ${s.balance}, daraja: ${esc(s.level.name)}`);
   const md = [...Array(7)].map((_, i) => mealSum(s, shift(mon, i))).filter((m) => m.n);
   if (md.length) L.push(`🍽 Ovqat yozilgan ${md.length} kunda o'rtacha ${Math.round(md.reduce((a, m) => a + m.k, 0) / md.length)} kkal (reja ${s.config.kcal})`);
+  const it = (s.tasks as any[]).filter((t) => /^ielts /i.test(t.text) && !t.moved && t.day >= mon && t.day <= shift(mon, 6)), im = (s.ielts as any[]).filter((x) => x.kind !== "mashq").at(-1);
+  if (it.length || im) L.push("", "<b>📝 IELTS</b>", ...(it.length ? [`Shu hafta vazifalar ${it.filter((t) => t.done).length}/${it.length}`] : []), ...(im ? [`Oxirgi mock, ${nice(im.day)}: ${examLine(im)}`] : []));
   const wt = weightText(s); if (wt) L.push("", "<b>⚖️ Vazn</b>", wt);
   const pr = (s.projects as any[]).filter((p) => p.status !== "tugadi");
   if (pr.length) {
@@ -469,13 +537,24 @@ async function onUpdate(u: Obj) {
     const again = async (note = "") => { const v = dayView(await state(), (["m", "e", "d"].includes(a) ? a : "d") as "d"); await tg("answerCallbackQuery", { callback_query_id: q.id, text: note }); await tg("editMessageText", { chat_id: chat.id, message_id: q.message.message_id, text: v.text, parse_mode: "HTML", reply_markup: { inline_keyboard: v.kb } }); };
     const { day, time: hm } = await now();
     try {
-      if (k === "t") { await tick1(id, true); return again("Barakalla!"); }
+      if (k === "t") { await tick1(id, true); await scoreAsk(chat.id, id); return again("Barakalla!"); }
       if (k === "m") { await moveTask(id, shift(day, 1)); return again("Ertaga ko'chirildi"); }
       if (k === "h") { const [o] = await sql`select n from reja.habit_logs where habit_id = ${id} and day = ${day}`; await log(id, day, (o?.n ?? 0) + 1); return again("＋1"); }
       if (k === "f" && isId(id)) { // ovqat varianti
         const [f] = await sql`select * from reja.foods where id = ${id}`; if (!f) throw new Bad("Topilmadi");
         await eat(day, f.slot, f); await tg("answerCallbackQuery", { callback_query_id: q.id, text: `+${PT.meal} ball` });
         await tg("editMessageText", { chat_id: chat.id, message_id: q.message.message_id, text: `✅ ${SLOTS[f.slot].name}: <b>${esc(f.name)}</b>, ${f.kcal} kkal\n${mealText(await state(), day)}`, parse_mode: "HTML" }); return;
+      }
+      if (k === "p" && isId(id)) { // rasmdagi ovqat
+        const [d] = await sql`select ops from reja.undo where id = ${id}`, f = d?.ops?.[0]; if (f?.op !== "photo") throw new Bad("Bu yozuv yopilgan");
+        const put = (text: string, kb?: Obj[][]) => tg("editMessageText", { chat_id: chat.id, message_id: q.message.message_id, text, parse_mode: "HTML", ...(kb ? { reply_markup: { inline_keyboard: kb } } : {}) });
+        if (a === "less" || a === "more") { const m = a === "less" ? 0.8 : 1.25; for (const x of ["kcal", "low", "high", "grams"]) if (f[x]) f[x] = Math.round(f[x] * m / 10) * 10; f.protein = Math.round(f.protein * m); await sql`update reja.undo set ops = ${sql.json([f])} where id = ${id}`; const c = photoCard(await state(), f, id); await tg("answerCallbackQuery", { callback_query_id: q.id, text: `~${f.kcal} kkal` }); await put(c.text, c.kb); return; }
+        await sql`delete from reja.undo where id = ${id}`; await tg("answerCallbackQuery", { callback_query_id: q.id });
+        if (a === "yes") { await eat(f.day, f.slot, f); await put(`✅ ${SLOTS[f.slot]?.name ?? "Qo'shimcha"}: <b>${esc(f.name)}</b>, ${f.kcal} kkal\n${mealText(await state(), f.day)}`); } else await put(`<s>${esc(f.name)}, ${f.kcal} kkal</s>\nYozilmadi.`); return;
+      }
+      if (k === "w") { // suv
+        const c = await config(); if (!isId(c.water)) throw new Bad("Topilmadi"); const [o] = await sql`select n from reja.habit_logs where habit_id = ${c.water} and day = ${day}`, n = (o?.n ?? 0) + (a === "2" ? 2 : 1);
+        await log(c.water, day, n); await tg("answerCallbackQuery", { callback_query_id: q.id, text: `💧 ${n} stakan` }); await tg("editMessageText", { chat_id: chat.id, message_id: q.message.message_id, text: `💧 Bugun ${n} stakan suv ichdingiz.` }); return;
       }
       if (k === "g" && isId(a)) { // jadvaldagi odat yoki dars
         const [h] = await sql`select title, target from reja.habits where id = ${a}`; if (h) await log(a, day, h.target);
@@ -498,7 +577,7 @@ async function onUpdate(u: Obj) {
       }
       if (k === "r") { // vaqtli eslatma tugmalari
         let note = "✅ Bajarildi";
-        if (a === "done") await tick1(id, true);
+        if (a === "done") { await tick1(id, true); await scoreAsk(chat.id, id); }
         else if (a === "hour") { const t = toMin(hm) + 60; if (t >= 1440) { await moveTask(id, shift(day, 1)); note = "➡️ Ertaga ko'chirildi"; } else { await edit("tasks", id, { time: toHM(t) }); note = `⏰ ${toHM(t)} ga surildi`; } }
         else { await moveTask(id, shift(day, 1)); note = "➡️ Ertaga ko'chirildi"; }
         await tg("answerCallbackQuery", { callback_query_id: q.id }); await tg("editMessageText", { chat_id: chat.id, message_id: q.message.message_id, text: `${esc(q.message.text)}\n\n${note}`, parse_mode: "HTML" }); return;
@@ -514,39 +593,40 @@ async function onUpdate(u: Obj) {
     } catch (e) { if (!(e instanceof Bad)) throw e; await tg("answerCallbackQuery", { callback_query_id: q.id, text: e.message }); }
     return;
   }
-  const text = (m.text ?? m.caption ?? "").trim(), cmd = text.match(/^\/(\w+)/)?.[1];
+  const text = (m.text ?? (m.photo || m.document ? "" : m.caption) ?? "").trim(), cmd = text.match(/^\/(\w+)/)?.[1];
   if (cmd) {
     if (cmd === "start" || cmd === "yordam") return welcome(chat.id);
     const s = await state();
     if (cmd === "bugun") { const v = dayView(s, "d"); return send(chat.id, v.text, v.kb); }
     if (cmd === "yakun") { const v = dayView(s, "e"); return send(chat.id, v.text, v.kb); }
+    if (cmd === "ielts") { const l = (s.tasks as any[]).filter((t) => /^ielts /i.test(t.text) && !t.moved && !t.done && t.day >= s.today).slice(0, 6), m = (s.ielts as any[]).filter((x) => x.kind !== "mashq").at(-1);
+      return send(chat.id, `<b>📝 IELTS</b>\n${m ? `Oxirgi mock, ${nice(m.day)}: ${examLine(m)}` : "Mock ballari hali yozilmagan."}\n\n${l.map((t) => `<b>${nice(t.day)}${s.plans[t.day]?.find((i) => i.id === t.id)?.time ? ", " + s.plans[t.day].find((i) => i.id === t.id)!.time : ""}</b> ${esc(t.text.slice(6))}`).join("\n")}\n\nBall yozish: <i>mock listening 7 reading 6,5 writing 6</i>\nMashq: <i>reading 31/40</i>`, [[openBtn("📈 Ball va grafik", "ielts")], ...claudeBtn(s, "IELTS Speaking")]); }
+    if (cmd === "mashq") { const w = workoutOf(s, s.today); return send(chat.id, w ? `💪 <b>${esc(w.name)}</b>\n\n${w.items.map((x: Obj) => `• ${esc(x.n)}: <b>${esc(x.s)}</b>`).join("\n")}\n\n<i>${esc(w.note ?? "")}</i>` : "Bugun mashq kuni emas. Xohlasangiz, 20 daqiqa sayr qiling.", [[openBtn("📱 Sog'liq bo'limi", "soglik")]]); }
     if (cmd === "vazn") return send(chat.id, (weightText(s) || "Hali tortilmagansiz.") + "\n\nYangi raqamni shunday yozing: <i>vazn 71,4</i>", [[openBtn("📈 Grafik", "vazn")]]);
     if (cmd === "ball") return send(chat.id, `⭐ <b>${s.balance} ball</b>, daraja: ${esc(s.level.name)}${s.level.to ? ` (keyingisiga ${s.level.to - s.balance})` : ""}\nShu hafta +${s.points}, kuydi ${s.burnt}\n🔥 ${s.streak} kun ketma-ket\n\nVazifa ${PT.task}, odat ${PT.habit}, ovqatni yozish ${PT.meal}, haftalik vazn ${PT.weight}, ro'za ${PT.fast}, kunni yakunlash ${PT.closed}, har 7 kun seriya ${PT.week}. Bajarilmagan ish qiymatining yarmi yarim tunda kuyadi. Uzrli kunda hech narsa kuymaydi.`, [[openBtn("📊 Tahlil", "tahlil")]]);
     if (cmd === "ovqat") return send(chat.id, `<b>🍽 Bugungi ovqat</b>\n${mealText(s, s.today)}\n\n` + slotsOf(s.fasts[s.today]).map((x) => { const i = s.plans[s.today].find((p) => p.id === x), l = foodsOf(s, x, s.today).slice(0, 3); return `<b>${i?.time ?? ""} ${SLOTS[x].name}</b>\n` + l.map((f) => `• ${esc(f.name)}, ${f.kcal} kkal`).join("\n"); }).join("\n\n"), [[openBtn("📱 Tanlash", "kun")]]);
     if (cmd === "hafta") return send(chat.id, weekView(s), [[openBtn("📱 Loyihalar", "yil")]]);
     if (cmd === "maqsad") return send(chat.id, s.goals.length ? "<b>🎯 2027 maqsadlari</b>\n\n" + (s.goals as any[]).map((g) => `${g.status === "bajarildi" ? "✅" : "•"} ${esc(g.title)}${g.target ? ` <i>${g.current ?? 0}/${g.target} ${esc(g.unit ?? "")}</i>` : ""}`).join("\n") : "Maqsad hali yozilmagan. Yozib yoki ovoz bilan aytib bering.", [[openBtn("📱 Ochish", "yil")]]);
-    return send(chat.id, "Bunday buyruq yo'q. /bugun, /ovqat, /vazn, /ball, /yakun, /hafta, /maqsad bor.");
+    return send(chat.id, "Bunday buyruq yo'q. /bugun, /ovqat, /ielts, /mashq, /vazn, /ball, /yakun, /hafta, /maqsad bor.");
   }
   const w = (await getSet("await")) as Obj | null;
   if (w && w.until < Date.now()) await sql`delete from reja.settings where key = 'await'`;
   else if (w && text) { await closeStep(chat.id, text); return; }
+  if (m.photo || /^image\//.test(m.document?.mime_type ?? "")) return photo(chat.id, m);
   const v = m.voice ?? m.audio;
-  if (!text && !v) return send(chat.id, "Matn yoki ovozli xabar yuboring.");
+  if (!text && !v) return send(chat.id, "Matn, ovozli xabar yoki ovqat rasmini yuboring.");
   tg("sendChatAction", { chat_id: chat.id, action: "typing" });
   let audio;
   if (v && !text) {
     if ((v.duration ?? 0) > 600 || (v.file_size ?? 0) > 14e6) return send(chat.id, "Ovoz juda uzun. 10 daqiqadan qisqaroq qilib yuboring.");
     if (GEMINI) {
-      const f = await tg("getFile", { file_id: v.file_id }); if (!f.ok) throw new Error("getFile");
-      const by = new Uint8Array(await (await fetch(`${TG}/file/bot${TOKEN}/${f.result.file_path}`)).arrayBuffer());
-      let bin = ""; for (let i = 0; i < by.length; i += 0x8000) bin += String.fromCharCode(...by.subarray(i, i + 0x8000));
-      audio = { mime: v.mime_type ?? "audio/ogg", data: btoa(bin) };
+      audio = { mime: v.mime_type ?? "audio/ogg", data: await fileOf(v.file_id) };
     } else audio = { mime: "", data: "" };
   }
   const r = await understand(text.slice(0, 4000), audio);
   await send(chat.id, r.text, undoKb(r.undo));
 }
-const welcome = (chat: number) => send(chat, `<b>Assalomu alaykum! Bu sizning 2027 rejangiz.</b>\n\nOddiy yozing yoki ovoz bilan ayting:\n• <i>ertaga 10:30 da reels suratga olish</i>\n• <i>taksi 25 ming</i>\n• <i>vazn 71,4</i>\n• <i>tushlik: osh 650 kkal</i>\n• <i>har kuni 10 bet kitob o'qish</i>\n• <i>2027-yilda ... qilmoqchiman</i>\n\nTongda reja, kechqurun hisob, yakshanba loyihalar nazorati o'zi keladi.\n/bugun, /ovqat, /vazn, /ball, /yakun, /hafta, /maqsad`, [[openBtn()]]);
+const welcome = (chat: number) => send(chat, `<b>Assalomu alaykum! Bu sizning 2027 rejangiz.</b>\n\nOddiy yozing yoki ovoz bilan ayting:\n• <i>ertaga 10:30 da reels suratga olish</i>\n• <i>taksi 25 ming</i>\n• <i>vazn 71,4</i>\n• <i>tushlik: osh 650 kkal</i>\n• <i>har kuni 10 bet kitob o'qish</i>\n• <i>2027-yilda ... qilmoqchiman</i>\n\n📷 Ovqat rasmini yuborsangiz, kaloriyasini hisoblab, rejaga mosligini aytaman.\n\nTongda reja, kechqurun hisob, yakshanba loyihalar nazorati o'zi keladi.\n/bugun, /ovqat, /ielts, /mashq, /vazn, /ball, /yakun, /hafta, /maqsad`, [[openBtn()]]);
 
 /* ---------- Jadval ---------- */
 async function tick(at = new Date()) {
@@ -580,12 +660,22 @@ async function tick(at = new Date()) {
         [o.map((f, n) => ({ text: `${n + 1} ni yedim`, callback_data: `f:x:${f.id}` })), ...(dn ? [[{ text: "🤲 Ro'zani tutdim", callback_data: `q:done:${l.day}` }]] : []), [openBtn("📱 Boshqa variant", "kun")]]));
     } else if (i.k === "h") {
       const h = (s.habits as any[]).find((x) => x.id === i.id);
-      if (logOf(s, h, l.day) < h.target && due(toHM(Math.max(0, toMin(i.time) - 10)), 30)) await once_(`h:${h.id}`, () => send(chat, `${h.emoji || "⏰"} <b>${i.time}</b> ${esc(h.title)}, ${i.mins} daqiqa`, [[{ text: "✅ Bajarildi", callback_data: `g:${h.id}` }]]));
+      if (logOf(s, h, l.day) < h.target && due(toHM(Math.max(0, toMin(i.time) - 10)), 30)) await once_(`h:${h.id}`, () => { const w = workoutOf(s, l.day); return send(chat, `${h.emoji || "⏰"} <b>${i.time}</b> ${esc(h.title)}, ${i.mins} daqiqa${w?.habit === h.id ? "\n\n" + w!.items.map((x: Obj) => `• ${esc(x.n)}: <b>${esc(x.s)}</b>`).join("\n") : ""}`, [[{ text: "✅ Bajarildi", callback_data: `g:${h.id}` }]]); });
     } else if (i.auto) {
       const x = (s.tasks as any[]).find((x) => x.id === i.id);
-      if (!x.done && due(toHM(Math.max(0, toMin(i.time) - 10)), 30)) await once_(`t:${x.id}`, () => send(chat, `${x.emoji || "⏰"} <b>${i.time}</b> ${esc(x.text)}, ${i.mins} daqiqa`, [[{ text: "✅ Bajarildi", callback_data: `r:done:${x.id}` }], [{ text: "1 soatga surish", callback_data: `r:hour:${x.id}` }, { text: "Ertaga", callback_data: `r:day:${x.id}` }]]));
+      if (!x.done && due(toHM(Math.max(0, toMin(i.time) - 10)), 30)) await once_(`t:${x.id}`, () => send(chat, `${x.emoji || "⏰"} <b>${i.time}</b> ${esc(x.text)}, ${i.mins} daqiqa`, [[{ text: "✅ Bajarildi", callback_data: `r:done:${x.id}` }], [{ text: "1 soatga surish", callback_data: `r:hour:${x.id}` }, { text: "Ertaga", callback_data: `r:day:${x.id}` }], ...claudeBtn(s, x.text)]));
     }
   }
+  // Ikkinchi eslatma faqat belgilanmagan ish uchun keladi, 23:20 dan keyin bezovta qilmaydi
+  if (c.remind !== false && t < 1400) for (const i of s.plans[l.day]) {
+    if (!i.time || i.id === "saharlik") continue; const end = toMin(i.time) + i.mins;
+    if (i.k === "f") { if (c.meals !== false && !(s.meals as any[]).some((x) => x.day === l.day && x.slot === i.id) && due(toHM(toMin(i.time) + 60), 30)) await once_(`f2:${i.id}`, () => send(chat, `${SLOTS[i.id].emoji} ${SLOTS[i.id].name} hali yozilmadi. Ovqatlandingizmi? Ovqatni o'tkazib yubormang.`, [[{ text: "✅ Rejadagini yedim", callback_data: `f:x:${foodsOf(s, i.id, l.day)[0]?.id}` }], [openBtn("📱 Boshqasini yozish", "kun")]])); continue; }
+    if (end + 40 > 1440 || !due(toHM(end + 10), 30)) continue;
+    if (i.k === "h") { const h = (s.habits as any[]).find((x) => x.id === i.id); if (logOf(s, h, l.day) < h.target) await once_(`h2:${h.id}`, () => send(chat, `${h.emoji || "⏰"} ${esc(h.title)}: hali belgilanmadi. Bajardingizmi?`, [[{ text: "✅ Ha, bajardim", callback_data: `g:${h.id}` }]])); }
+    else { const x = (s.tasks as any[]).find((x) => x.id === i.id); if (!x.done) await once_(`t2:${x.id}`, () => send(chat, `${x.emoji || "⏰"} ${esc(x.text)}: hali belgilanmadi. Bajardingizmi?`, [[{ text: "✅ Ha, bajardim", callback_data: `r:done:${x.id}` }], [{ text: "1 soatga surish", callback_data: `r:hour:${x.id}` }, { text: "Ertaga", callback_data: `r:day:${x.id}` }]])); }
+  }
+  const wh = (s.habits as any[]).find((h) => h.id === c.water && h.active);
+  if (wh && c.remind !== false) for (const [hm, n] of waterPlan(s.fasts[l.day], s.prayers.Shom)) { const x = logOf(s, wh, l.day); if (x < n && due(hm, 25)) await once_(`w:${hm}`, () => send(chat, `💧 Suv iching. Hozircha ${x} stakan, shu vaqtga ${n} ta bo'lsa yaxshi.`, [[{ text: "＋1 stakan", callback_data: "w:1" }, { text: "＋2 stakan", callback_data: "w:2" }]])); }
   if (s.soft?.ask && due(c.morning, 120)) await once_("s", () => send(chat, `🌸 ${esc(c.soft.ask)}`, [[{ text: "Ha, tugadi", callback_data: "s:end" }, { text: "Hali davom etyapti", callback_data: "s:more" }]]));
   // Haftalik tortilish: dushanba ertalab
   if (s.weight && wday(l.day) === 1 && due(c.morning, 120) && !(s.weights as any[]).some((w) => w.day === l.day))
@@ -600,11 +690,11 @@ async function tick(at = new Date()) {
 async function setup() {
   const me = await tg("getMe", {}); if (!me.ok) return { ok: false, step: "getMe", me };
   const hook = await tg("setWebhook", { url: `${env("SUPABASE_URL")}/functions/v1/reja`, secret_token: await hookSecret(), allowed_updates: ["message", "callback_query"], max_connections: 5 });
-  await tg("setMyCommands", { commands: [["bugun", "Bugungi soatlik reja"], ["ovqat", "Ovqat variantlari va kaloriya"], ["vazn", "Vazn nazorati"], ["ball", "Ball va daraja"], ["yakun", "Kunni yakunlash"], ["hafta", "Hafta va loyihalar hisobi"], ["maqsad", "2027 maqsadlari"], ["yordam", "Qanday ishlatish"]].map(([command, description]) => ({ command, description })) });
-  await tg("setChatMenuButton", { menu_button: { type: "web_app", text: "2027", web_app: { url: APP } } });
+  await tg("setMyCommands", { commands: [["bugun", "Bugungi soatlik reja"], ["ovqat", "Ovqat variantlari va kaloriya"], ["ielts", "IELTS vazifa va ballari"], ["mashq", "Bugungi mashqlar"], ["vazn", "Vazn nazorati"], ["ball", "Ball va daraja"], ["yakun", "Kunni yakunlash"], ["hafta", "Hafta va loyihalar hisobi"], ["maqsad", "2027 maqsadlari"], ["yordam", "Qanday ishlatish"]].map(([command, description]) => ({ command, description })) });
+  await tg("setChatMenuButton", { menu_button: { type: "web_app", text: "2027", web_app: { url: `${APP}?v=${VER}` } } });
   await tg("setMyShortDescription", { short_description: "2027 maqsadlar, kunlik reja va nazorat. Shaxsiy bot." });
   await putSet("bot", me.result.username);
-  return { ok: hook.ok, bot: me.result.username };
+  return { ok: hook.ok, bot: me.result.username, ai: !!GEMINI };
 }
 
 /* ---------- Mini ilova API ---------- */
@@ -625,6 +715,7 @@ async function api(b: Obj): Promise<Obj> {
     case "log": await log(b.id, b.day, b.n); break;
     case "soft": { const x = await softSet(b.act, need(date)(b.day)); return { ...(await state()), note: softNote(x) }; }
     case "weigh": await weigh(b.day, b.kg); break;
+    case "exam": if (b.del) { if (!isId(b.id)) throw new Bad("Topilmadi"); await sql`delete from reja.ielts where id = ${b.id}`; await examGoal(); } else await exam(b.day, b.v ?? {}); break;
     case "eat": { if (b.food) { const [f] = isId(b.food) ? await sql`select * from reja.foods where id = ${b.food}` : []; if (!f) throw new Bad("Topilmadi"); await eat(b.day, f.slot, f); } else await eat(b.day, one(...Object.keys(SLOTS), "qoshimcha")(b.slot), b.v ?? {}); break; }
     case "fasted": await fasted(need(date)(b.day), !!b.on); break;
     case "move": await moveTask(b.id, need(date)(b.day)); break;
