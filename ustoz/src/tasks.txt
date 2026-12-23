@@ -13,3 +13,18 @@
 5|2|🎤 Gapirish: kecha nima qildim|Ovozli xabar, 6 ta gap: Yesterday I got up at... I went to... I ate...
 5|4|✍️ Yozish: keyingi hafta rejam|7 ta gap yozing: On Monday I am going to... I will...
 5|6|🎤 A1 yakuni: 1 daqiqa gapiring|O'zingiz, oilangiz, kun tartibingiz va rejangiz haqida to'xtamasdan 1 daqiqa gapirib yuboring.
+6|2|🎤 Gapirish: ikki shahar|Hozirgi shahringiz va tug'ilgan joyingizni solishtiring, 7 ta gap: ... is bigger than ... The weather is ...
+6|4|✍️ Yozish: eng yaxshi do'stim|80 so'z. Ko'rinishi, xarakteri, nega yaxshi do'st. 3 ta taqqoslash ishlating.
+6|6|📖 Ovoz chiqarib o'qish|Shu matnni o'qib, ovozli xabar yuboring: "Yesterday I was walking home when it started to rain. I didn't have an umbrella, so I went into a small shop. While I was waiting, I met an old friend. We talked for an hour and drank hot tea. It was the best evening of the week."
+7|2|🎤 Gapirish: qoidalar|Ishxona, maktab yoki uyingiz qoidalari haqida 1 daqiqa: You must..., You mustn't..., You don't have to...
+7|4|✍️ Yozish: maslahat|Do'stingiz uxlay olmayapti va doim charchagan. Unga 80 so'zli xat yozing: You should..., You shouldn't...
+7|6|🎧 Tinglash|YouTube'dan A2 darajadagi 3–5 daqiqalik hikoyani 2 marta eshiting ("A2 English listening story"). Nima haqida ekanini 5 gapda ovozli aytib bering.
+8|2|🎤 Gapirish: tajribam|1 daqiqa: I have been to... I have never... I have already... 8 ta gap.
+8|4|✍️ Yozish: restoranda|Ofitsiant va mijoz suhbati, 10–12 qator: menyu, buyurtma, hisob. a few, a little, enough so'zlarini ishlating.
+8|6|📖 Ovoz chiqarib o'qish|Shu matnni o'qib, ovozli xabar yuboring: "Malika has lived in Chicago for two years. She has already made many friends, but she still misses her family. She has never seen so much snow. Last month she found a part-time job in a library. She hasn't finished college yet, but she works very hard."
+9|2|🎤 Gapirish: hayotim|1,5 daqiqa: I was born in..., I grew up in..., I moved to..., I decided to... O'tgan zamon fe'llariga e'tibor bering.
+9|4|✍️ Yozish: safar haqida|100 so'z: qayerga bordingiz, kim bilan, nima qildingiz, nima yoqdi. Past Simple va kamida 2 ta Past Continuous.
+9|6|🎧 Tinglash va qayta aytish|2–3 daqiqalik inglizcha video tanlang, havolasini yuboring va mazmunini 6–7 gapda ovozli aytib bering.
+10|2|🎤 Gapirish: agar...|1,5 daqiqa: If I pass the exam, I will... If I have time this weekend, I will... 6 ta if gap.
+10|4|✍️ Yozish: ariza xati|100–120 so'z. Yarim stavkali ishga xat yozing: kimsiz, tajribangiz, nega shu ishni istaysiz, qachon bo'shsiz.
+10|6|🎤 A2 yakuni: 2 daqiqa gapiring|O'zingiz, o'tmishingiz, tajribangiz va kelajak rejangiz haqida 2 daqiqa gapiring. Matndan o'qimang.

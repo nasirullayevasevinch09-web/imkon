@@ -200,3 +200,199 @@ c|I think it will ___ tomorrow.|rain|rains|raining
 t|He will not come. = He ___ come.|won't
 o|Men sizga tez orada qo'ng'iroq qilaman.|I will call you soon
 o|Biz ertaga bog'ga bormoqchimiz.|We are going to go to the park tomorrow
+@@ A2
+@ Taqqoslash: bigger, more expensive|Unit 37
+Ikki narsani solishtiramiz: **-er + than**. My house is **bigger than** your house. = Uyim uyingizdan kattaroq.
+Qisqa so'z: tall, tall**er**; big, big**ger**; easy, eas**ier**.
+Uzun so'z (2 va undan ko'p bo'g'in): **more** expensive, **more** beautiful.
+Istisno: good, **better**; bad, **worse**; far, **further**.
+Teng bo'lsa: **as** tall **as** me. = Men bilan teng bo'yli.
+c|My brother is ___ than me.|taller|tall|more tall
+c|This phone is ___ than that one.|more expensive|expensiver|expensive
+c|Today the weather is ___ than yesterday.|better|gooder|more good
+c|She is as tall ___ her mother.|as|than|so
+t|An elephant is ___ (big) than a horse.|bigger
+t|This test is ___ (easy) than the last one.|easier
+o|Opam mendan katta. (yoshi)|My sister is older than me
+o|Bu kitob filmdan qiziqarliroq.|This book is more interesting than the film
+@ Eng zo'ri: the biggest, the most beautiful|Unit 38
+Uch va undan ko'p narsa ichida "eng": **the + -est**. the tall**est**, the big**gest**, the eas**iest**.
+Uzun so'z: **the most** beautiful, **the most** expensive.
+Istisno: good, **the best**; bad, **the worst**.
+It is **the oldest** building **in** the city. = Bu shahardagi eng eski bino.
+c|He is ___ student in the class.|the best|the better|best than
+c|It is the ___ building in the city.|tallest|taller|most tall
+c|This is ___ hotel here.|the most expensive|the expensivest|more expensive
+c|It was the ___ day of my life.|worst|worse|baddest
+t|She is the ___ (young) in our family.|youngest
+t|August is the ___ (hot) month.|hottest
+o|U mening eng yaxshi do'stim. (ayol)|She is my best friend
+o|Bu dunyodagi eng uzun daryo.|It is the longest river in the world
+@ Past Continuous: o'shanda nima qilayotgan edingiz|Unit 11
+**was / were + -ing** = o'tmishdagi ma'lum paytda davom etayotgan ish.
+At eight yesterday I **was watching** TV. = Kecha soat sakkizda televizor ko'rayotgan edim.
+I / he / she / it **was**; you / we / they **were**
+Inkor: He **wasn't sleeping**. Savol: What **were** you **doing**?
+c|I ___ reading at nine yesterday.|was|were|am
+c|They ___ playing football at five.|were|was|are
+c|She was ___ dinner.|cooking|cook|cooked
+c|What ___ you doing at ten?|were|was|did
+t|He was ___ (sleep) at midnight.|sleeping
+t|It ___ (not) raining. (qisqa shakl)|wasn't
+o|Biz bog'da sayr qilayotgan edik.|We were walking in the park
+o|Kecha nima qilayotgan edingiz?|What were you doing yesterday
+@ When va while: ikki o'tgan zamon birga|Unit 11
+Uzun, davom etayotgan ish: **was / were + -ing**. Uni bo'lgan qisqa ish: **Past Simple**.
+I **was sleeping when** you **called**. = Qo'ng'iroq qilganingizda uxlayotgan edim.
+**While** I **was cooking**, the phone **rang**. = Ovqat pishirayotganimda telefon jiringladi.
+**when** dan keyin ko'pincha qisqa ish, **while** dan keyin uzun ish keladi.
+c|I was sleeping when you ___.|called|were calling|call
+c|While she ___, the phone rang.|was cooking|cooked|cooks
+c|He ___ his arm while he was playing.|broke|was breaking|breaks
+c|We were walking ___ it started to rain.|when|while|because
+t|I ___ (see) an accident while I was driving.|saw
+t|They were ___ (have) dinner when I arrived.|having
+o|Men kelganimda u uxlayotgan edi. (erkak)|He was sleeping when I came
+@ Must, mustn't, have to|Unit 19, 20, 21
+**must** = shart (qoida yoki kuchli ichki zarurat): You **must** stop here.
+**mustn't** = mumkin emas: You **mustn't** smoke here.
+**have to / has to** = majbur (sharoit talab qiladi): I **have to** get up at five.
+**don't have to** = shart emas, xohlasangiz qilasiz: You **don't have to** come.
+**mustn't** (taqiq) bilan **don't have to** (shart emas) ni adashtirmang.
+c|You ___ touch it! It is hot. (mumkin emas)|mustn't|don't have to|have to
+c|Tomorrow is Sunday. I ___ get up early.|don't have to|mustn't|must
+c|She ___ to work on Saturdays.|has|must|have
+c|You must ___ your homework.|do|to do|doing
+c|Do you ___ to wear a uniform?|have|must|has
+t|He doesn't ___ to pay.|have
+o|Men erta turishga majburman.|I have to get up early
+o|Bu yerda chekish mumkin emas.|You mustn't smoke here
+@ Should, could, may, might|Unit 19, 20
+**should** = maslahat: You **should** sleep more. = Ko'proq uxlashingiz kerak.
+**shouldn't** = qilmagan ma'qul: You **shouldn't** eat so much sugar.
+**could** = qila olardi (o'tmish): I **could** swim when I was five. Muloyim iltimos: **Could** you help me?
+**may / might** = balki: It **might** rain. = Yomg'ir yog'ishi mumkin.
+Hammasidan keyin fe'l **to** siz keladi.
+c|You look tired. You ___ go to bed.|should|might|could
+c|You ___ eat so much salt.|shouldn't|should|may
+c|I ___ swim when I was six.|could|can|should
+c|Take an umbrella. It ___ rain.|might|should|must to
+c|You should ___ a doctor.|see|to see|seeing
+t|___ you open the window, please? (muloyim)|could
+o|Ko'proq suv ichishingiz kerak.|You should drink more water
+o|Men ertaga kelmasligim mumkin.|I might not come tomorrow
+@ A few, a little, too, enough|Unit 23
+**a few** + sanaladigan: **a few** apples. **a little** + sanalmaydigan: **a little** water.
+**too** = haddan ortiq (yomon ma'noda): It is **too** hot. **too many** books, **too much** sugar.
+**enough** = yetarli. Otdan oldin: **enough** money. Sifatdan **keyin**: old **enough**.
+c|I have ___ friends in Chicago.|a few|a little|much
+c|There is ___ milk in the fridge.|a little|a few|many
+c|This bag is ___ heavy for me.|too|enough|many
+c|There are too ___ people here.|many|much|little
+c|He isn't ___ to drive.|old enough|enough old|too old enough
+t|I ate too ___ sugar.|much
+o|Pulimiz yetarli emas.|We don't have enough money
+o|Bu palto menga juda katta.|This coat is too big for me
+@ A, an, the yoki hech narsa|Unit 28
+**a / an** = birinchi marta yoki "bitta, qandaydir": I saw **a** dog.
+**the** = qaysi ekani ma'lum: **The** dog was black.
+Yagona narsa: **the** sun, **the** moon, **the** world. Eng: **the** best.
+Artiklsiz: shahar va davlatlar (Tashkent, Japan), til, ovqat nomlari, umumiy ko'plik (**Dogs** are clever).
+Istisno: **the** USA, **the** UK. Iboralar: go to school, at home, go to bed.
+c|I bought a book. ___ book is very interesting.|The|A|An
+c|She lives in ___ USA.|the|a|(hech narsa)
+c|___ sun is hot today.|The|A|An
+c|I have breakfast at ___ home.|(hech narsa)|the|a
+c|He is ___ engineer.|an|a|the
+t|It is ___ best film of the year.|the
+o|Men mashina ko'rdim. Mashina qizil edi.|I saw a car The car was red
+@ Present Perfect 1: tajriba, ever, never|Unit 13
+**have / has + fe'lning 3-shakli**: hayotimda bo'lgan tajriba, vaqti aytilmaydi.
+I **have been** to Turkey. = Men Turkiyada bo'lganman. She **has read** this book.
+Oddiy fe'l: work**ed**, visit**ed**. Noto'g'ri: go, **gone**; be, **been**; see, **seen**; eat, **eaten**; do, **done**.
+**Have** you **ever** eaten sushi? No, I **have never** eaten it.
+c|I ___ been to London.|have|has|am
+c|She has ___ this film.|seen|saw|see
+c|___ you ever eaten Chinese food?|Have|Did|Has
+c|He ___ never driven a car.|has|have|is
+t|We have ___ (visit) five countries.|visited
+t|I have never ___ (eat) sushi.|eaten
+o|Siz hech Samarqandda bo'lganmisiz?|Have you ever been to Samarkand
+o|Men bu kitobni o'qiganman.|I have read this book
+@ Present Perfect 2: just, already, yet, for, since|Unit 14
+**just** = hozirgina, **already** = allaqachon: have dan keyin keladi. I **have just finished**.
+**yet** = hali: inkor va savol **oxirida**. I haven't finished **yet**. Have you eaten **yet**?
+**for** + davomiylik: **for** ten years. **since** + boshlanish: **since** 2020, **since** Monday.
+I **have lived** here **for** two years. = Bu yerda ikki yildan beri yashayman.
+c|I have lived here ___ 2020.|since|for|from
+c|She has worked here ___ five years.|for|since|ago
+c|He has ___ arrived. (hozirgina)|just|yet|ever
+c|Have you finished your homework ___?|yet|already not|since
+c|I have ___ eaten. (allaqachon)|already|yet|since
+t|I haven't seen him ___ Monday.|since
+o|Men hali tugatmadim.|I haven't finished yet
+o|Uni o'n yildan beri taniyman. (ayol)|I have known her for ten years
+@ I have seen yoki I saw?|Unit 16
+Vaqti aytilsa yoki tugagan bo'lsa: **Past Simple**. I **saw** him **yesterday**.
+Vaqti aytilmasa, natijasi hozir muhim bo'lsa: **Present Perfect**. I **have lost** my key. (hozir ham yo'q)
+**yesterday, last week, ago, in 2020**: Past Simple. **ever, never, just, already, yet, since**: Present Perfect.
+**When...?** savoli doim **did** bilan: **When did** you **buy** it?
+c|I ___ him yesterday.|saw|have seen|see
+c|I ___ my key. I can't open the door.|have lost|lose|was losing
+c|When ___ you arrive?|did|have|were
+c|She ___ in New York since 2021.|has lived|lived|lives
+c|We ___ to Paris in 2019.|went|have been|have gone
+t|I have never ___ (see) snow.|seen
+t|He ___ (buy) this car two years ago.|bought
+o|Men uni o'tgan hafta uchratdim. (erkak)|I met him last week
+@ Want to do yoki enjoy doing|Unit 40
+**to + fe'l**: want, need, decide, hope, plan, would like. I **want to learn** English.
+**-ing**: enjoy, finish, stop, keep, don't mind. I **enjoy cooking**.
+**like, love, hate, start**: ikkalasi ham bo'ladi.
+Predlogdan keyin doim **-ing**: I am good **at swimming**. Thank you **for helping** me.
+Maqsad: I came here **to study**. = Bu yerga o'qish uchun keldim.
+c|I want ___ a doctor.|to be|being|be
+c|She enjoys ___.|reading|to read|read
+c|We decided ___ at home.|to stay|staying|stay
+c|He is good at ___.|cooking|to cook|cook
+c|Have you finished ___ the book?|reading|to read|read
+t|I would like ___ (drink) some tea.|to drink
+t|Thank you for ___ (help) me.|helping
+o|Men ingliz tilini o'rganishga qaror qildim.|I decided to learn English
+@ If: agar shunday bo'lsa|Unit 35
+Haqiqatan bo'lishi mumkin bo'lgan holat: **If + Present Simple, will + fe'l**.
+**If** it **rains**, we **will stay** at home. = Yomg'ir yog'sa, uyda qolamiz.
+**if** dan keyin **will qo'yilmaydi**: If it rains (if it will rain emas).
+**when, before, after, until** ham shunday: **When** I **get** home, I **will call** you.
+c|If it ___, we will stay at home.|rains|will rain|rained
+c|If you study hard, you ___ the exam.|will pass|pass|passed
+c|I will call you when I ___ home.|get|will get|got
+c|If she ___ time, she will come.|has|will have|have
+c|What will you do if you ___ the bus?|miss|will miss|missed
+t|If you don't hurry, you ___ be late.|will|'ll
+o|Agar charchagan bo'lsangiz, sizga yordam beraman.|If you are tired I will help you
+@ Who, which, that, where bilan bog'lash|Unit 34
+Ikki gapni bitta qilamiz. Odam uchun **who**, narsa uchun **which**, ikkalasiga ham **that**, joy uchun **where**.
+The man **who** lives here is a doctor. = Bu yerda yashaydigan kishi shifokor.
+The book **which** I bought is good. = Men olgan kitob yaxshi.
+This is the school **where** I studied. = Bu men o'qigan maktab.
+c|The woman ___ lives here is a teacher.|who|which|where
+c|The book ___ is on the table is mine.|which|who|where
+c|This is the house ___ I was born.|where|which|who
+c|The people ___ work here are kind.|who|which|where
+c|I like films ___ are funny.|that|who|where
+t|A hospital is a place ___ doctors work.|where
+o|Bu men sotib olgan sumka. (that bilan)|This is the bag that I bought
+@ Me, mine, myself va someone, anyone|Unit 32
+Fe'ldan keyin: **me, you, him, her, it, us, them**. Call **me**. I know **him**.
+"Meniki": **mine, yours, his, hers, ours, theirs**. This bag is **mine**. (mine bag emas)
+"O'zim": **myself, yourself, himself, herself**. I did it **myself**.
+**some-** darak gapda, **any-** savol va inkorda, **no-** o'zi inkor: **Nobody knows**. (Nobody doesn't know emas)
+c|This pen is ___.|mine|my|me
+c|I know ___ very well.|them|they|their
+c|Is this book ___?|yours|your|you
+c|I didn't see ___.|anyone|no one|someone
+c|___ is at the door. (kimdir)|Someone|Anyone|Nobody
+t|She made this cake ___. (o'zi)|herself
+o|Bu sumka uniki. (ayol)|This bag is hers
+o|Javobni hech kim bilmaydi.|Nobody knows the answer

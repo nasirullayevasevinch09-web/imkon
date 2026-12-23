@@ -6,7 +6,7 @@ import content from "../../../ustoz/content.js";
 const env = (k: string) => Deno.env.get(k) ?? "";
 const TOKEN = env("USTOZ_BOT_TOKEN"), TG = env("USTOZ_TG_BASE") || "https://api.telegram.org";
 const APP = env("USTOZ_APP_URL") || "https://nasirullayevasevinch09-web.github.io/imkon/ustoz/";
-const VER = "1"; // sahifa o'zgarsa oshiriladi: Telegram eski nusxani keshdan ko'rsatmasin
+const VER = "3"; // sahifa o'zgarsa oshiriladi: Telegram eski nusxani keshdan ko'rsatmasin
 const sql = postgres(env("SUPABASE_DB_URL"), {
   prepare: false, max: 2, idle_timeout: 20,
   types: {
@@ -16,7 +16,8 @@ const sql = postgres(env("SUPABASE_DB_URL"), {
 });
 type Obj = Record<string, any>;
 class Bad extends Error {}
-const WORDS = (content as any).words as Obj[], LESSONS = (content as any).lessons as Obj[], PLAN = (content as any).tasks as Obj[];
+const WORDS = (content as any).words as Obj[], LESSONS = (content as any).lessons as Obj[], PLAN = (content as any).tasks as Obj[], PODS = (content as any).pods as Obj[];
+const GENERAL = WORDS.filter((w) => !w.f).map((w) => w.en.toLowerCase());
 const KEYS = WORDS.map((w) => w.en.toLowerCase());
 
 /* ---------- Umumiy ---------- */
@@ -59,27 +60,30 @@ const int = (x: unknown, a: number, b: number) => { const n = Math.round(Number(
 const hm = (x: unknown) => { if (typeof x !== "string" || !/^([01]\d|2[0-3]):[0-5]\d$/.test(x)) throw new Bad("Vaqt noto'g'ri"); return x; };
 
 /* ---------- O'quvchining kuni ---------- */
-type St = { id: number; name: string; chat: number | null; start: string | null; months: number; days: number[]; lesson_time: string; morning: string; evening: string; late: string; per_day: number; paused: boolean; tz: string; routine: { t: string; m: number }[]; code: string | null };
+type St = { id: number; name: string; chat: number | null; start: string | null; months: number; days: number[]; lesson_time: string; morning: string; evening: string; late: string; per_day: number; paused: boolean; tz: string; routine: { t: string; m: number }[]; focus: string | null; code: string | null };
 const student = async (id: unknown) => (await sql`select * from ustoz.students where id = ${Number(id) || 0}`)[0] as unknown as St | undefined;
 const byChat = async (chat: number) => (await sql`select * from ustoz.students where chat = ${chat}`)[0] as unknown as St | undefined;
 const week = (s: St, today: string) => s.start ? Math.floor(diff(today, s.start) / 7) + 1 : 0;
 
 async function ensurePlan(s: St, today: string) { // haftalik tayyor topshiriqlar o'z kunida o'zi qo'shiladi
   if (!s.start || today < s.start) return;
-  for (const t of PLAN.filter((t) => t.w === week(s, today) && t.d === wday(today)))
-    await sql`insert into ustoz.tasks ${sql({ student_id: s.id, title: t.t, body: t.b, day: today, due: shift(today, 1), key: `${t.w}:${t.d}` })} on conflict do nothing`;
+  for (const t of PLAN.filter((t) => t.w === week(s, today) && t.d === wday(today) && (!t.f || t.f === s.focus)))
+    await sql`insert into ustoz.tasks ${sql({ student_id: s.id, title: t.t, body: t.b, day: today, due: shift(today, 1), key: `${t.f ? t.f + ":" : ""}${t.w}:${t.d}` })} on conflict do nothing`;
 }
 async function plan(s: St, today: string) {
-  const [c, [dayRow], cards, own, les, tasks, test] = await Promise.all([
+  const [c, [dayRow], cards, own, les, tasks, test, pods] = await Promise.all([
     config(), sql`select checks from ustoz.days where student_id = ${s.id} and day = ${today}`,
     sql`select * from ustoz.cards where student_id = ${s.id}`,
     sql`select id, en, uz, ex from ustoz.words where student_id = ${s.id} order by id`,
     sql`select ref::int no, max(ok::float / greatest(total, 1)) best, count(*)::int n from ustoz.results where student_id = ${s.id} and kind = 'lesson' group by 1`,
     sql`select * from ustoz.tasks where student_id = ${s.id} order by due desc, id desc`,
     sql`select 1 from ustoz.results where student_id = ${s.id} and kind = 'test' and day > ${shift(today, -wday(today))} and day <= ${today}`,
+    sql`select ref::int no, max(ok::float / greatest(total, 1)) best, bool_or(day = ${today}) today from ustoz.results where student_id = ${s.id} and kind = 'podcast' group by 1`,
   ]);
-  const have = new Set(cards.map((c) => c.w)), order = [...own.map((w) => w.en.toLowerCase()), ...KEYS];
-  const fresh = [...new Set(order)].filter((w) => !have.has(w));
+  const have = new Set(cards.map((c) => c.w)), mine = own.map((w) => w.en.toLowerCase()), order = [...mine, ...KEYS];
+  // soha so'zlari har ikkita umumiy so'zdan keyin bittadan aralashadi
+  const spec = s.focus ? WORDS.filter((w) => w.f === s.focus).map((w) => w.en.toLowerCase()).filter((w) => !have.has(w)) : [], gen = GENERAL.filter((w) => !have.has(w)), fresh = [...new Set(mine)].filter((w) => !have.has(w));
+  while (gen.length || spec.length) fresh.push(...gen.splice(0, 2), ...spec.splice(0, 1));
   const intro = cards.filter((c) => c.first === today).length, seen = cards.filter((c) => c.last === today && c.first < today).length;
   const active = !!s.start && s.start <= today;
   const news = active ? fresh.slice(0, Math.max(0, s.per_day - intro)) : [];
@@ -87,18 +91,20 @@ async function plan(s: St, today: string) {
   const open = active ? Math.min(LESSONS.length, opened(s.start!, today, studyDays(today, s.days, s.lesson_time, c.tz, s.tz))) : 0;
   const best = new Map(les.map((r) => [r.no, r.best])), cur = Array.from({ length: open }, (_, i) => i).find((i) => (best.get(i) ?? 0) < PASS);
   const doneToday = await sql`select 1 from ustoz.results where student_id = ${s.id} and kind = 'lesson' and day = ${today} and ok >= total * ${PASS}::float limit 1`;
+  const heard = new Set(pods.filter((x) => x.best >= 0.6).map((x) => x.no)), pod = s.focus === "hotel" ? Array.from({ length: Math.min(open, PODS.length) }, (_, i) => i).find((i) => !heard.has(i)) : undefined;
   const todo = tasks.filter((t) => (t.status === "open" || t.status === "redo") && t.day <= today);
   const checks = (dayRow?.checks ?? []) as string[];
   const items = {
     words: { news, due, intro, seen, done: active && !news.length && !due.length },
     // bir kunda bitta dars: ortda qolgan o'quvchiga hammasi birdan tushmasin
     lesson: doneToday.length ? { no: null, done: true } : cur == null ? null : { no: cur, done: false },
+    pod: pods.some((x) => x.today && x.best >= 0.6) ? { no: null, done: true } : pod == null ? null : { no: pod, done: false },
     test: wday(today) === 7 && cards.length >= 20 ? { done: test.length > 0 } : null,
     tasks: todo.map((t) => t.id),
     routine: s.routine.map((x) => ({ ...x, done: checks.includes(x.t) })),
   };
-  const full = active && items.words.done && (items.lesson?.done ?? true) && (items.test?.done ?? true) && !todo.some((t) => t.due <= today) && items.routine.every((x) => x.done);
-  return { cards, own, tasks, lessons: les, open, items, full, left: fresh.length, active };
+  const full = active && items.words.done && (items.lesson?.done ?? true) && (items.pod?.done ?? true) && (items.test?.done ?? true) && !todo.some((t) => t.due <= today) && items.routine.every((x) => x.done);
+  return { cards, own, tasks, lessons: les, pods, open, items, full, left: fresh.length, active };
 }
 type Plan = Awaited<ReturnType<typeof plan>>;
 async function mark(s: St, today: string) { // kun holatini yozadi, to'liq bajarilganda bir marta tabriklaydi
@@ -116,6 +122,7 @@ const lines = (s: St, p: Plan, today: string) => {
   const w = p.items.words, out: string[] = [];
   if (w.news.length || w.due.length) out.push(`🔤 So'zlar: ${[w.news.length && `${w.news.length} ta yangi`, w.due.length && `${w.due.length} ta takror`].filter(Boolean).join(", ")}`);
   if (p.items.lesson && !p.items.lesson.done) out.push(`📘 Grammatika: ${esc(LESSONS[p.items.lesson.no!].t)}`);
+  if (p.items.pod && !p.items.pod.done) out.push(`🎧 Podkast: ${esc(PODS[p.items.pod.no!].t)}`);
   if (p.items.test && !p.items.test.done) out.push("🏁 Haftalik test");
   for (const t of p.tasks.filter((t) => p.items.tasks.includes(t.id)).reverse()) out.push(`${t.status === "redo" ? "🔁" : "📌"} ${esc(t.title)}${t.due < today ? " <b>(muddati o'tgan)</b>" : t.due > today ? ` <i>(${nice(t.due)}gacha)</i>` : ""}`);
   const rest = p.items.routine.filter((x) => !x.done); if (p.active && rest.length) out.push(`📒 Mustaqil ish: ${rest.reduce((a, x) => a + x.m, 0)} daqiqa`);
@@ -401,6 +408,7 @@ async function record(s: St, b: Obj) {
     const total = int(b.total, 1, 100), ok = int(b.ok, 0, total);
     let ref: string | null = null;
     if (b.op === "lesson") { const no = int(b.no, 0, LESSONS.length - 1); if (no >= opened(s.start ?? day, day, studyDays(day, s.days, s.lesson_time, (await config()).tz, s.tz))) throw new Bad("Bu dars hali ochilmagan"); ref = String(no); }
+    if (b.op === "podcast") { const no = int(b.no, 0, PODS.length - 1); if (no >= opened(s.start ?? day, day, studyDays(day, s.days, s.lesson_time, (await config()).tz, s.tz))) throw new Bad("Bu podkast hali ochilmagan"); ref = String(no); }
     await sql`insert into ustoz.results ${sql({ student_id: s.id, day, kind: b.op, ref, ok, total, secs, wrong: sql.json((Array.isArray(b.wrong) ? b.wrong : []).slice(0, 50).map((x: unknown) => String(x).slice(0, 120))) as any })}`;
   }
   await mark(s, day);
@@ -411,7 +419,7 @@ async function api(uid: number, b: Obj): Promise<Obj> {
   if (!isT) { // o'quvchi faqat o'z yozuvlarini ko'radi va natija yuboradi
     const s = await byChat(uid); if (!s) throw new Bad("Avval ustozingiz bergan havola orqali botni oching");
     if (typeof b.tz === "string" && b.tz !== s.tz && b.tz.length < 50 && zone(b.tz)) { await sql`update ustoz.students set tz = ${b.tz} where id = ${s.id}`; s.tz = b.tz; } // telefon qaysi mintaqada bo'lsa, eslatmalar shunga moslashadi
-    if (["words", "lesson", "test", "match"].includes(b.op)) await record(s, b);
+    if (["words", "lesson", "test", "match", "podcast"].includes(b.op)) await record(s, b);
     else if (b.op === "check") {
       const day = here(s), t = str(b.t, 120)!; if (!s.routine.some((x) => x.t === t)) throw new Bad("Topilmadi");
       await sql`insert into ustoz.days (student_id, day, checks) values (${s.id}, ${day}, ${sql.json(b.on ? [t] : [])}) on conflict (student_id, day) do update set checks = (ustoz.days.checks - ${t}::text) || excluded.checks`;
@@ -439,6 +447,7 @@ async function api(uid: number, b: Obj): Promise<Obj> {
         if ("months" in v) o.months = int(v.months, 3, 12);
         if ("days" in v) { o.days = [...new Set((v.days as unknown[]).map(Number))].filter((n) => n >= 1 && n <= 7).sort(); if (!o.days.length) throw new Bad("Kamida bitta dars kunini tanlang"); }
         if (v.start) { if (!isDay(v.start)) throw new Bad("Sana noto'g'ri"); o.start = v.start; }
+        if ("focus" in v) o.focus = v.focus === "hotel" ? "hotel" : null;
         if ("tz" in v) { if (!zone(String(v.tz))) throw new Bad("Vaqt mintaqasi noto'g'ri"); o.tz = v.tz; }
         if ("routine" in v) o.routine = sql.json(String(v.routine).split("\n").map((l) => l.trim()).filter(Boolean).slice(0, 10).map((l) => { const m = l.match(/^(\d{1,3})\s+(.+)$/); if (!m) throw new Bad("Har qatorda daqiqa va ish: 30 Tinglash"); return { t: m[2].slice(0, 120), m: int(m[1], 1, 300) }; }));
         if ("paused" in v) o.paused = !!v.paused;

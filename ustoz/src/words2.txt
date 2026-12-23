@@ -1,0 +1,468 @@
+# Taqqoslash
+better|yaxshiroq (good)|📈|This phone is better than my old one.|Bu telefon eskisidan yaxshiroq.
+best|eng yaxshi (good)|🥇|She is my best friend.|U mening eng yaxshi do'stim.
+worse|yomonroq (bad)|📉|The weather is worse today.|Bugun ob-havo yomonroq.
+worst|eng yomon (bad)|👎|It was the worst day of my life.|Bu hayotimdagi eng yomon kun edi.
+bad|yomon|😖|Too much sugar is bad for you.|Ko'p shakar siz uchun yomon.
+than|-dan ko'ra|⚖️|My sister is older than me.|Opam mendan katta.
+different|boshqacha, har xil|🔀|My brother and I are very different.|Akam bilan men juda har xilmiz.
+the same|bir xil|🟰|We have the same bag.|Sumkalarimiz bir xil.
+heavy|og'ir (vazn)|🏋️|This box is very heavy.|Bu quti juda og'ir.
+light|yengil; yorug'lik|🪶|My new laptop is light.|Yangi noutbukim yengil.
+young|yosh|🧑|Our teacher is young.|O'qituvchimiz yosh.
+high|baland (tog', narx)|🏔️|This mountain is very high.|Bu tog' juda baland.
+# Xarakter
+friendly|samimiy, do'stona|😊|Our neighbours are friendly.|Qo'shnilarimiz samimiy.
+polite|odobli|🎩|He is always polite to old people.|U keksalarga doim odobli.
+rude|qo'pol|😤|It is rude to shout.|Baqirish qo'pollik.
+lazy|dangasa|🦥|My cat is very lazy.|Mushugim juda dangasa.
+hard-working|mehnatkash|🐝|She is a hard-working student.|U mehnatkash talaba.
+clever|aqlli|🦊|The boy is clever.|Bola aqlli.
+funny|kulgili|🤡|He told us a funny story.|U bizga kulgili hikoya aytib berdi.
+shy|uyatchan|🙈|I was shy at school.|Maktabda uyatchan edim.
+brave|jasur|🦸|The firefighter was brave.|O't o'chiruvchi jasur edi.
+honest|halol, rostgo'y|🤞|Please be honest with me.|Iltimos, men bilan rostgo'y bo'ling.
+serious|jiddiy|🧐|Our director is a serious man.|Direktorimiz jiddiy odam.
+noisy|shovqinli|📢|The children are very noisy today.|Bugun bolalar juda shovqinli.
+# Mening uyim
+flat|kvartira|🏢|We live in a small flat.|Biz kichik kvartirada yashaymiz.
+upstairs|yuqori qavatda|⬆️|My room is upstairs.|Xonam yuqori qavatda.
+living room|mehmonxona (uyda)|🛋️|They are watching TV in the living room.|Ular mehmonxonada televizor ko'ryapti.
+furniture|mebel|🪑|We need new furniture.|Bizga yangi mebel kerak.
+fridge|muzlatgich|🧊|There is some milk in the fridge.|Muzlatgichda bir oz sut bor.
+lamp|chiroq, lampa|💡|Turn on the lamp, please.|Chiroqni yoqing, iltimos.
+mirror|ko'zgu|🪞|She is looking in the mirror.|U ko'zguga qarayapti.
+curtain|parda|🪟|The curtains are green.|Pardalar yashil.
+carpet|gilam|🧶|This carpet is from Bukhara.|Bu gilam Buxorodan.
+stairs|zina|🪜|Be careful on the stairs.|Zinada ehtiyot bo'ling.
+neighbour|qo'shni|🏘️|Our neighbour has two dogs.|Qo'shnimizning ikkita iti bor.
+rent|ijaraga olmoq; ijara haqi|🔑|They rent a house near the sea.|Ular dengiz yaqinida uy ijaraga oladi.
+# Uy ishlari
+cook dinner|kechki ovqat tayyorlamoq|🍲|I cook dinner every evening.|Men har oqshom kechki ovqat tayyorlayman.
+do the washing-up|idish yuvmoq|🍽️|Can you do the washing-up?|Idishlarni yuva olasizmi?
+tidy|yig'ishtirmoq; ozoda|🧹|I tidy my room on Saturdays.|Men shanba kunlari xonamni yig'ishtiraman.
+iron|dazmollamoq; dazmol|👔|He irons his own shirts.|U ko'ylaklarini o'zi dazmollaydi.
+turn on|yoqmoq|🔛|Turn on the light, please.|Chiroqni yoqing, iltimos.
+turn off|o'chirmoq (chiroq)|📴|Don't forget to turn off the TV.|Televizorni o'chirishni unutmang.
+fix|tuzatmoq|🔧|My father can fix the car.|Otam mashinani tuzata oladi.
+break|sindirmoq; tanaffus|💔|Be careful, don't break the glass.|Ehtiyot bo'ling, stakanni sindirmang.
+throw away|tashlab yubormoq|🗑️|Throw away the old bread.|Eski nonni tashlab yuboring.
+put|qo'ymoq|📥|Put your bag on the chair.|Sumkangizni stulga qo'ying.
+feed|ovqatlantirmoq (boqmoq)|🥣|I feed the cat every morning.|Men har tong mushukni ovqatlantiraman.
+rubbish|axlat|🚮|Take out the rubbish, please.|Axlatni olib chiqing, iltimos.
+# Shaharda yo'l topish
+turn left|chapga burilmoq|↩️|Turn left at the bank.|Bank oldida chapga buriling.
+turn right|o'ngga burilmoq|↪️|Turn right after the school.|Maktabdan keyin o'ngga buriling.
+go straight|to'g'riga yurmoq|⬆️|Go straight for five minutes.|Besh daqiqa to'g'riga yuring.
+corner|burchak, muyulish|📐|The shop is on the corner.|Do'kon muyulishda.
+opposite|ro'parasida; qarama-qarshi|↔️|The hotel is opposite the park.|Mehmonxona bog' ro'parasida.
+next to|yonida, yonma-yon|👫|Sit next to me.|Yonimga o'tiring.
+in front of|oldida|🚗|The car is in front of the house.|Mashina uy oldida.
+bridge|ko'prik|🌉|We walked over the bridge.|Biz ko'prikdan o'tdik.
+square|maydon|⛲|The square is full of people.|Maydon odamlarga to'la.
+map|xarita|🗺️|Do you have a map of the city?|Sizda shahar xaritasi bormi?
+lost|yo'qolgan, adashgan|😵|Excuse me, I am lost.|Uzr, men adashib qoldim.
+cross|kesib o'tmoq|🚸|Cross the road carefully.|Yo'lni ehtiyotkorlik bilan kesib o'ting.
+# Shahardagi joylar
+library|kutubxona|📚|I study in the library.|Men kutubxonada dars qilaman.
+museum|muzey|🏛️|The museum is closed on Mondays.|Muzey dushanba kunlari yopiq.
+post office|pochta bo'limi|📮|Is there a post office near here?|Shu atrofda pochta bormi?
+chemist|dorixona|💊|I bought the medicine at the chemist.|Dorini dorixonadan oldim.
+police station|politsiya bo'limi|🚓|Where is the police station?|Politsiya bo'limi qayerda?
+restaurant|restoran|🍽️|This restaurant is always busy.|Bu restoran doim gavjum.
+theatre|teatr|🎭|We went to the theatre last night.|Kecha kechqurun teatrga bordik.
+factory|zavod, fabrika|🏭|My uncle works in a factory.|Amakim zavodda ishlaydi.
+building|bino|🏬|It is the tallest building in the city.|Bu shahardagi eng baland bino.
+crowded|gavjum, odam ko'p|👥|The bus was very crowded.|Avtobus juda gavjum edi.
+modern|zamonaviy|🌆|The airport is modern.|Aeroport zamonaviy.
+ancient|qadimiy|🏺|Khiva is an ancient city.|Xiva qadimiy shahar.
+# Do'konda
+customer|xaridor, mijoz|🛍️|The customer is waiting.|Xaridor kutyapti.
+price|narx|🏷️|The price is too high.|Narxi juda baland.
+pay|to'lamoq|💳|Can I pay by card?|Karta bilan to'lasam bo'ladimi?
+sell|sotmoq|🏪|They sell fresh fruit here.|Bu yerda yangi meva sotiladi.
+cost|turmoq (narxi)|💲|How much does it cost?|Bu qancha turadi?
+sale|chegirmali savdo|🔖|I bought this coat in a sale.|Bu paltoni chegirmada oldim.
+receipt|chek|🧾|Keep your receipt, please.|Chekni saqlab qo'ying, iltimos.
+change|qaytim; o'zgartirmoq|🪙|Here is your change.|Mana qaytimingiz.
+try on|kiyib ko'rmoq|👗|Can I try on this dress?|Bu ko'ylakni kiyib ko'rsam bo'ladimi?
+fit|mos kelmoq (o'lcham)|📏|These shoes don't fit me.|Bu poyabzal menga to'g'ri kelmaydi.
+spend|sarflamoq|💸|I spend a lot of money on books.|Men kitoblarga ko'p pul sarflayman.
+save|tejamoq, jamg'armoq|🐷|I am saving money for a trip.|Men sayohat uchun pul yig'yapman.
+# Oshxonada
+recipe|retsept (taom)|📜|This is my grandmother's recipe.|Bu buvimning retsepti.
+cut|kesmoq, to'g'ramoq|🔪|Cut the onion into small pieces.|Piyozni mayda to'g'rang.
+mix|aralashtirmoq|🥣|Mix the eggs and the sugar.|Tuxum bilan shakarni aralashtiring.
+boil|qaynatmoq|♨️|Boil the water first.|Avval suvni qaynating.
+fry|qovurmoq|🍳|Fry the meat for ten minutes.|Go'shtni o'n daqiqa qovuring.
+bake|pishirmoq (pechda)|🧁|My mother bakes bread at home.|Onam uyda non yopadi.
+add|qo'shmoq|➕|Add some salt to the soup.|Sho'rvaga bir oz tuz qo'shing.
+salt|tuz|🧂|There is too much salt in it.|Unda tuz juda ko'p.
+oil|yog', moy|🫒|We need a bottle of oil.|Bizga bir shisha yog' kerak.
+butter|sariyog'|🧈|I like bread and butter.|Men sariyog'li nonni yoqtiraman.
+fresh|yangi uzilgan, toza|🥬|The vegetables are fresh.|Sabzavotlar yangi.
+taste|ta'm; ta'mini ko'rmoq|👅|Taste this soup.|Bu sho'rvani tatib ko'ring.
+# Restoranda
+menu|menyu|📋|Can I see the menu, please?|Menyuni ko'rsam bo'ladimi?
+order|buyurtma bermoq; buyurtma|📝|Are you ready to order?|Buyurtma berishga tayyormisiz?
+waiter|ofitsiant|🤵|The waiter was very polite.|Ofitsiant juda odobli edi.
+bill|hisob (restoranda)|🧾|Can we have the bill, please?|Hisobni keltira olasizmi?
+tip|choychaqa|🪙|I left a tip for the waiter.|Ofitsiantga choychaqa qoldirdim.
+fork|sanchqi|🍴|I don't have a fork.|Menda sanchqi yo'q.
+dessert|shirinlik (ovqatdan keyin)|🍰|What would you like for dessert?|Shirinlikka nima istaysiz?
+juice|sharbat|🧃|Two glasses of juice, please.|Ikki stakan sharbat, iltimos.
+a piece of|bir bo'lak|🍕|I ate a piece of cake.|Men bir bo'lak tort yedim.
+spicy|achchiq (ziravorli)|🌶️|Mexican food is spicy.|Meksika taomlari achchiq.
+full|to'yib ketgan; to'la|😋|No, thank you. I am full.|Yo'q, rahmat. To'yib ketdim.
+enough|yetarli|👌|We have enough food.|Ovqatimiz yetarli.
+# Sog'liq
+health|sog'liq|🩺|Health is more important than money.|Sog'liq puldan muhimroq.
+healthy|sog'lom, foydali|🥗|Vegetables are healthy.|Sabzavot foydali.
+headache|bosh og'rig'i|🤕|I have a headache.|Boshim og'riyapti.
+toothache|tish og'rig'i|🦷|He has a terrible toothache.|Uning tishi qattiq og'riyapti.
+fever|isitma|🌡️|The child has a fever.|Bolaning isitmasi bor.
+cough|yo'tal; yo'talmoq|😷|I have a bad cough.|Qattiq yo'talyapman.
+have a cold|shamollamoq|🤧|I can't come, I have a cold.|Bora olmayman, shamollab qoldim.
+medicine|dori|💊|Take this medicine after lunch.|Bu dorini tushlikdan keyin iching.
+pain|og'riq|⚡|I feel a pain in my back.|Belimda og'riq sezyapman.
+hurt|og'rimoq|🩹|My leg hurts.|Oyog'im og'riyapti.
+feel|his qilmoq|💗|How do you feel today?|Bugun o'zingizni qanday his qilyapsiz?
+get well|sog'aymoq|💐|Get well soon!|Tezroq sog'ayib keting!
+# Tana 2
+arm|qo'l (yelkadan)|💪|He broke his arm.|U qo'lini sindirib oldi.
+leg|oyoq (to'liq)|🦵|My legs are tired.|Oyoqlarim charchadi.
+finger|barmoq|☝️|I cut my finger.|Barmog'imni kesib oldim.
+back|orqa, bel; qaytib|🔙|My back hurts after work.|Ishdan keyin belim og'riydi.
+neck|bo'yin|🦒|The giraffe has a long neck.|Jirafaning bo'yni uzun.
+tooth|tish|🦷|The baby has one tooth.|Chaqaloqning bitta tishi bor.
+stomach|oshqozon, qorin|🤢|I have a pain in my stomach.|Qornim og'riyapti.
+heart|yurak|❤️|Sport is good for your heart.|Sport yurak uchun foydali.
+skin|teri|🧴|Her skin is very soft.|Uning terisi juda yumshoq.
+knee|tizza|🦿|He fell and hurt his knee.|U yiqilib, tizzasini og'ritdi.
+beard|soqol|🧔|My grandfather has a white beard.|Bobomning oq soqoli bor.
+curly|jingalak|👩‍🦱|She has curly hair.|Uning sochi jingalak.
+# Sport va mashq
+exercise|jismoniy mashq; mashq qilmoq|🏋️|I do exercise every morning.|Men har tong mashq qilaman.
+gym|sport zali|🏟️|I go to the gym twice a week.|Men haftada ikki marta sport zaliga boraman.
+team|jamoa|👕|Our team won the match.|Jamoamiz o'yinda g'olib bo'ldi.
+match|o'yin (sport), musobaqa|⚽|The match starts at six.|O'yin soat oltida boshlanadi.
+win|yutmoq|🏆|I hope we will win.|Umid qilamanki, yutamiz.
+lose|yutqazmoq; yo'qotmoq|😞|Don't lose your ticket.|Chiptangizni yo'qotmang.
+player|o'yinchi|🏃|He is a famous football player.|U mashhur futbolchi.
+race|poyga|🏁|She finished the race first.|U poygani birinchi tugatdi.
+throw|otmoq, uloqtirmoq|🤾|Throw the ball to me.|To'pni menga oting.
+catch|tutmoq, ilib olmoq|🧤|Can you catch the ball?|To'pni ilib ola olasizmi?
+jump|sakramoq|🤸|The cat jumped on the table.|Mushuk stol ustiga sakradi.
+lose weight|vazn tashlamoq|⚖️|He wants to lose weight.|U vazn tashlamoqchi.
+# Qoidalar
+must|shart, kerak|❗|You must stop at a red light.|Qizil chiroqda to'xtashingiz shart.
+have to|majbur bo'lmoq|📌|I have to get up early.|Men erta turishga majburman.
+should|kerak (maslahat)|💡|You should drink more water.|Ko'proq suv ichishingiz kerak.
+rule|qoida|📏|There are three rules in our class.|Sinfimizda uchta qoida bor.
+allowed|ruxsat etilgan|🟢|Phones are not allowed here.|Bu yerda telefonga ruxsat yo'q.
+safe|xavfsiz|🛟|This street is safe at night.|Bu ko'cha tunda xavfsiz.
+dangerous|xavfli|☠️|It is dangerous to drive fast.|Tez haydash xavfli.
+careful|ehtiyotkor|⚠️|Be careful, the water is hot!|Ehtiyot bo'ling, suv issiq!
+wear a seat belt|xavfsizlik kamarini taqmoq|🚗|You must wear a seat belt.|Xavfsizlik kamarini taqishingiz shart.
+smoke|chekmoq; tutun|🚭|You can't smoke in this building.|Bu binoda chekish mumkin emas.
+late for|-ga kechikkan|⏰|He is always late for school.|U doim maktabga kechikadi.
+on time|o'z vaqtida|🕗|Please come on time.|Iltimos, o'z vaqtida keling.
+# Sayohat
+trip|sayohat, safar|🧳|We had a great trip.|Safarimiz ajoyib o'tdi.
+passport|pasport|🛂|Show me your passport, please.|Pasportingizni ko'rsating, iltimos.
+luggage|bagaj, yuk|🛄|My luggage is very heavy.|Yukim juda og'ir.
+suitcase|chamadon|🧳|I packed my suitcase last night.|Chamadonimni kecha kechqurun yig'dim.
+flight|parvoz, reys|🛫|Our flight is at nine.|Reysimiz soat to'qqizda.
+arrive|yetib kelmoq|🛬|The train arrives at five.|Poyezd soat beshda yetib keladi.
+leave|jo'nab ketmoq; qoldirmoq|🚪|We leave home at seven.|Biz uydan soat yettida chiqamiz.
+hotel|mehmonxona|🏨|Our hotel was near the beach.|Mehmonxonamiz sohil yaqinida edi.
+book a room|xona band qilmoq|📆|I want to book a room for two nights.|Ikki kechaga xona band qilmoqchiman.
+abroad|chet elda, chet elga|🌐|She studies abroad.|U chet elda o'qiydi.
+guide|gid, yo'l boshlovchi|🚩|The guide told us about the city.|Gid bizga shahar haqida gapirib berdi.
+tourist|sayyoh|📸|Many tourists visit Samarkand.|Samarqandga ko'p sayyohlar keladi.
+# Aeroport va transport
+platform|platforma (vokzal)|🚉|The train leaves from platform two.|Poyezd ikkinchi platformadan jo'naydi.
+passenger|yo'lovchi|💺|All passengers must have a ticket.|Hamma yo'lovchida chipta bo'lishi shart.
+seat|o'rindiq|💺|Is this seat free?|Bu joy bo'shmi?
+driver's license|haydovchilik guvohnomasi|🪪|I got my driver's license last year.|Guvohnomamni o'tgan yili oldim.
+traffic|yo'l harakati, tirbandlik|🚦|There is a lot of traffic today.|Bugun tirbandlik ko'p.
+get on|chiqmoq (avtobusga)|🚌|We got on the bus at the station.|Biz bekatda avtobusga chiqdik.
+get off|tushmoq (avtobusdan)|🚏|Get off at the next stop.|Keyingi bekatda tushing.
+miss|kechikib qolmoq; sog'inmoq|😢|I missed the bus.|Avtobusdan kechikib qoldim.
+delay|kechikish; kechiktirmoq|⌛|There is a delay of two hours.|Ikki soat kechikish bor.
+return|qaytmoq, qaytarmoq|🔄|They returned home on Sunday.|Ular yakshanba kuni uyga qaytdi.
+subway|metro|🚇|I take the subway to work.|Men ishga metroda boraman.
+gas station|yoqilg'i shoxobchasi|⛽|Is there a gas station near here?|Shu atrofda yoqilg'i shoxobchasi bormi?
+# Ta'til
+beach|plyaj, sohil|🏖️|The children are playing on the beach.|Bolalar sohilda o'ynayapti.
+island|orol|🏝️|They live on a small island.|Ular kichik orolda yashaydi.
+camp|lager; chodirda turmoq|⛺|We camped near the lake.|Biz ko'l yaqinida chodirda turdik.
+sunny|quyoshli|🌞|It was sunny all week.|Butun hafta quyoshli bo'ldi.
+cloudy|bulutli|☁️|It is cloudy but warm.|Havo bulutli, lekin iliq.
+storm|bo'ron|⛈️|The storm started at night.|Bo'ron kechasi boshlandi.
+sightseeing|diqqatga sazovor joylarni tomosha qilish|🗽|We went sightseeing in New York.|Nyu-Yorkda diqqatga sazovor joylarni ko'rdik.
+souvenir|esdalik sovg'a|🎁|I bought some souvenirs for my family.|Oilamga esdalik sovg'alar oldim.
+relax|dam olmoq, bo'shashmoq|😌|I relax at the weekend.|Dam olish kunlari hordiq chiqaraman.
+enjoy|zavqlanmoq|🎉|Did you enjoy the party?|Ziyofat sizga yoqdimi?
+exciting|hayajonli|🎢|It was an exciting game.|Bu hayajonli o'yin edi.
+amazing|ajoyib, hayratlanarli|🤩|The view was amazing.|Manzara ajoyib edi.
+# Tabiat 2
+forest|o'rmon|🌲|There are wolves in the forest.|O'rmonda bo'rilar bor.
+lake|ko'l|🏞️|The lake is very deep.|Ko'l juda chuqur.
+desert|cho'l|🏜️|It is hot and dry in the desert.|Cho'lda issiq va quruq.
+field|dala|🌾|The horses are in the field.|Otlar dalada.
+grass|o't, maysa|🌱|Don't walk on the grass.|Maysa ustida yurmang.
+leaf|barg|🍁|The leaves are red in autumn.|Kuzda barglar qizil bo'ladi.
+ground|yer, tuproq|🟫|The ground is wet.|Yer ho'l.
+air|havo|🌬️|The air is clean in the mountains.|Tog'da havo toza.
+fire|olov, yong'in|🔥|We sat near the fire.|Biz olov yonida o'tirdik.
+wet|ho'l|💦|My shoes are wet.|Poyabzalim ho'l.
+dry|quruq; quritmoq|🌵|Dry your hands, please.|Qo'lingizni quriting, iltimos.
+deep|chuqur|🌊|The river is deep here.|Daryo bu yerda chuqur.
+# Hayvonlar 2
+wild|yovvoyi|🐗|Wild animals live here.|Bu yerda yovvoyi hayvonlar yashaydi.
+elephant|fil|🐘|The elephant is bigger than the horse.|Fil otdan kattaroq.
+monkey|maymun|🐒|Monkeys like bananas.|Maymunlar bananni yaxshi ko'radi.
+snake|ilon|🐍|I am afraid of snakes.|Men ilondan qo'rqaman.
+bear|ayiq|🐻|Bears sleep in winter.|Ayiqlar qishda uxlaydi.
+wolf|bo'ri|🐺|We heard a wolf at night.|Tunda bo'ri ovozini eshitdik.
+mouse|sichqon|🐁|The cat caught a mouse.|Mushuk sichqon tutdi.
+insect|hasharot|🐞|Bees are useful insects.|Asalarilar foydali hasharot.
+wing|qanot|🪽|The bird has two wings.|Qushning ikki qanoti bor.
+tail|dum|🐕|The dog has a short tail.|Itning dumi kalta.
+fly|uchmoq; pashsha|🕊️|Some birds can't fly.|Ba'zi qushlar ucha olmaydi.
+afraid|qo'rqqan|😨|Don't be afraid of the dog.|Itdan qo'rqmang.
+# Texnika
+computer|kompyuter|💻|My computer is very slow.|Kompyuterim juda sekin.
+screen|ekran|🖥️|The screen is broken.|Ekran singan.
+website|veb-sayt|🌐|This website is useful.|Bu sayt foydali.
+password|parol|🔐|I forgot my password.|Parolimni unutib qo'ydim.
+message|xabar|✉️|I got your message.|Xabaringizni oldim.
+send|jo'natmoq|📤|Send me the photos, please.|Menga suratlarni jo'nating, iltimos.
+receive|olmoq, qabul qilmoq|📥|She received an email from the university.|U universitetdan xat oldi.
+download|yuklab olmoq|⬇️|I downloaded a new game.|Yangi o'yin yuklab oldim.
+search|qidirmoq|🔍|I searched for it on the internet.|Uni internetdan qidirdim.
+charge|quvvatlamoq|🔋|I have to charge my phone.|Telefonimni quvvatlashim kerak.
+online|onlayn|🟢|We have our lessons online.|Darslarimiz onlayn.
+useful|foydali|🧰|Thank you, it was very useful.|Rahmat, bu juda foydali bo'ldi.
+# O'qish 2
+university|universitet|🎓|He wants to go to university.|U universitetga kirmoqchi.
+subject|fan (o'quv)|📗|My favourite subject is history.|Sevimli fanim tarix.
+exam|imtihon|📝|I have an exam tomorrow.|Ertaga imtihonim bor.
+pass|o'tmoq (imtihondan)|✅|I hope I will pass the exam.|Umid qilamanki, imtihondan o'taman.
+fail|yiqilmoq (imtihondan)|❌|He failed his driving test.|U haydash imtihonidan yiqildi.
+mark|baho|💯|She always gets good marks.|U doim yaxshi baho oladi.
+mistake|xato|✏️|Everybody makes mistakes.|Hamma xato qiladi.
+mean|anglatmoq|❔|What does this word mean?|Bu so'z nimani anglatadi?
+explain|tushuntirmoq|👩‍🏫|Can you explain it again?|Yana bir marta tushuntira olasizmi?
+practise|mashq qilmoq (ko'nikmani)|🎹|I practise speaking every day.|Men har kuni gapirishni mashq qilaman.
+remember|eslamoq|🧠|I don't remember his name.|Uning ismini eslay olmayman.
+forget|unutmoq|🫥|Don't forget your homework.|Uy vazifangizni unutmang.
+# Ish joyida
+company|kompaniya|🏢|She works for a big company.|U katta kompaniyada ishlaydi.
+boss|boshliq|👔|My boss is very serious.|Boshlig'im juda jiddiy.
+colleague|hamkasb|🤝|I had lunch with my colleagues.|Hamkasblarim bilan tushlik qildim.
+salary|maosh|💵|The salary is good.|Maoshi yaxshi.
+interview|suhbat (ishga olish)|🎙️|I have a job interview on Friday.|Juma kuni ish suhbatim bor.
+meeting|yig'ilish|📊|The meeting is at ten.|Yig'ilish soat o'nda.
+earn|ishlab topmoq (pul)|💰|He earns a lot of money.|U ko'p pul topadi.
+experience|tajriba|🧭|She has a lot of experience.|Uning tajribasi katta.
+apply|ariza topshirmoq|📨|I applied for the job.|Men ishga ariza topshirdim.
+quit|tashlab ketmoq (ishni)|🚪|He quit his job last month.|U o'tgan oy ishini tashladi.
+successful|muvaffaqiyatli|🌟|She is a successful businesswoman.|U muvaffaqiyatli tadbirkor ayol.
+part-time|yarim stavkali|🕐|I have a part-time job.|Men yarim stavkada ishlayman.
+# Hayot voqealari
+life|hayot|🌱|Life is beautiful.|Hayot go'zal.
+get married|turmush qurmoq, uylanmoq|💍|They got married in May.|Ular may oyida turmush qurishdi.
+wedding|to'y|💒|The wedding was wonderful.|To'y ajoyib o'tdi.
+grow up|ulg'aymoq|🌳|I grew up in a village.|Men qishloqda ulg'ayganman.
+move|ko'chmoq; harakatlanmoq|🚚|We moved to America last year.|O'tgan yili Amerikaga ko'chdik.
+die|vafot etmoq, o'lmoq|🕊️|My grandfather died in 2010.|Bobom 2010-yilda vafot etgan.
+become|bo'lmoq (biror kim)|🦋|She became a doctor.|U shifokor bo'ldi.
+decide|qaror qilmoq|🤔|I decided to learn English.|Ingliz tilini o'rganishga qaror qildim.
+happen|sodir bo'lmoq|💥|What happened yesterday?|Kecha nima bo'ldi?
+childhood|bolalik|🧸|I had a happy childhood.|Bolaligim baxtli o'tgan.
+adult|katta yoshli|🧑|Tickets for adults cost ten dollars.|Kattalar chiptasi o'n dollar turadi.
+retire|nafaqaga chiqmoq|👴|My father will retire next year.|Otam kelasi yil nafaqaga chiqadi.
+# Hech va har
+someone|kimdir|👤|Someone is at the door.|Eshik oldida kimdir bor.
+something|nimadir|📦|I want to tell you something.|Sizga nimadir aytmoqchiman.
+anything|biror narsa (savol, inkorda)|❔|I didn't buy anything.|Men hech narsa olmadim.
+nothing|hech narsa|⭕|There is nothing in the box.|Qutida hech narsa yo'q.
+nobody|hech kim|🚷|Nobody knows the answer.|Javobni hech kim bilmaydi.
+everyone|hamma|👨‍👩‍👧‍👦|Everyone likes her.|Uni hamma yoqtiradi.
+everything|hamma narsa|🌍|Everything is ready.|Hamma narsa tayyor.
+somewhere|qayerdadir|📍|I left my keys somewhere.|Kalitlarimni qayerdadir qoldirdim.
+both|ikkalasi ham|✌️|Both my brothers are students.|Ikkala akam ham talaba.
+each|har bir|1️⃣|Each student has a book.|Har bir o'quvchida kitob bor.
+other|boshqa|🔄|Where are the other students?|Boshqa o'quvchilar qayerda?
+most|ko'pchilik; eng|📊|Most people like music.|Ko'pchilik musiqani yoqtiradi.
+# Bog'lovchi so'zlar
+but|lekin|↪️|I am tired but happy.|Charchaganman, lekin xursandman.
+or|yoki|🔀|Tea or coffee?|Choymi yoki qahvami?
+so|shuning uchun|➡️|It was cold, so I stayed at home.|Sovuq edi, shuning uchun uyda qoldim.
+if|agar|🌿|If you are tired, take a break.|Agar charchagan bo'lsangiz, dam oling.
+before|oldin, -dan avval|⏮️|Wash your hands before dinner.|Ovqatdan oldin qo'lingizni yuving.
+after|keyin, -dan so'ng|⏭️|I will call you after the lesson.|Darsdan keyin qo'ng'iroq qilaman.
+while|-ayotganda|⏳|He called while I was sleeping.|Men uxlayotganimda u qo'ng'iroq qildi.
+until|-gacha|🔚|I worked until midnight.|Yarim tungacha ishladim.
+then|keyin, so'ng|👉|I had breakfast, then I went out.|Nonushta qildim, keyin chiqib ketdim.
+also|shuningdek, ham|➕|She also speaks German.|U nemischa ham gapiradi.
+too|juda (ortiqcha); ham|🔺|This coat is too big for me.|Bu palto menga juda katta.
+without|-siz|🚫|I drink coffee without sugar.|Men qahvani shakarsiz ichaman.
+# Vaqt so'zlari
+already|allaqachon|✔️|I have already eaten.|Men allaqachon ovqatlanib bo'ldim.
+yet|hali (inkor, savolda)|🕰️|I haven't finished yet.|Hali tugatmadim.
+just|hozirgina; faqat|⚡|She has just arrived.|U hozirgina yetib keldi.
+ever|biror marta|❓|Have you ever been to London?|Londonda biror marta bo'lganmisiz?
+since|-dan beri (boshlanish)|📌|I have lived here since 2020.|Men bu yerda 2020-yildan beri yashayman.
+for|uchun; davomida|⏲️|I have known her for ten years.|Uni o'n yildan beri taniyman.
+still|hali ham|🔁|He is still asleep.|U hali ham uxlayapti.
+recently|yaqinda|🗓️|I have seen him recently.|Uni yaqinda ko'rganman.
+suddenly|to'satdan|💥|Suddenly the lights went out.|To'satdan chiroqlar o'chdi.
+finally|nihoyat|🏁|Finally we found the house.|Nihoyat uyni topdik.
+once|bir marta|☝️|I go to the gym once a week.|Haftada bir marta sport zaliga boraman.
+twice|ikki marta|✌️|I have seen this film twice.|Bu filmni ikki marta ko'rganman.
+# Uchinchi shakl
+been|bo'lgan (be)|✈️|I have been to Turkey.|Men Turkiyada bo'lganman.
+gone|ketgan (go)|🚶|She has gone to the shop.|U do'konga ketgan.
+done|qilgan (do)|✅|I have done my homework.|Uy vazifamni qilib bo'ldim.
+seen|ko'rgan (see)|👀|Have you seen my keys?|Kalitlarimni ko'rdingizmi?
+eaten|yegan (eat)|🍽️|I have never eaten sushi.|Men hech qachon sushi yemaganman.
+written|yozgan (write)|✍️|He has written two books.|U ikkita kitob yozgan.
+taken|olgan (take)|🫴|Someone has taken my pen.|Kimdir ruchkamni olib qo'ygan.
+spoken|gapirgan (speak)|🗣️|I have spoken to the teacher.|O'qituvchi bilan gaplashdim.
+known|bilgan, tanigan (know)|💡|We have known them for years.|Ularni yillardan beri taniymiz.
+met|uchrashgan (meet)|🤝|Have you met my sister?|Singlim bilan tanishganmisiz?
+lost my|yo'qotib qo'ydim|🔎|I have lost my phone.|Telefonimni yo'qotib qo'ydim.
+found|topdi, topgan (find)|🎯|I have found a new job.|Yangi ish topdim.
+# Noto'g'ri fe'llar 2
+said|aytdi (say)|💬|He said goodbye and left.|U xayrlashib ketdi.
+told|aytib berdi (tell)|🗨️|She told me the truth.|U menga haqiqatni aytdi.
+made|yasadi, tayyorladi (make)|🎂|My mother made a cake.|Onam tort tayyorladi.
+knew|bilardi (know)|🧠|I knew the answer.|Javobni bilardim.
+thought|o'yladi (think)|💭|I thought about you.|Siz haqingizda o'yladim.
+forgot|unutdi (forget)|🫥|I forgot his name.|Uning ismini unutib qo'ydim.
+felt|his qildi (feel)|💗|I felt very tired.|O'zimni juda charchagan his qildim.
+heard|eshitdi (hear)|👂|We heard a strange noise.|G'alati shovqin eshitdik.
+fell|yiqildi (fall)|🍂|The boy fell off his bike.|Bola velosipeddan yiqildi.
+slept|uxladi (sleep)|😴|I slept for nine hours.|Men to'qqiz soat uxladim.
+paid|to'ladi (pay)|💳|I paid ten dollars.|O'n dollar to'ladim.
+brought|olib keldi (bring)|📦|She brought some flowers.|U gul olib keldi.
+# Muhim fe'llar
+make|yasamoq, tayyorlamoq|🛠️|Let's make a cake.|Keling, tort tayyorlaymiz.
+find|topmoq|🔎|I can't find my glasses.|Ko'zoynagimni topa olmayapman.
+hear|eshitmoq|👂|Can you hear me?|Meni eshityapsizmi?
+fall|yiqilmoq|🍂|Be careful, don't fall.|Ehtiyot bo'ling, yiqilmang.
+keep|saqlamoq|🗄️|Keep the milk in the fridge.|Sutni muzlatgichda saqlang.
+hold|ushlab turmoq|🤲|Hold my bag, please.|Sumkamni ushlab turing, iltimos.
+show|ko'rsatmoq|👉|Show me your new phone.|Yangi telefoningizni ko'rsating.
+use|ishlatmoq|🔨|Can I use your pen?|Ruchkangizni ishlatsam bo'ladimi?
+believe|ishonmoq|🙏|I believe you.|Sizga ishonaman.
+choose|tanlamoq|☑️|Choose the right answer.|To'g'ri javobni tanlang.
+borrow|qarzga olib turmoq|📚|Can I borrow your book?|Kitobingizni olib tursam bo'ladimi?
+lend|qarzga berib turmoq|🫱|Can you lend me ten dollars?|Menga o'n dollar berib tura olasizmi?
+# Do'stlik va munosabat
+get on well|chiqishmoq, kelishmoq|🤝|I get on well with my sister.|Singlim bilan yaxshi chiqishaman.
+argue|tortishmoq|🗯️|They often argue about money.|Ular pul haqida tez-tez tortishadi.
+trust|ishonch; ishonmoq (odamga)|🔐|I trust my best friend.|Eng yaqin do'stimga ishonaman.
+invite|taklif qilmoq|💌|We invited all our friends.|Hamma do'stlarimizni taklif qildik.
+share|bo'lishmoq|🍕|I share a room with my brother.|Ukam bilan bir xonada turaman.
+secret|sir|🤫|Can you keep a secret?|Sir saqlay olasizmi?
+relative|qarindosh|👪|Many relatives came to the wedding.|To'yga ko'p qarindoshlar keldi.
+cousin|amakivachcha, xolavachcha|🧑‍🤝‍🧑|My cousin lives in Chicago.|Amakivachcham Chikagoda yashaydi.
+uncle|amaki, tog'a|👨|My uncle has a farm.|Amakimning fermasi bor.
+aunt|xola, amma|👩|My aunt makes delicious bread.|Xolam mazali non yopadi.
+lonely|yolg'iz (his)|🥀|She felt lonely in the new city.|Yangi shaharda o'zini yolg'iz his qildi.
+proud|faxrlangan|🏅|Your parents are proud of you.|Ota-onangiz siz bilan faxrlanadi.
+# Kayfiyat 2
+worried|xavotirda|😟|I am worried about the exam.|Imtihondan xavotirdaman.
+excited|hayajonda, intiq|🥳|The children are excited about the trip.|Bolalar safarni intiqlik bilan kutyapti.
+bored|zerikkan|🥱|I am bored. Let's go out.|Zerikdim. Keling, aylanib kelamiz.
+surprised|hayron qolgan|😲|I was surprised to see him.|Uni ko'rib hayron qoldim.
+nervous|asabiy, hayajonlangan|😬|I was nervous before the interview.|Suhbatdan oldin hayajonlandim.
+calm|xotirjam|🧘|Stay calm and listen.|Xotirjam bo'ling va tinglang.
+upset|xafa bo'lgan|😞|Why are you so upset?|Nega bunchalik xafasiz?
+interested in|qiziqadigan|🧐|I am interested in art.|Men san'atga qiziqaman.
+mood|kayfiyat|🎭|He is in a good mood today.|Bugun uning kayfiyati yaxshi.
+stressed|stressda, asabi tarang|😫|I feel stressed before exams.|Imtihonlardan oldin asabim taranglashadi.
+lucky|omadli|🍀|You are very lucky!|Siz juda omadlisiz!
+shout|baqirmoq|📣|Please don't shout.|Iltimos, baqirmang.
+# San'at va media
+newspaper|gazeta|📰|My grandfather reads the newspaper.|Bobom gazeta o'qiydi.
+news|yangilik(lar)|🗞️|I have good news for you.|Sizga yaxshi yangiligim bor.
+programme|dastur, ko'rsatuv|📺|This TV programme is boring.|Bu ko'rsatuv zerikarli.
+actor|aktyor|🎬|He is my favourite actor.|U sevimli aktyorim.
+singer|qo'shiqchi|🎤|The singer has a beautiful voice.|Qo'shiqchining ovozi chiroyli.
+famous|mashhur|⭐|She became famous very quickly.|U juda tez mashhur bo'ldi.
+novel|roman (kitob)|📖|I am reading an English novel.|Inglizcha roman o'qiyapman.
+painting|rasm, surat (bo'yoqli)|🖼️|This painting is 200 years old.|Bu surat 200 yoshda.
+stage|sahna|🎭|The actors are on the stage.|Aktyorlar sahnada.
+voice|ovoz|🔊|I know that voice.|Bu ovozni taniyman.
+instrument|cholg'u asbobi|🎻|Do you play an instrument?|Biror cholg'u chalasizmi?
+hobby|sevimli mashg'ulot|🎨|My hobby is cooking.|Sevimli mashg'ulotim ovqat pishirish.
+# Kiyim 2
+jacket|kurtka|🧥|Take your jacket, it is cold.|Kurtkangizni oling, sovuq.
+sweater|sviter|🧶|My aunt made this sweater.|Bu sviterni xolam to'qigan.
+skirt|yubka|👗|She is wearing a long skirt.|U uzun yubka kiygan.
+scarf|sharf, ro'mol|🧣|This scarf is very warm.|Bu sharf juda issiq.
+gloves|qo'lqop|🧤|I lost my gloves.|Qo'lqopimni yo'qotib qo'ydim.
+boots|etik|🥾|You need boots in the snow.|Qorda etik kerak.
+ring|uzuk; jiringlamoq|💍|He gave her a gold ring.|U unga tilla uzuk berdi.
+glasses|ko'zoynak|👓|I wear glasses for reading.|O'qiganda ko'zoynak taqaman.
+pocket|cho'ntak|👖|The money is in my pocket.|Pul cho'ntagimda.
+put on|kiyib olmoq|🧦|Put on your shoes.|Poyabzalingizni kiying.
+take off|yechmoq; uchib ketmoq|👞|Take off your shoes, please.|Poyabzalingizni yeching, iltimos.
+comfortable|qulay|🛋️|These shoes are comfortable.|Bu poyabzal qulay.
+# Miqdor va o'lchov
+a few|bir nechta (sanaladigan)|🤏|I have a few questions.|Bir nechta savolim bor.
+a little|ozgina (sanalmaydigan)|💧|I speak a little English.|Men ozgina inglizcha gapiraman.
+a lot of|juda ko'p|🏔️|There are a lot of cars here.|Bu yerda mashina juda ko'p.
+half|yarim|🌗|I ate half of the pizza.|Pitsaning yarmini yedim.
+thousand|ming|🔢|It costs two thousand dollars.|Bu ikki ming dollar turadi.
+million|million|💹|Three million people live here.|Bu yerda uch million odam yashaydi.
+first|birinchi|🥇|This is my first lesson.|Bu birinchi darsim.
+second|ikkinchi; soniya|🥈|Take the second street on the left.|Chapdagi ikkinchi ko'chaga kiring.
+last|oxirgi, o'tgan|🔚|This is the last question.|Bu oxirgi savol.
+about|haqida; taxminan|ℹ️|Tell me about your family.|Oilangiz haqida gapirib bering.
+more|ko'proq|➕|I need more time.|Menga ko'proq vaqt kerak.
+less|kamroq|➖|You should eat less sugar.|Kamroq shakar yeyishingiz kerak.
+# Qanday qilib
+quickly|tezda|⚡|He ate his lunch quickly.|U tushligini tezda yedi.
+slowly|sekin (qanday?)|🐌|Please speak slowly.|Iltimos, sekin gapiring.
+carefully|ehtiyotkorlik bilan|🧪|Read the question carefully.|Savolni diqqat bilan o'qing.
+easily|osonlik bilan|😎|She passed the test easily.|U testdan osongina o'tdi.
+loudly|baland ovozda|📢|Don't speak so loudly.|Buncha baland gapirmang.
+quietly|jimgina, past ovozda|🤫|She closed the door quietly.|U eshikni jimgina yopdi.
+hard|qattiq, astoydil|🔨|He works very hard.|U juda qattiq ishlaydi.
+alone|yolg'iz, bir o'zi|🧍|I don't like travelling alone.|Yolg'iz sayohat qilishni yoqtirmayman.
+almost|deyarli|📏|It is almost ten o'clock.|Soat deyarli o'n bo'ldi.
+really|rostdan, juda|❗|I really like this song.|Bu qo'shiq menga juda yoqadi.
+probably|ehtimol|🤷|It will probably rain.|Ehtimol yomg'ir yog'adi.
+especially|ayniqsa|✨|I love fruit, especially apples.|Mevani, ayniqsa olmani yaxshi ko'raman.
+# Muammo va yechim
+need to|-ish kerak|📌|You need to rest.|Dam olishingiz kerak.
+advice|maslahat|💡|Can you give me some advice?|Menga maslahat bera olasizmi?
+idea|fikr, g'oya|💡|That is a great idea!|Bu ajoyib fikr!
+reason|sabab|🔎|What is the reason?|Sababi nima?
+agree|rozi bo'lmoq|👍|I agree with you.|Sizga qo'shilaman.
+disagree|rozi bo'lmaslik|👎|I disagree with him.|Uning fikriga qo'shilmayman.
+possible|mumkin, imkonli|✅|Is it possible to pay online?|Onlayn to'lash mumkinmi?
+impossible|imkonsiz|⛔|Nothing is impossible.|Imkonsiz narsa yo'q.
+broken|singan, buzilgan|🔩|The washing machine is broken.|Kir yuvish mashinasi buzilgan.
+call back|qayta qo'ng'iroq qilmoq|📞|I will call you back later.|Sizga keyinroq qayta qo'ng'iroq qilaman.
+wait for|kutmoq (kimnidir)|⏳|Wait for me, please.|Meni kuting, iltimos.
+look for|qidirmoq, izlamoq|🔦|I am looking for my cat.|Mushugimni qidiryapman.
+# Amerika hayoti
+apartment|kvartira (Amerikada)|🏙️|My apartment is on the third floor.|Kvartiram uchinchi qavatda.
+grocery store|oziq-ovqat do'koni|🛒|I went to the grocery store.|Oziq-ovqat do'koniga bordim.
+address|manzil|📫|What is your address?|Manzilingiz qanday?
+appointment|belgilangan uchrashuv, navbat|📅|I have a doctor's appointment at ten.|Soat o'nda shifokor qabuliga yozilganman.
+fill in|to'ldirmoq (anketa)|📝|Please fill in this form.|Iltimos, bu anketani to'ldiring.
+signature|imzo|✒️|We need your signature here.|Bu yerga imzoyingiz kerak.
+bank account|bank hisobi|🏦|I want to open a bank account.|Bank hisobi ochmoqchiman.
+insurance|sug'urta|🛡️|Do you have health insurance?|Tibbiy sug'urtangiz bormi?
+college|kollej|🏫|My cousin goes to college.|Amakivachcham kollejda o'qiydi.
+emergency|favqulodda holat|🚨|Call 911 in an emergency.|Favqulodda holatda 911 ga qo'ng'iroq qiling.
+citizen|fuqaro|🪪|She is an American citizen.|U Amerika fuqarosi.
+immigrant|muhojir|🌎|His parents are immigrants.|Uning ota-onasi muhojir.

@@ -1,0 +1,78 @@
+# 🏨 Qabulxona
+reception|qabulxona|🛎️|The reception is on the first floor.|Qabulxona birinchi qavatda.
+receptionist|qabulxona xodimi|💁|I am a receptionist.|Men qabulxona xodimiman.
+guest|mehmon|🧳|The guest is in room ten.|Mehmon o'ninchi xonada.
+reservation|bron, oldindan band qilish|📖|Do you have a reservation?|Broningiz bormi?
+check in|joylashmoq (mehmonxonaga)|🛬|Guests check in at three o'clock.|Mehmonlar soat uchda joylashadi.
+check out|xonani topshirib ketmoq|🛫|We check out tomorrow.|Biz ertaga xonani topshiramiz.
+key card|karta kalit|💳|Here is your key card.|Mana karta kalitingiz.
+lobby|foye, kirish zali|🛋️|The guests are in the lobby.|Mehmonlar foyeda.
+form|anketa, blank|📄|This form is for you.|Bu anketa siz uchun.
+last name|familiya|🏷️|What is your last name?|Familiyangiz nima?
+Can I help you?|Sizga yordam bera olamanmi?|🙋|Good morning! Can I help you?|Xayrli tong! Sizga yordam bera olamanmi?
+Here you are|Marhamat, mana|🤲|Your key? Here you are.|Kalitingizmi? Marhamat.
+# 🏨 Xonalar
+single room|bir kishilik xona|🛏️|It is a single room.|Bu bir kishilik xona.
+double room|ikki kishilik xona|🛏️|We have one double room.|Bizda bitta ikki kishilik xona bor.
+suite|lyuks xona|👑|The suite is big and beautiful.|Lyuks xona katta va chiroyli.
+view|manzara|🌅|The room has a nice view.|Xonaning manzarasi chiroyli.
+balcony|balkon|🌇|There is a balcony in the room.|Xonada balkon bor.
+shower|dush|🚿|The shower is new.|Dush yangi.
+available|bo'sh, mavjud|🟢|This room is available.|Bu xona bo'sh.
+occupied|band (xona)|🔴|Room five is occupied.|Beshinchi xona band.
+room number|xona raqami|🔢|What is your room number?|Xona raqamingiz nechchi?
+first floor|birinchi qavat|1️⃣|The restaurant is on the first floor.|Restoran birinchi qavatda.
+elevator|lift|🛗|The elevator is on the left.|Lift chap tomonda.
+hallway|yo'lak, koridor|🚪|The ice machine is in the hallway.|Muz apparati yo'lakda.
+# 🏨 Xona tozalash
+housekeeper|xona tozalovchi xodim|🧹|The housekeeper cleans ten rooms.|Tozalovchi o'nta xonani tozalaydi.
+towel|sochiq|🧖|I need two clean towels.|Menga ikkita toza sochiq kerak.
+pillow|yostiq|🛌|Can I have a pillow, please?|Yostiq bera olasizmi?
+blanket|ko'rpa, adyol|🛏️|This blanket is warm.|Bu ko'rpa issiq.
+sheets|choyshablar|🧺|The sheets are clean.|Choyshablar toza.
+soap|sovun|🧼|There is no soap in the bathroom.|Hammomda sovun yo'q.
+shampoo|shampun|🧴|Here is your shampoo.|Mana shampuningiz.
+toilet paper|hojatxona qog'ozi|🧻|We need toilet paper in room six.|Oltinchi xonaga hojatxona qog'ozi kerak.
+trash|axlat (Amerikada)|🗑️|The trash is in the bag.|Axlat qopda.
+vacuum|changyutgich; changyutgichda tozalamoq|🧹|I vacuum the floor every day.|Men har kuni polni changyutgichda tozalayman.
+make the bed|o'rinni yig'ishtirmoq|🛏️|She makes the bed every morning.|U har tong o'rinni yig'ishtiradi.
+laundry|kir, kir yuvish|🧺|The laundry is ready.|Kirlar tayyor.
+# 🏨 Xizmatlar
+room service|xonaga xizmat|🍽️|Do you have room service?|Xonaga xizmat bormi?
+Wi-Fi|vay-fay|📶|The Wi-Fi is free.|Vay-fay bepul.
+swimming pool|basseyn|🏊|The swimming pool is open now.|Basseyn hozir ochiq.
+parking lot|avtoturargoh|🅿️|Your car is in the parking lot.|Mashinangiz avtoturargohda.
+wake-up call|uyg'otish qo'ng'irog'i|⏰|I want a wake-up call at six.|Menga soat oltida uyg'otish qo'ng'irog'i kerak.
+buffet|shved stoli|🥐|Breakfast is a buffet.|Nonushta shved stoli tarzida.
+included|narxga kiritilgan|✅|Breakfast is included.|Nonushta narxga kiritilgan.
+per night|bir kechasiga|🌙|It is ninety dollars per night.|Bir kechasi to'qson dollar.
+deposit|garov puli|💵|The deposit is fifty dollars.|Garov puli ellik dollar.
+credit card|kredit karta|💳|Do you have a credit card?|Kredit kartangiz bormi?
+shuttle|mehmonxona avtobusi|🚐|The shuttle goes to the airport.|Mehmonxona avtobusi aeroportga boradi.
+extra|qo'shimcha|➕|We need an extra bed.|Bizga qo'shimcha karavot kerak.
+# 🏨 Muammolar
+air conditioner|konditsioner|❄️|The air conditioner is old.|Konditsioner eski.
+heater|isitgich|🔥|The heater is in the bedroom.|Isitgich yotoqxonada.
+light bulb|lampochka|💡|I need a new light bulb.|Menga yangi lampochka kerak.
+sink|rakovina|🚰|The sink is dirty.|Rakovina iflos.
+toilet|hojatxona, unitaz|🚽|There is a problem with the toilet.|Unitazda muammo bor.
+doesn't work|ishlamayapti|⛔|The TV doesn't work.|Televizor ishlamayapti.
+noise|shovqin|🔊|There is a lot of noise at night.|Tunda shovqin ko'p.
+smell|hid|👃|There is a bad smell in the room.|Xonada yomon hid bor.
+complaint|shikoyat|📣|The guest has a complaint.|Mehmonning shikoyati bor.
+apologize|uzr so'ramoq|🙇|I apologize for the problem.|Muammo uchun uzr so'rayman.
+right away|darhol|⚡|I will come right away.|Darhol boraman.
+manager|menejer, boshqaruvchi|👩‍💼|The manager is in the office.|Menejer ofisda.
+# 🏨 Muloyim iboralar
+Welcome to our hotel|Mehmonxonamizga xush kelibsiz|🎊|Good evening! Welcome to our hotel.|Xayrli kech! Mehmonxonamizga xush kelibsiz.
+Enjoy your stay|Maroqli dam oling|🌴|Here is your key. Enjoy your stay!|Mana kalitingiz. Maroqli dam oling!
+Have a nice day|Kuningiz xayrli o'tsin|☀️|Thank you, have a nice day!|Rahmat, kuningiz xayrli o'tsin!
+You're welcome|Arzimaydi|😊|Thank you! You're welcome.|Rahmat! Arzimaydi.
+Just a moment|Bir daqiqa|⏳|Just a moment, please.|Bir daqiqa, iltimos.
+Follow me|Ortimdan yuring|🚶|Follow me, please.|Ortimdan yuring, iltimos.
+How many nights|Necha kecha|🌙|How many nights are you staying?|Necha kecha qolasiz?
+Could you repeat that?|Qaytarib yubora olasizmi?|🔁|Sorry, could you repeat that?|Kechirasiz, qaytarib yubora olasizmi?
+sir|janob (murojaat)|🎩|Good morning, sir.|Xayrli tong, janob.
+ma'am|xonim (murojaat)|👒|Here is your room, ma'am.|Mana xonangiz, xonim.
+staff|xodimlar|👥|The hotel staff are friendly.|Mehmonxona xodimlari samimiy.
+shift|smena|🕗|My shift starts at eight.|Smenam soat sakkizda boshlanadi.

@@ -1,0 +1,246 @@
+@ A new job
+N: Hello, and welcome to Hotel English.
+A: Good morning! I am Anna. I am the manager.
+B: Good morning. I am Sam. I am a new receptionist.
+A: Nice to meet you, Sam. Are you ready?
+B: Yes, I am. I am happy to be here.
+A: This is our hotel. It is not big, but it is very clean.
+B: It is beautiful! Are the guests here now?
+A: Yes, they are. They are in the lobby. They are from Canada.
+B: Is the restaurant open?
+A: No, it isn't. It is closed in the morning.
+?|Who is Anna?|the manager|a guest|a receptionist
+?|What is Sam's job?|receptionist|cook|driver
+?|The hotel is ___.|clean|big|old
+?|Where are the guests from?|Canada|Mexico|Japan
+?|Is the restaurant open?|No, it isn't.|Yes, it is.|Yes, they are.
+@ What is this?
+N: It is Sam's first day. Anna shows him a room.
+B: What is this, Anna?
+A: This is a key card. It is for the door.
+B: And what are these?
+A: These are clean towels. Two big towels and two small towels.
+B: Is that a lamp?
+A: Yes, that is a lamp. And those are pillows. Four pillows for one room.
+B: Is this an iron?
+A: Yes, it is. And these are soaps and a shampoo.
+B: Thank you. Now I know all the things in a room!
+?|The key card is for ___.|the door|the lamp|the TV
+?|How many small towels are there?|two|four|one
+?|How many pillows are for one room?|four|two|three
+?|These are clean ___.|towels|sheets|cups
+?|Sam learns about things in ___.|a room|the kitchen|the garden
+@ Room twelve
+N: A guest calls the hotel.
+A: Good afternoon, Lake Hotel. Can I help you?
+B: Hello. Is there a free room for tomorrow?
+A: Yes, there is. There is a double room on the second floor.
+B: What is in the room?
+A: There is a big bed, a table and two chairs. There is a TV on the wall.
+B: Is there a balcony?
+A: No, there isn't. But there are two windows. There is a nice view of the lake.
+B: Are there any shops near the hotel?
+A: Yes, there are. There is a supermarket next to the hotel.
+?|The room is on the ___ floor.|second|first|third
+?|Where is the TV?|on the wall|on the table|under the window
+?|Is there a balcony?|No, there isn't.|Yes, there is.|Yes, there are.
+?|The view is of the ___.|lake|street|garden
+?|What is next to the hotel?|a supermarket|a bank|a school
+@ A family check-in
+N: A family is at the reception.
+A: Good evening, sir. Do you have a reservation?
+B: Yes, I have a reservation for three nights. My last name is Brown.
+A: Thank you, Mr. Brown. You have two rooms. Is this your family?
+B: Yes. This is my wife, Kate, and these are our children, Tom and Lucy.
+A: Welcome! Tom, is this your bag?
+B: No, that is Lucy's bag. His bag is blue.
+A: Here are your key cards. Your room number is twenty, and their room number is twenty-one.
+B: Thank you. My daughter has a small dog. Is it a problem?
+A: No problem, sir. We have a room for dogs too.
+?|How many nights is the reservation for?|three|two|five
+?|What is the family's last name?|Brown|Black|Green
+?|Whose bag is it?|Lucy's|Tom's|Kate's
+?|What color is Tom's bag?|blue|red|black
+?|What does the daughter have?|a small dog|a cat|a new phone
+@ Maria's day
+N: Maria is a housekeeper. She works in a big hotel.
+N: She gets up at five o'clock and drinks coffee. Her shift starts at seven.
+N: Maria cleans twelve rooms every day. She makes the beds and changes the towels.
+N: She works with her friend Rosa. Rosa cleans the bathrooms, and Maria vacuums the floors.
+N: They eat lunch at twelve. After lunch, Maria takes the laundry to the first floor.
+N: Her shift finishes at three. She goes home by bus.
+N: In the evening, she studies English for one hour. She wants a new job. She wants to be a receptionist.
+?|What time does Maria get up?|at five|at seven|at three
+?|How many rooms does she clean?|twelve|ten|twenty
+?|Who cleans the bathrooms?|Rosa|Maria|Anna
+?|How does she go home?|by bus|by car|by train
+?|What job does she want?|receptionist|cook|manager
+@ Do you have a pool?
+N: A guest asks a lot of questions.
+B: Excuse me. Do you have a swimming pool?
+A: Yes, we do. It opens at eight.
+B: Does the hotel have a gym?
+A: No, it doesn't. I'm sorry. But there is a gym on this street.
+B: Do the rooms have Wi-Fi?
+A: Yes, they do. It is free.
+B: Where do you serve breakfast?
+A: In the restaurant, on the first floor.
+B: Does the breakfast cost extra?
+A: No, it doesn't. Breakfast is included.
+B: Great. I don't eat meat. Do you have eggs and fruit?
+A: Of course, ma'am.
+?|When does the pool open?|at eight|at seven|at nine
+?|Does the hotel have a gym?|No, it doesn't.|Yes, it does.|Yes, they do.
+?|The Wi-Fi is ___.|free|slow|expensive
+?|Where is breakfast?|in the restaurant|in the room|in the lobby
+?|The guest doesn't eat ___.|meat|eggs|fruit
+@ What time is breakfast?
+N: Two workers talk about their week.
+A: Do you work at the weekend, Ben?
+B: I always work on Saturday, but I never work on Sunday.
+A: When does your shift start?
+B: It usually starts at six in the morning. Breakfast is from seven to ten.
+A: Is the restaurant busy?
+B: It is often busy on Friday and Saturday. In winter, it is sometimes quiet.
+A: Are guests ever late for breakfast?
+B: Yes! They sometimes come at eleven. I usually give them coffee and bread.
+A: You are very kind, Ben!
+?|Ben never works on ___.|Sunday|Saturday|Friday
+?|His shift usually starts at ___.|six|seven|ten
+?|Breakfast finishes at ___.|ten|eleven|seven
+?|When is it sometimes quiet?|in winter|in summer|on Friday
+?|What does Ben give late guests?|coffee and bread|eggs and tea|nothing
+@ Can you help me?
+N: A guest is on the phone.
+A: Reception, good evening. How can I help you?
+B: Hi, I'm in room thirty. I can't open the window.
+A: Don't worry, sir. I can send someone right away.
+B: Thank you. Can I have an extra blanket too?
+A: Of course. Can you wait ten minutes?
+B: Yes, I can. And how can I use the Wi-Fi?
+A: Open the Wi-Fi on your phone and write your room number and last name.
+B: Sorry, could you repeat that, please?
+A: Write your room number and last name. Don't write your first name.
+B: I can see it now. It works! Thank you very much.
+A: You're welcome. Have a good night!
+?|What is the problem?|He can't open the window.|He can't open the door.|He can't find his key.
+?|What else does he want?|a blanket|a pillow|a towel
+?|How long must he wait?|ten minutes|two minutes|one hour
+?|For the Wi-Fi, write your room number and ___.|last name|first name|phone number
+?|Does the Wi-Fi work at the end?|Yes|No|We don't know
+@ A busy morning
+N: It is nine o'clock. The hotel is very busy today.
+N: Anna is standing at the reception. She is talking to a guest from Brazil.
+N: Sam is carrying two heavy bags to the elevator. An old woman is walking with him.
+N: In the restaurant, twenty people are eating breakfast. Ben is making coffee.
+N: Upstairs, Maria is cleaning room fifteen. She is listening to music and singing.
+N: Two children are running in the hallway. Their mother is calling them.
+N: Outside, it is raining. A taxi is waiting in front of the hotel.
+?|Who is Anna talking to?|a guest from Brazil|Sam|her mother
+?|What is Sam carrying?|bags|towels|coffee
+?|What is Ben doing?|making coffee|eating breakfast|cleaning
+?|Where are the children running?|in the hallway|in the garden|in the lobby
+?|What is the weather like?|It is raining.|It is sunny.|It is snowing.
+@ Not today
+N: Sam usually works at the reception, but today he is working in the restaurant.
+A: Sam! Why are you wearing a white shirt?
+B: Hi, Anna. Ben is ill today, so I am helping in the restaurant.
+A: Do you like it?
+B: Yes, I do! I usually answer the phone. Today I am serving food.
+A: What are the guests eating?
+B: Most guests eat eggs every morning. But today they are eating pancakes!
+A: Who is working at the reception now?
+B: Maria is. She usually cleans rooms, but she speaks English very well now.
+A: That's great. I want to see her!
+?|Where does Sam usually work?|at the reception|in the restaurant|in the laundry
+?|Why is he helping today?|Ben is ill.|Ben is late.|Ben is on holiday.
+?|What are the guests eating today?|pancakes|eggs|soup
+?|Who is at the reception now?|Maria|Anna|Rosa
+?|Maria usually ___.|cleans rooms|cooks|drives a taxi
+@ How much is the room?
+N: A man wants a room for tonight.
+B: Good evening. How much is a single room?
+A: It is eighty dollars per night, sir. How many nights are you staying?
+B: Two nights. Is there any parking?
+A: Yes, there is some parking behind the hotel. It is ten dollars a day.
+B: OK. Are there any restaurants near here?
+A: There are many restaurants on Main Street, but there aren't any in the hotel.
+B: I need some water. Is there any water in the room?
+A: Yes, there are two bottles of water. They are free. There is some coffee too.
+B: Good. How much is the deposit?
+A: Fifty dollars. You can pay by credit card.
+?|How much is the room per night?|80 dollars|50 dollars|18 dollars
+?|How many nights is he staying?|two|one|three
+?|Where is the parking?|behind the hotel|in front of the hotel|on Main Street
+?|Is there a restaurant in the hotel?|No|Yes|Only for breakfast
+?|How much is the deposit?|50 dollars|15 dollars|80 dollars
+@ The lost suitcase
+N: A guest can't find something.
+A: Good afternoon, ma'am. What is the problem?
+B: I can't find my suitcase!
+A: I'm sorry. What color is it?
+B: It is green, and it is very big.
+A: When did you last have it?
+B: This morning, in the lobby.
+A: Whose name is on it?
+B: My name, Linda White.
+A: Which room are you in?
+B: Room forty-two.
+A: Just a moment, please. Why is there a green suitcase in the office? Is this yours?
+B: Yes, it is! Who found it?
+A: Our housekeeper, Rosa. She is very careful.
+?|What is lost?|a suitcase|a phone|a key card
+?|What color is it?|green|brown|black
+?|What is the guest's room number?|42|24|14
+?|Where is the suitcase?|in the office|in the taxi|in the restaurant
+?|Who found it?|Rosa|Sam|Linda
+@ The first week
+N: It was Sam's first week at the hotel. He talked to his mother on Sunday.
+A: How was your week, Sam?
+B: It was good, but I was very tired. I worked every day.
+A: Were the guests friendly?
+B: Yes, they were. On Monday I helped a family with their bags. They were very kind.
+A: Was the work difficult?
+B: On Tuesday it was. The phone called all day! I answered fifty calls.
+A: And on Friday?
+B: On Friday I cooked dinner for my friends from work. We listened to music and danced.
+A: I am so happy for you!
+?|How was Sam's week?|good|bad|boring
+?|Who did he help on Monday?|a family|his mother|the manager
+?|How many calls did he answer on Tuesday?|fifty|fifteen|five
+?|What did he do on Friday?|cooked dinner|cleaned rooms|visited his mother
+?|When did he talk to his mother?|on Sunday|on Monday|on Friday
+@ A bad night
+N: A guest had a bad night. He came to the reception in the morning.
+A: Good morning, sir. Did you sleep well?
+B: No, I didn't. I heard a lot of noise. The people next door had a party.
+A: I am very sorry. Did you call the reception?
+B: Yes, I did. I called at midnight, but nobody came.
+A: I apologize, sir. That was our mistake.
+B: And the shower didn't work. I took a cold shower!
+A: Oh no. I spoke to the manager, and we found a new room for you. It is a suite.
+B: Really? How much does it cost?
+A: It is free for you, sir. And breakfast is free too.
+B: Oh, thank you! That is very kind.
+?|Why did he sleep badly?|There was a lot of noise.|The bed was hard.|The room was hot.
+?|When did he call the reception?|at midnight|at ten|in the morning
+?|What didn't work?|the shower|the TV|the elevator
+?|What did the hotel give him?|a suite|some money|a taxi
+?|How much does it cost?|It is free.|50 dollars|100 dollars
+@ Plans for tomorrow
+N: A guest is going to leave tomorrow.
+B: Hello. We are going to check out tomorrow morning.
+A: Of course, ma'am. What time are you going to leave?
+B: Our flight is at eleven, so we are going to leave at eight.
+A: Will you need a taxi? The hotel also has a free shuttle to the airport.
+B: Oh, we will take the shuttle, thank you.
+A: Great. I will book two seats for you. Are you going to have breakfast?
+B: Yes, but we won't have much time.
+A: Don't worry. I will make two breakfast boxes for you.
+B: Thank you so much! We will come back next summer.
+A: We will be very happy to see you again. Have a good trip!
+?|When is the flight?|at eleven|at eight|at seven
+?|How will they go to the airport?|by shuttle|by taxi|by train
+?|How many seats will she book?|two|three|one
+?|What will the receptionist make?|breakfast boxes|coffee|a new reservation
+?|When will the guests come back?|next summer|next week|next winter
