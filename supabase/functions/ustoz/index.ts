@@ -345,7 +345,9 @@ async function tick(at = new Date()) {
 }
 async function setup() {
   const me = await tg("getMe", {}); if (!me.ok) return { ok: false, step: "getMe", error: me.description };
-  const hook = await tg("setWebhook", { url: `${env("SUPABASE_URL")}/functions/v1/ustoz`, secret_token: await hookSecret(), allowed_updates: ["message", "callback_query"], max_connections: 5 });
+  const url = `${env("SUPABASE_URL")}/functions/v1/ustoz`, info = await tg("getWebhookInfo", {});
+  if (info.result?.url && info.result.url !== url) return { ok: false, step: "webhook", error: "Bu token boshqa botga ulangan", bot: me.result.username }; // boshqa ishlayotgan botni tortib olmaymiz
+  const hook = await tg("setWebhook", { url, secret_token: await hookSecret(), allowed_updates: ["message", "callback_query"], max_connections: 5 });
   await tg("setMyCommands", { commands: [["bugun", "Bugungi reja"], ["yordam", "Qanday ishlatish"]].map(([command, description]) => ({ command, description })) });
   await tg("setChatMenuButton", { menu_button: { type: "web_app", text: "Dars", web_app: { url: `${APP}?v=${VER}` } } });
   await putSet("bot", me.result.username);
