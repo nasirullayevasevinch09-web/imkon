@@ -6,7 +6,7 @@ import content from "../../../ustoz/content.js";
 const env = (k: string) => Deno.env.get(k) ?? "";
 const TOKEN = env("USTOZ_BOT_TOKEN"), TG = env("USTOZ_TG_BASE") || "https://api.telegram.org";
 const APP = env("USTOZ_APP_URL") || "https://nasirullayevasevinch09-web.github.io/imkon/ustoz/";
-const VER = "3"; // sahifa o'zgarsa oshiriladi: Telegram eski nusxani keshdan ko'rsatmasin
+const VER = "4"; // sahifa o'zgarsa oshiriladi: Telegram eski nusxani keshdan ko'rsatmasin
 const sql = postgres(env("SUPABASE_DB_URL"), {
   prepare: false, max: 2, idle_timeout: 20,
   types: {
@@ -203,6 +203,41 @@ async function draft(m: Obj) { // albomdagi rasmlar bitta qoralamaga yig'iladi
 const react = (chat: number, id: number) => tg("setMessageReaction", { chat_id: chat, message_id: id, reaction: [{ type: "emoji", emoji: "👍" }] });
 const linkOf = async (m: Obj) => m.reply_to_message ? (await sql`select * from ustoz.links where chat = ${m.chat.id} and msg = ${m.reply_to_message.message_id}`)[0] : undefined;
 
+/* ---------- Ulanish: har bir akkountni ustoz tasdiqlaydi ---------- */
+const whoIs = async (chat: number) => { // ism takrorlanishi mumkin, shuning uchun profilga havola va raqam ham ko'rsatiladi
+  const c = (await tg("getChat", { chat_id: chat })).result ?? {}, n = [c.first_name, c.last_name].filter(Boolean).join(" ") || "Ismsiz";
+  return `<a href="tg://user?id=${chat}">${esc(n)}</a>${c.username ? `, @${esc(c.username)}` : ", username yo'q"}\nTelegram raqami: <code>${chat}</code>`;
+};
+async function askJoin(j: { student_id: number; chat: number }): Promise<Obj> {
+  const T = await teacher(), s = await student(j.student_id); if (!T || !s) return { ok: false };
+  const id = `j:${s.id}:${j.chat}`;
+  const r = await send(T, `🔐 <b>${esc(s.name)} bo'lib shu akkount ulanmoqchi:</b>\n${await whoIs(j.chat)}\n\nIsmni bosing: ${esc(s.name)} bilan yozishmangiz ochilsa, bu o'sha akkount. Boshqa yoki bo'sh suhbat ochilsa, rad eting.`,
+    [[{ text: "✅ Ha, shu", callback_data: `${id}:y` }, { text: "🚫 Rad etish", callback_data: `${id}:n` }]]);
+  if (r.ok) await sql`update ustoz.joins set asked = true where student_id = ${s.id} and chat = ${j.chat}`;
+  return r;
+}
+async function onJoin(sid: number, chat: number, act: string, say: (t?: string) => Promise<Obj>, put: (t: string, kb?: Obj[][]) => Promise<Obj>) {
+  const [j] = await sql`select * from ustoz.joins where student_id = ${sid} and chat = ${chat}`, s = await student(sid);
+  if (!j || !s) return say("Topilmadi");
+  const undo = [[{ text: "↩️ Bu akkountni uzish", callback_data: `j:${sid}:${chat}:n` }]];
+  if (act === "y") {
+    if (Number(s.chat) === chat) return say("Allaqachon ulangan");
+    if (s.chat) return say("Boshqa akkount ulangan. Avval uni uzing");
+    if (await byChat(chat)) return say("Bu akkount boshqa o'quvchiga ulangan");
+    const [n] = await sql`update ustoz.students set chat = ${chat}, code = null, start = coalesce(start, (now() at time zone tz)::date) where id = ${sid} and chat is null returning *` as any;
+    if (!n) return say("Boshqa akkount ulangan");
+    await sql`update ustoz.joins set refused = false where student_id = ${sid} and chat = ${chat}`;
+    if (!s.start && !j.keep) for (const t of ["cards", "results", "days"]) await sql`delete from ustoz.${sql(t)} where student_id = ${sid}`; // sinab ko'rilgan natijalar aralashmasin
+    await say("Ulandi");
+    await put(`🎓 <b>${esc(s.name)}</b> ulandi:\n${await whoIs(chat)}\n\nEndi boshqa hech kim o'quvchi bo'lib kira olmaydi.`, undo);
+    return todayMsg(n, chat, `<b>Assalomu alaykum, ${esc(n.name)}!</b>\n\nBu sizning ingliz tili yo'lingiz: 0 dan B2 gacha. Har kuni shu yerda yangi so'zlar, qisqa grammatika va ustozingiz vazifalari bo'ladi.\n\nBugungi reja:`);
+  }
+  await sql`update ustoz.joins set refused = true where student_id = ${sid} and chat = ${chat}`;
+  await sql`update ustoz.students set chat = null, code = coalesce(code, replace(gen_random_uuid()::text, '-', '')) where id = ${sid} and chat = ${chat}`;
+  await say("Rad etildi");
+  const f = await student(sid);
+  return put(`🚫 Rad etildi:\n${await whoIs(chat)}${f?.code ? `\n\n${esc(s.name)} uchun havola:\nhttps://t.me/${await getSet("bot")}?start=${f.code}` : ""}`, f?.chat ? [] : [[{ text: "✅ Adashdim, ulansin", callback_data: `j:${sid}:${chat}:y` }]]);
+}
 async function onTeacher(m: Obj, chat: number) {
   const text: string = m.text ?? "";
   if (/^\/(start|yordam|help)/.test(text)) {
@@ -247,13 +282,14 @@ async function onUpdate(u: Obj) {
   if (!chat || chat.type !== "private") return;
   const T = await teacher();
   if (q) {
-    const [k, a, b] = String(q.data).split(":"), say = (text = "") => tg("answerCallbackQuery", { callback_query_id: q.id, text });
+    const [k, a, b, c] = String(q.data).split(":"), say = (text = "") => tg("answerCallbackQuery", { callback_query_id: q.id, text });
     const put = (text: string, kb: Obj[][] = []) => tg("editMessageText", { chat_id: chat.id, message_id: q.message.message_id, text, parse_mode: "HTML", reply_markup: { inline_keyboard: kb } });
     if (k === "g" && chat.id === T) {
       const t = await grade(int(a, 1, 1e9), b === "r" ? "r" : int(b, 1, 5));
       await say(b === "r" ? "Qayta ishlashga qaytarildi" : `Baho: ${b}/5`);
       return put(b === "r" ? `🔁 Qayta ishlashga qaytarildi: ${esc(t.title)}\n\nNimani tuzatish kerakligini shu xabarga "Reply" qilib yozing.` : `✅ ${esc(t.title)}\nBaho: <b>${b}/5</b>. O'zgartirish uchun boshqa bahoni bosing.`, b === "r" ? [] : gradeKb(t.id));
     }
+    if (k === "j" && chat.id === T) return onJoin(int(a, 1, 1e9), Number(b), c, say, put);
     if (k === "t" && chat.id === T) {
       const [d] = await sql`select * from ustoz.drafts where id = ${int(a, 1, 1e9)} and chat = ${chat.id}`; let s = await current();
       if (!d || !s) { await say("Bu xabar eskirgan"); return; }
@@ -285,11 +321,12 @@ async function onUpdate(u: Obj) {
   if (code && !T && same(code, String(await getSet("pair")))) { await putSet("teacher", chat.id); return onTeacher({ ...m, text: "/start" }, chat.id); }
   if (chat.id === T) return onTeacher(m, chat.id);
   let s = await byChat(chat.id);
-  if (!s && code) {
-    [s] = await sql`update ustoz.students set chat = ${chat.id}, code = null, start = coalesce(start, (now() at time zone tz)::date) where code = ${code} and chat is null returning *` as any;
-    if (s) {
-      if (T) await send(T, `🎓 <b>${esc(s.name)}</b> botga ulandi. Birinchi kun bugun boshlandi.`);
-      return todayMsg(s, chat.id, `<b>Assalomu alaykum, ${esc(s.name)}!</b>\n\nBu sizning ingliz tili yo'lingiz: 0 dan B2 gacha. Har kuni shu yerda yangi so'zlar, qisqa grammatika va ustozingiz vazifalari bo'ladi.\n\nBugungi reja:`);
+  if (!s && code) { // havolaning o'zi yetmaydi: akkountni ustoz tasdiqlaydi, havola tasdiqqacha ochiq turadi
+    const [x] = await sql`select id from ustoz.students where code = ${code} and chat is null`;
+    if (x) {
+      await sql`insert into ustoz.joins (student_id, chat) values (${x.id}, ${chat.id}) on conflict do nothing`;
+      const [j] = await sql`select * from ustoz.joins where student_id = ${x.id} and chat = ${chat.id}`;
+      if (!j.refused) { if (!j.asked) await askJoin(j as any); return send(chat.id, "So'rovingiz ustozga yuborildi. Ustoz tasdiqlashi bilan shu yerga xabar keladi."); }
     }
   }
   if (!s) return send(chat.id, "Bu shaxsiy o'quv boti. Kirish uchun ustozingiz bergan havolani oching.");
@@ -327,6 +364,7 @@ async function tick(at = new Date()) {
     if (!(await once(k))) return;
     const r = await f().catch((e) => { console.error("tick", k, e); return { ok: false } as Obj; }); if (r?.ok) did.push(k); else await sql`delete from ustoz.once where key = ${k}`;
   };
+  for (const j of await sql`select * from ustoz.joins where not asked and not refused`) await one(`j:${j.student_id}:${j.chat}`, () => askJoin(j as any));
   for (const s of await all()) {
     const { day, time } = local(s.tz, at), t = toMin(time), chat = s.chat!, key = (k: string) => `${k}:${s.id}:${day}`;
     const due = (h: string, span = 120) => t >= toMin(h) && t < toMin(h) + span;
